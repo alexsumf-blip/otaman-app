@@ -1,0 +1,38 @@
+# Временная проверка пакета winget на настоящей Windows. В main не попадает.
+name: winget-test
+on:
+  push:
+    branches: [claude/project-thread-28fv8i]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function Show($t) { Write-Host "`n=== $t" }
+          function Tree { Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages","$env:LOCALAPPDATA\Microsoft\WinGet\Links","$env:ProgramFiles\WinGet" -Recurse -Depth 2 -ErrorAction SilentlyContinue | Where-Object FullName -Match 'otaman' | ForEach-Object { "$($_.FullName) $($_.LinkType) $($_.Target) $($_.Length)" } }
+          Show 'version'; winget --version
+          winget settings --enable LocalManifestFiles
+          Show 'validate'; winget validate --manifest winget-test\0.1.94; "exit $LASTEXITCODE"
+          $a = '--accept-package-agreements','--accept-source-agreements','--disable-interactivity'
+          Show 'install 0.1.92'; winget install --manifest winget-test\0.1.92 @a; "exit $LASTEXITCODE"; Tree
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          Show 'start by command'; (Get-Command otaman).Source
+          $p = Start-Process otaman -PassThru; Start-Sleep 20
+          "exited: $($p.HasExited) path: $((Get-Process -Id $p.Id -ErrorAction SilentlyContinue).Path)"
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Start-Sleep 3; Tree
+          Show 'start menu'; Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu","$env:ProgramData\Microsoft\Windows\Start Menu" -Recurse -Filter '*taman*' | Select-Object -Expand FullName
+          Show 'clean upgrade to 0.1.94'; winget upgrade --manifest winget-test\0.1.94 @a; "exit $LASTEXITCODE"; Tree
+          Show 'reinstall 0.1.92, replace exe like a self-update'
+          winget uninstall --manifest winget-test\0.1.94 --disable-interactivity; "exit $LASTEXITCODE"; Tree
+          winget install --manifest winget-test\0.1.92 @a; "exit $LASTEXITCODE"
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter '*.exe' | Where-Object FullName -Match 'otaman'
+          foreach ($e in $exe) { [IO.File]::AppendAllText($e.FullName, 'x') }
+          Show 'upgrade after replacement'; winget upgrade --manifest winget-test\0.1.94 @a; "exit $LASTEXITCODE"
+          Show 'uninstall after replacement'; winget uninstall --manifest winget-test\0.1.92 --disable-interactivity; "exit $LASTEXITCODE"
+          exit 0

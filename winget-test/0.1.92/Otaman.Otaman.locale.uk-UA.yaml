@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.28.0.schema.json
+
+PackageIdentifier: Otaman.Otaman
+PackageVersion: 0.1.92
+PackageLocale: uk-UA
+Publisher: Otaman
+PublisherUrl: https://otaman.diy-app.org/
+PublisherSupportUrl: https://github.com/alexsumf-blip/otaman-app/discussions
+PackageName: Otaman
+PackageUrl: https://otaman.diy-app.org/uk/
+License: Freeware
+ShortDescription: Двопанельний файловий менеджер з архівами, серверами, переглядом документів, пошуком і синхронізацією папок
+Description: |-
+  Otaman це двопанельний файловий менеджер для Windows, Ubuntu, macOS і Android. Дві панелі поруч, кожна дія є на клавіатурі, а все потрібне вже всередині.
+  - Архіви відкриваються як папки: ZIP, 7z, TAR та інші можна змінювати, RAR та ISO читати.
+  - SFTP, FTP, FTPS, WebDAV, S3 і Google Диск працюють як звичайні папки.
+  - Перегляд PDF, Word, Excel, OpenDocument, Markdown, EPUB, SQLite, картинок, аудіо й відео.
+  - Пошук за іменем і вмістом, порівняння та синхронізація папок, пошук дублікатів, карта диска.
+  - Редактори тексту й байтів, теми, свої клавіші та плагіни будь-якою мовою.
+  Інтерфейс українською, англійською та російською.
+ReleaseNotesUrl: https://github.com/alexsumf-blip/otaman-app/releases/tag/v0.1.92
+ManifestType: locale
+ManifestVersion: 1.28.0
