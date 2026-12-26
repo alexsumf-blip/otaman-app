@@ -141,18 +141,19 @@ footer{background:var(--blue);color:#fff;--link:#5ff;font-size:15px}footer .wrap
 
 /* Компьютер: всё плотнее, чем на телефоне, где нужны крупные буквы и кнопки под палец. */
 @media(min-width:1021px){
-body{font-size:15px}.wrap{max-width:1080px}section{padding-block:44px}
-h1{font-size:36px}h2{font-size:25px}h3{font-size:16.5px}.lead{font-size:16.5px}
+body{font-size:15px}.wrap{--pad:24px;--w:clamp(860px,(100vh - 176px)*1.69,1000px);max-width:calc(var(--w) + 2*var(--pad));padding-inline:var(--pad)}section{padding-block:32px}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:16px}.lead{font-size:15.5px}
 .small,small,.sum,.none,.kind,.field,.tip,.copy,.changes b,.release time,.release small,pre{font-size:13px}
-.logo{font-size:18px;min-height:36px}.logo svg{width:28px;height:28px}header .wrap{padding-block:6px}
-.jump .wrap{flex-wrap:wrap}.menu a{font-size:15px;padding:7px 9px}.langs a{font-size:13px;padding:7px}.jump a{font-size:15px;padding:9px 12px}
-.hero{padding-top:36px}.hero .intro{gap:12px 48px}.hero .shot{margin-top:20px;transform:translateY(32px)}
-.after{padding-top:76px}.top+.after{padding-top:44px}.top{padding-block:32px}
-.actions{margin:18px 0}.main,.second,.get{min-height:40px;padding:6px 16px}
-.points article{gap:40px;margin-block:40px}.two{gap:16px 48px}
-.panel span{font-size:15px;padding:7px 14px}.arrow{font-size:40px}.panels{padding:20px}.ways{padding:20px}
+.logo{font-size:17px;min-height:32px}.logo svg{width:26px;height:26px}header .wrap{padding-block:4px;column-gap:14px}.menu{gap:0}
+.jump .wrap{flex-wrap:wrap;max-width:none;padding-left:max(var(--pad) - 9px,(100% - var(--w))/2 - 9px)}.menu a{font-size:14.5px;padding:4px 7px}.langs a{font-size:13px;padding:4px 7px}.jump a{font-size:14px;line-height:22px;padding:6px 9px}
+/* На главной снимок программы помещается в окно целиком: от высоты окна зависит --w */
+.hero{padding-top:10px}.hero .intro{display:block}.hero h1{font-size:28px;margin:0 0 6px}.hero .intro>div{display:flex;gap:14px;align-items:center;justify-content:space-between}.hero .lead,.hero .actions{margin:0}.hero .lead{font-size:14.5px;line-height:1.5}.hero .actions{flex:none;gap:8px}.hero .actions a{font-size:14px;padding-inline:11px}.hero .shot{margin:10px 0 0;transform:none}
+.after{padding-top:32px}.top+.after{padding-top:28px}.top{padding-block:20px 22px}.top .lead{max-width:80ch}
+.actions{margin:14px 0}.main,.second,.get{min-height:36px;padding:5px 14px}
+.points article{gap:32px;margin-block:30px}.two{gap:16px 48px}
+.panel span{font-size:14.5px;padding:4px 14px}.arrow{font-size:36px}.panels{padding:16px}.ways{padding:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.top+.after .exchange:first-child{margin-top:0}
 .phones{max-width:860px;gap:20px;grid-template-columns:repeat(4,1fr)}
-.systems h3{font-size:20px}.release{padding:16px 0;grid-template-columns:160px 1fr}.release h2,.release h3{font-size:18px}
+.systems{grid-template-columns:repeat(4,1fr)}.systems h3{font-size:20px}.release{padding:16px 0;grid-template-columns:160px 1fr}.release h2,.release h3{font-size:18px}
 .changes li{grid-template-columns:92px 1fr;margin-bottom:6px}.changes b{line-height:23px}
 .seg button{font-size:15px;min-height:36px;padding:6px 12px}input[type=search]{min-height:40px;padding:6px 10px}
 .notes li{padding:8px 0}.keys div{padding:7px 0}#main .list{gap:18px 36px}.cards{gap:22px 36px}
