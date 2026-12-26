@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Otaman plugins: ready examples and how to make your own</title>
 <meta name="description" content="Plugins for the Otaman file manager: .torrent viewer, .asar archives, cloud storage, columns and commands. Write them in Python, Node.js, PowerShell or any other language.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/plugins/">
@@ -38,8 +56,8 @@
 <section class="grey"><div class="wrap"><h2>What a plugin can add</h2><dl class="list"><div><dt>Command</dt><dd>An action on selected files in the menu, with progress and cancel</dd></div><div><dt>Viewer</dt><dd>Showing an unknown format with <code>F3</code> as a page, text or a picture</dd></div><div><dt>Archive</dt><dd>A format that opens as a folder, for reading only</dd></div><div><dt>Storage</dt><dd>Your own cloud or server in the Network section</dd></div><div><dt>Column</dt><dd>Your own value next to each file</dd></div></dl></div></section>
 <section id="make"><div class="wrap two"><div><h2>Make your own</h2><p>Two files: a description, <code>plugin.json</code>, and the program itself. It reads requests from standard input and writes answers to standard output, as in JSON-RPC 2.0.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p><p><a class="more" href="../../en/plugins/guide/">The full guide</a></p></div><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -48,11 +66,11 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Hello&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
 }</code></pre></div></div></section></main>
 <footer><nav class="bar" aria-label="Sections"><a href="../../en/"><b>1</b><span>Home</span></a><a href="../../en/features/"><b>2</b><span>Features</span></a><a href="../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../en/download/"><b>4</b><span>Install</span></a><a href="../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../en/total-commander/"><b>8</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../en/feed.xml">New versions by RSS</a></p></div></footer>

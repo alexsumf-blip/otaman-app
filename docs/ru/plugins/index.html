@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Плагины для Otaman: готовые примеры и как создать свой</title>
 <meta name="description" content="Плагины файлового менеджера Otaman: просмотр .torrent, архивы .asar, облачные хранилища, столбцы и команды. Пишутся на Python, Node.js, PowerShell и любом другом языке.">
 <link rel="canonical" href="https://otaman.diy-app.org/ru/plugins/">
@@ -38,8 +56,8 @@
 <section class="grey"><div class="wrap"><h2>Что может добавить плагин</h2><dl class="list"><div><dt>Команда</dt><dd>Действие с выбранными файлами в меню, с ходом работы и отменой</dd></div><div><dt>Просмотр</dt><dd>Показ незнакомого формата по <code>F3</code> страницей, текстом или картинкой</dd></div><div><dt>Архив</dt><dd>Формат, который открывается папкой, только для чтения</dd></div><div><dt>Хранилище</dt><dd>Своё облако или сервер в разделе «Сеть»</dd></div><div><dt>Столбец</dt><dd>Своё значение рядом с каждым файлом</dd></div></dl></div></section>
 <section id="make"><div class="wrap two"><div><h2>Сделать свой</h2><p>Два файла: описание <code>plugin.json</code> и сама программа. Она читает запросы из стандартного ввода и пишет ответы в стандартный вывод, как в JSON-RPC 2.0.</p><p>Плагин работает с вашими правами и может менять ваши файлы. Включайте только то, чему доверяете.</p><p><a class="more" href="../../ru/plugins/guide/">Руководство целиком</a></p></div><div class="code tall"><button type="button" class="copy" data-done="Скопировано">Копировать</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -48,11 +66,11 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
 }</code></pre></div></div></section></main>
 <footer><nav class="bar" aria-label="Разделы"><a href="../../ru/"><b>1</b><span>Главная</span></a><a href="../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../ru/total-commander/"><b>8</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Ubuntu, папки и серверы на них вымышленные.</p><p><a href="../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>

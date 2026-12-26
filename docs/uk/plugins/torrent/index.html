@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Перегляд .torrent: плагін для Otaman</title>
 <meta name="description" content="Показує, які файли описано в торенті. Плагін файлового менеджера Otaman з відкритим прикладом коду.">
 <link rel="canonical" href="https://otaman.diy-app.org/uk/plugins/torrent/">
@@ -37,8 +55,8 @@
 <section><div class="wrap two"><div><p>Натисніть <code>F3</code> на файлі .torrent: відкриється сторінка з назвою, списком файлів і їхніми розмірами. Добрий зразок для перегляду будь-якого власного формату.</p><h2>Як увімкнути</h2><p>Відкрийте «Налаштування», «Плагіни…», «Додати приклад», виберіть його й позначте у списку. Otaman покаже, що саме запускатиметься.</p><p>Плагін працює з вашими правами й може змінювати ваші файли. Вмикайте лише те, чому довіряєте.</p></div><dl class="list one"><div><dt>Перегляд</dt><dd>Показ незнайомого формату за <code>F3</code> сторінкою, текстом або картинкою</dd></div><div><dt>Що потрібно</dt><dd>Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Опис plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;torrent&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Просмотр .torrent&quot;, &quot;uk&quot;: &quot;Перегляд .torrent&quot;, &quot;en&quot;: &quot;.torrent viewer&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Показывает, какие файлы описаны в торренте.&quot;, &quot;uk&quot;: &quot;Показує, які файли описано в торенті.&quot;, &quot;en&quot;: &quot;Shows which files a torrent describes.&quot; },
+  &quot;name&quot;: { &quot;uk&quot;: &quot;Перегляд .torrent&quot;, &quot;en&quot;: &quot;.torrent viewer&quot; },
+  &quot;about&quot;: { &quot;uk&quot;: &quot;Показує, які файли описано в торенті.&quot;, &quot;en&quot;: &quot;Shows which files a torrent describes.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -47,7 +65,7 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;torrent.py&quot;]
   },
   &quot;view&quot;: [&quot;torrent&quot;]
-}</code></pre></div><h2>Код плагіна</h2><h3><code>torrent.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code># Просмотр файлов .torrent по F3. Нужен только Python 3.
+}</code></pre></div><h2>Код плагіна</h2><h3><code>torrent.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code># Перегляд файлів .torrent за F3. Потрібен лише Python 3.
 import html
 import json
 import struct
@@ -56,7 +74,6 @@ import sys
 JSON, BYTES = 0, 1
 
 WORDS = {
-    &quot;ru&quot;: (&quot;Название&quot;, &quot;Файлов&quot;, &quot;Всего&quot;, &quot;Файл&quot;, &quot;Размер, байт&quot;),
     &quot;uk&quot;: (&quot;Назва&quot;, &quot;Файлів&quot;, &quot;Усього&quot;, &quot;Файл&quot;, &quot;Розмір, байтів&quot;),
     &quot;en&quot;: (&quot;Name&quot;, &quot;Files&quot;, &quot;Total&quot;, &quot;File&quot;, &quot;Size, bytes&quot;),
 }
@@ -82,13 +99,13 @@ def answer(q, result=None, error=None, data=None):
         message[&quot;error&quot;] = {&quot;code&quot;: 1, &quot;message&quot;: error}
     frame(JSON, json.dumps(message).encode(&quot;utf-8&quot;))
     if data is not None:
-        # Двоичные данные идут отдельным кадром сразу за ответом.
+        # Двійкові дані йдуть окремим кадром одразу за відповіддю.
         frame(BYTES, data)
     sys.stdout.buffer.flush()
 
 
 def bdecode(b, i=0):
-    &quot;&quot;&quot;Разбирает bencode, формат торрентов. Возвращает значение и место после него.&quot;&quot;&quot;
+    &quot;&quot;&quot;Розбирає bencode, формат торентів. Повертає значення й місце після нього.&quot;&quot;&quot;
     c = b[i : i + 1]
     if c == b&quot;i&quot;:
         end = b.index(b&quot;e&quot;, i)

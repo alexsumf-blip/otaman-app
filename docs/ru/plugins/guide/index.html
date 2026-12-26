@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Как создать плагин для Otaman: руководство</title>
 <meta name="description" content="Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.">
 <link rel="canonical" href="https://otaman.diy-app.org/ru/plugins/guide/">
@@ -65,8 +83,8 @@
 <p>Создайте в папке плагинов свою папку, а в ней файл <code>plugin.json</code> в кодировке UTF-8. Так он выглядит у первого примера:</p>
 <pre tabindex="0"><code class="language-json">{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -75,11 +93,11 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
 }
 </code></pre>
@@ -97,7 +115,7 @@
 </tr>
 <tr>
 <td><code>name</code>, <code>about</code></td>
-<td>название и описание: строка или свой текст для <code>ru</code>, <code>uk</code> и <code>en</code></td>
+<td>название и описание: строка или свой текст для каждого языка, например <code>ru</code> и <code>en</code></td>
 </tr>
 <tr>
 <td><code>version</code>, <code>author</code></td>

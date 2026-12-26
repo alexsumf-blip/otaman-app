@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Архіви .asar: плагін для Otaman</title>
 <meta name="description" content="Відкриває як папки файли app.asar, у яких лежать програми на Electron. Плагін файлового менеджера Otaman з відкритим прикладом коду.">
 <link rel="canonical" href="https://otaman.diy-app.org/uk/plugins/asar/">
@@ -37,9 +55,8 @@
 <section><div class="wrap two"><div><p>У файлах app.asar лежать програми на Electron. З плагіном такий файл відкривається за Enter як папка, і з нього можна дістати що завгодно.</p><h2>Як увімкнути</h2><p>Відкрийте «Налаштування», «Плагіни…», «Додати приклад», виберіть його й позначте у списку. Otaman покаже, що саме запускатиметься.</p><p>Плагін працює з вашими правами й може змінювати ваші файли. Вмикайте лише те, чому довіряєте.</p></div><dl class="list one"><div><dt>Архів</dt><dd>Формат, який відкривається папкою, лише для читання</dd></div><div><dt>Що потрібно</dt><dd>Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Опис plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;asar&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Архивы .asar&quot;, &quot;uk&quot;: &quot;Архіви .asar&quot;, &quot;en&quot;: &quot;.asar archives&quot; },
+  &quot;name&quot;: { &quot;uk&quot;: &quot;Архіви .asar&quot;, &quot;en&quot;: &quot;.asar archives&quot; },
   &quot;about&quot;: {
-    &quot;ru&quot;: &quot;Открывает как папки файлы app.asar, в которых лежат программы на Electron.&quot;,
     &quot;uk&quot;: &quot;Відкриває як папки файли app.asar, у яких лежать програми на Electron.&quot;,
     &quot;en&quot;: &quot;Opens app.asar files, where Electron programs are kept, as folders.&quot;
   },
@@ -51,7 +68,7 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;asar.py&quot;]
   },
   &quot;archives&quot;: [&quot;asar&quot;]
-}</code></pre></div><h2>Код плагіна</h2><h3><code>asar.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code># Архивы .asar как папки. Нужен только Python 3.
+}</code></pre></div><h2>Код плагіна</h2><h3><code>asar.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code># Архіви .asar як папки. Потрібен лише Python 3.
 import json
 import os
 import struct
@@ -61,10 +78,10 @@ JSON, BYTES = 0, 1
 
 
 def frame():
-    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;Один кадр: довжина (4 байти), тип (1 байт), дані.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman закрився
     size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return kind, sys.stdin.buffer.read(size)
 
@@ -73,17 +90,17 @@ def send(message, data=None):
     text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
     sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
     if data is not None:
-        # Двоичные данные идут отдельным кадром сразу за ответом.
+        # Двійкові дані йдуть окремим кадром одразу за відповіддю.
         sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
     sys.stdout.buffer.flush()
 
 
-# Оглавление последнего архива: файлы из него обычно достают подряд.
+# Зміст останнього архіву: файли з нього зазвичай дістають поспіль.
 kept = {&quot;key&quot;: None, &quot;items&quot;: []}
 
 
 def contents(path):
-    &quot;&quot;&quot;Все файлы и папки архива по порядку: описание для Otaman и место в файле.&quot;&quot;&quot;
+    &quot;&quot;&quot;Усі файли й папки архіву по порядку: опис для Otaman і місце у файлі.&quot;&quot;&quot;
     s = os.stat(path)
     key = (path, s.st_size, s.st_mtime)
     if kept[&quot;key&quot;] == key:
@@ -101,7 +118,7 @@ def contents(path):
                 items.append(({&quot;path&quot;: prefix + name, &quot;folder&quot;: True}, None, 0))
                 walk(x, prefix + name + &quot;/&quot;)
             elif &quot;offset&quot; in x:
-                # Файлы с пометкой `unpacked` лежат рядом с архивом, их здесь нет.
+                # Файли з позначкою `unpacked` лежать поруч з архівом, тут їх немає.
                 items.append(({&quot;path&quot;: prefix + name, &quot;size&quot;: x[&quot;size&quot;]}, 8 + whole + int(x[&quot;offset&quot;]), x[&quot;size&quot;]))
 
     walk(tree, &quot;&quot;)
@@ -113,7 +130,7 @@ def read(p):
     _, start, size = contents(p[&quot;path&quot;])[p[&quot;index&quot;]]
     with open(p[&quot;path&quot;], &quot;rb&quot;) as f:
         f.seek(start + p[&quot;offset&quot;])
-        # Пустой ответ значит, что файл кончился.
+        # Порожня відповідь означає, що файл скінчився.
         return f.read(max(0, min(p[&quot;length&quot;], size - p[&quot;offset&quot;])))
 
 

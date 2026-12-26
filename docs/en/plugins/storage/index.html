@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>A folder as a storage: a plugin for Otaman</title>
 <meta name="description" content="Shows a folder of this computer in Network. A sample for your own cloud: replace the disk work with requests to it. A plugin for the Otaman file manager with its sample code.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/plugins/storage/">
@@ -37,10 +55,8 @@
 <section><div class="wrap two"><div><p>A complete sample of a cloud: sign-in with a password, listing, reading, writing, renaming and free space. Replace the disk work with requests to your own service.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Storage</dt><dd>Your own cloud or server in the Network section</dd></div><div><dt>What it needs</dt><dd>Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;storage&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Папка как хранилище&quot;, &quot;uk&quot;: &quot;Папка як сховище&quot;, &quot;en&quot;: &quot;A folder as a storage&quot; },
+  &quot;name&quot;: { &quot;en&quot;: &quot;A folder as a storage&quot; },
   &quot;about&quot;: {
-    &quot;ru&quot;: &quot;Показывает папку этого компьютера в «Сети». Образец для своего облака: замените работу с диском запросами к нему.&quot;,
-    &quot;uk&quot;: &quot;Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї.&quot;,
     &quot;en&quot;: &quot;Shows a folder of this computer in Network. A sample for your own cloud: replace the disk work with requests to it.&quot;
   },
   &quot;version&quot;: &quot;1.0&quot;,
@@ -53,15 +69,15 @@
   &quot;storages&quot;: [
     {
       &quot;id&quot;: &quot;folder&quot;,
-      &quot;title&quot;: { &quot;ru&quot;: &quot;Папка (пример плагина)&quot;, &quot;uk&quot;: &quot;Папка (приклад плагіна)&quot;, &quot;en&quot;: &quot;Folder (plugin example)&quot; },
+      &quot;title&quot;: { &quot;en&quot;: &quot;Folder (plugin example)&quot; },
       &quot;fields&quot;: [
-        { &quot;key&quot;: &quot;root&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Папка&quot;, &quot;uk&quot;: &quot;Папка&quot;, &quot;en&quot;: &quot;Folder&quot; } },
-        { &quot;key&quot;: &quot;password&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Пароль (в примере: otaman)&quot;, &quot;uk&quot;: &quot;Пароль (у прикладі: otaman)&quot;, &quot;en&quot;: &quot;Password (otaman in this example)&quot; }, &quot;kind&quot;: &quot;password&quot; }
+        { &quot;key&quot;: &quot;root&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Folder&quot; } },
+        { &quot;key&quot;: &quot;password&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Password (otaman in this example)&quot; }, &quot;kind&quot;: &quot;password&quot; }
       ]
     }
   ]
-}</code></pre></div><h2>Plugin code</h2><h3><code>storage.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Хранилище для «Сети» Otaman. Нужен только Python 3.
-# Здесь это обычная папка; чтобы сделать своё облако, замените тело функций ниже.
+}</code></pre></div><h2>Plugin code</h2><h3><code>storage.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># A storage for the Network section of Otaman. Needs only Python 3.
+# Here it is an ordinary folder; to make your own cloud, replace the functions below.
 import json
 import os
 import shutil
@@ -72,10 +88,10 @@ JSON, BYTES = 0, 1
 
 
 def frame():
-    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;One frame: length (4 bytes), type (1 byte), data.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman has closed
     size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return kind, sys.stdin.buffer.read(size)
 
@@ -84,13 +100,13 @@ def send(message, data=None):
     text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
     sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
     if data is not None:
-        # Двоичные данные идут отдельным кадром сразу за ответом.
+        # Binary data goes in a separate frame right after the answer.
         sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
     sys.stdout.buffer.flush()
 
 
 class Refused(Exception):
-    &quot;&quot;&quot;Отказ с понятной Otaman причиной: 401, 403, 404, 409 и так далее.&quot;&quot;&quot;
+    &quot;&quot;&quot;A refusal with a reason Otaman understands: 401, 403, 404, 409 and so on.&quot;&quot;&quot;
 
     def __init__(self, code, message=&quot;&quot;):
         super().__init__(message)
@@ -101,7 +117,7 @@ root = &quot;&quot;
 
 
 def real(path):
-    &quot;&quot;&quot;Путь в хранилище начинается с `/`. Наружу из папки он вести не должен.&quot;&quot;&quot;
+    &quot;&quot;&quot;A path in the storage starts with `/`. It must not lead out of the folder.&quot;&quot;&quot;
     full = os.path.realpath(os.path.join(root, *path.strip(&quot;/&quot;).split(&quot;/&quot;)))
     if full != root and not full.startswith(root.rstrip(os.sep) + os.sep):
         raise Refused(403, path)
@@ -130,7 +146,7 @@ def listing(p):
         try:
             out.append(about(os.path.join(folder, name), name))
         except OSError:
-            pass  # файл успели удалить или это оборванная ссылка
+            pass  # the file is already deleted, or this is a broken link
     return {&quot;entries&quot;: out}
 
 
@@ -142,13 +158,13 @@ def stat(p):
 def read(p):
     with open(real(p[&quot;path&quot;]), &quot;rb&quot;) as f:
         f.seek(p[&quot;offset&quot;])
-        # Пустой ответ значит, что файл кончился.
+        # An empty answer means the end of the file.
         return {&quot;data&quot;: True}, f.read(p[&quot;length&quot;])
 
 
 def write(p, data):
     path = real(p[&quot;path&quot;])
-    # Первый кусок создаёт файл заново, остальные дописывают его.
+    # The first piece creates the file anew, the others add to it.
     with open(path, &quot;r+b&quot; if p[&quot;offset&quot;] else &quot;wb&quot;) as f:
         f.seek(p[&quot;offset&quot;])
         f.write(data)
@@ -206,7 +222,7 @@ while True:
         break
     if &quot;id&quot; not in q:
         continue
-    # Содержимое файла приходит следующим кадром, и прочитать его надо всегда.
+    # The file contents come in the next frame, and you always have to read it.
     extra = [frame()[1]] if params.get(&quot;data&quot;) else []
     try:
         if method == &quot;initialize&quot;:

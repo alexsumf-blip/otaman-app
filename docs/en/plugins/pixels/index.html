@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Picture size: a plugin for Otaman</title>
 <meta name="description" content="Adds a column with the width and height of PNG, GIF and JPEG pictures. A plugin for the Otaman file manager with its sample code.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/plugins/pixels/">
@@ -37,10 +55,8 @@
 <section><div class="wrap two"><div><p>The width and height of pictures show right in the list. The plugin is asked only about the pictures on the screen.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Column</dt><dd>Your own value next to each file</dd></div><div><dt>What it needs</dt><dd>Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;pixels&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Размер картинки&quot;, &quot;uk&quot;: &quot;Розмір картинки&quot;, &quot;en&quot;: &quot;Picture size&quot; },
+  &quot;name&quot;: { &quot;en&quot;: &quot;Picture size&quot; },
   &quot;about&quot;: {
-    &quot;ru&quot;: &quot;Добавляет столбец с шириной и высотой картинок PNG, GIF и JPEG.&quot;,
-    &quot;uk&quot;: &quot;Додає стовпець із шириною та висотою картинок PNG, GIF і JPEG.&quot;,
     &quot;en&quot;: &quot;Adds a column with the width and height of PNG, GIF and JPEG pictures.&quot;
   },
   &quot;version&quot;: &quot;1.0&quot;,
@@ -51,9 +67,9 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;pixels.py&quot;]
   },
   &quot;columns&quot;: [
-    { &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Картинка&quot;, &quot;uk&quot;: &quot;Картинка&quot;, &quot;en&quot;: &quot;Picture&quot; }, &quot;files&quot;: [&quot;png&quot;, &quot;gif&quot;, &quot;jpg&quot;, &quot;jpeg&quot;], &quot;width&quot;: 8 }
+    { &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Picture&quot; }, &quot;files&quot;: [&quot;png&quot;, &quot;gif&quot;, &quot;jpg&quot;, &quot;jpeg&quot;], &quot;width&quot;: 8 }
   ]
-}</code></pre></div><h2>Plugin code</h2><h3><code>pixels.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Столбец с размером картинки. Нужен только Python 3.
+}</code></pre></div><h2>Plugin code</h2><h3><code>pixels.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># A column with the picture size. Needs only Python 3.
 import json
 import struct
 import sys
@@ -62,10 +78,10 @@ JSON, BYTES = 0, 1
 
 
 def frame():
-    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;One frame: length (4 bytes), type (1 byte), data.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman has closed
     size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return kind, sys.stdin.buffer.read(size)
 
@@ -74,13 +90,13 @@ def send(message, data=None):
     text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
     sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
     if data is not None:
-        # Двоичные данные идут отдельным кадром сразу за ответом.
+        # Binary data goes in a separate frame right after the answer.
         sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
     sys.stdout.buffer.flush()
 
 
 def jpeg(f):
-    &quot;&quot;&quot;Размер записан в одном из блоков SOF, до него надо дойти.&quot;&quot;&quot;
+    &quot;&quot;&quot;The size is in one of the SOF blocks, we have to get to it.&quot;&quot;&quot;
     f.seek(2)
     while True:
         while (b := f.read(1)) != b&quot;\xff&quot;:
@@ -107,7 +123,7 @@ def pixels(path):
 
 
 def cell(path):
-    # Испорченная картинка не повод оставить без ответа остальные.
+    # A broken picture is no reason to leave the others unanswered.
     try:
         size = pixels(path)
         return f&quot;{size[0]} × {size[1]}&quot; if size else &quot;&quot;
@@ -126,7 +142,7 @@ while True:
     if method == &quot;initialize&quot;:
         send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;protocol&quot;: 1}})
     elif method == &quot;columns.get&quot;:
-        # На каждый файл строка, в ней по значению на каждый столбец из запроса.
+        # A row for each file, with a value for each requested column.
         send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;values&quot;: [[cell(path) for _ in params[&quot;columns&quot;]] for path in params[&quot;files&quot;]]}})
     else:
         send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: 405, &quot;message&quot;: method}})</code></pre></div></div></section></main>

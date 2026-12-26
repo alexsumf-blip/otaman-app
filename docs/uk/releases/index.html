@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Версії Otaman: що нового, що змінилося й виправлено</title>
 <meta name="description" content="Історія версій файлового менеджера Otaman: що додано, змінено й виправлено в кожній версії для Windows, macOS, Ubuntu і Android.">
 <link rel="canonical" href="https://otaman.diy-app.org/uk/releases/">
@@ -89,7 +107,7 @@
 <div class="release" id="v0.1.33"><div><h2><a href="#v0.1.33">0.1.33</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.33"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Google Диск як папка в «Мережі», документи Google завантажуються як Word, Excel, PowerPoint або PDF.</span></li></ul></div>
 <div class="release" id="v0.1.32"><div><h2><a href="#v0.1.32">0.1.32</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.32"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Сервери SFTP, FTP і FTPS: файли копіюються, редагуються й синхронізуються як на диску.</span></li><li data-type="add"><b class="add">Додано</b> <span>Паролі в зашифрованому файлі під майстер-паролем.</span></li></ul></div>
 <div class="release" id="v0.1.31"><div><h2><a href="#v0.1.31">0.1.31</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.31"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Якщо бракує прав, Otaman пропонує виконати саме цю дію від адміністратора.</span></li><li data-type="add"><b class="add">Додано</b> <span>Меню Провідника й системні значки файлів у Windows.</span></li></ul></div>
-<div class="release" id="v0.1.30"><div><h2><a href="#v0.1.30">0.1.30</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.30"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Розпізнавання тексту на картинках і в PDF: українська, англійська, російська. Усе на вашому комп’ютері.</span></li></ul></div>
+<div class="release" id="v0.1.30"><div><h2><a href="#v0.1.30">0.1.30</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.30"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Розпізнавання тексту на картинках і в PDF. Усе на вашому комп’ютері.</span></li></ul></div>
 <div class="release" id="v0.1.29"><div><h2><a href="#v0.1.29">0.1.29</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.29"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Мініатюри зберігаються на диску й відкриваються одразу. Розмір кешу налаштовується.</span></li></ul></div>
 <div class="release" id="v0.1.28"><div><h2><a href="#v0.1.28">0.1.28</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.28"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Перетягування файлів між панелями й іншими програмами, «Зберегти як» у редакторі.</span></li><li data-type="fix"><b class="fix">Виправлено</b> <span>Файл, кинутий у вікно, більше не відкривається замість самої програми.</span></li></ul></div>
 <div class="release" id="v0.1.27"><div><h2><a href="#v0.1.27">0.1.27</a></h2><time datetime="2026-12-24">24 грудня 2026 р.</time><small data-count="0.1.27"></small></div><ul class="changes"><li data-type="add"><b class="add">Додано</b> <span>Довідка з пошуком. Кнопка «?» відкриває розділ про те місце, де ви зараз.</span></li></ul></div>
