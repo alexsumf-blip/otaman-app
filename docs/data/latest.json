@@ -7,6 +7,14 @@
   "sha256": "0a408618c58dd0069970f0581fd63bcb8ea17dbd954d53a0964b1582ddb5c1a1",
   "date": "2026-12-26"
  },
+ "macos": {
+  "version": "0.1.84",
+  "name": "Otaman-0.1.84-macos-universal.dmg",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.84/Otaman-0.1.84-macos-universal.dmg",
+  "size": 53315350,
+  "sha256": "9c5c53d147922bfc844ed8ea4c55ba45da77f8a7060e5ddf1e656b1006c1e8fc",
+  "date": "2026-12-26"
+ },
  "ubuntu": {
   "version": "0.1.84",
   "name": "Otaman-0.1.84-ubuntu-amd64.deb",

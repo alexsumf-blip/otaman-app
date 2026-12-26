@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T12:01:52.724Z",
+ "updated": "2026-12-26T12:18:24.555Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -18,6 +18,12 @@
    "name": "Otaman-0.1.84-ubuntu-amd64.deb",
    "version": "0.1.84",
    "system": "ubuntu",
+   "count": 0
+  },
+  "946286446": {
+   "name": "Otaman-0.1.84-macos-universal.dmg",
+   "version": "0.1.84",
+   "system": "macos",
    "count": 0
   }
  },
