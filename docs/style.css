@@ -124,15 +124,17 @@ details{margin:0 0 32px}summary{cursor:pointer;color:var(--link);padding:8px 0}t
 
 /* Низ страницы: кнопки, как у F1–F10 */
 footer{background:var(--blue);color:#fff;--link:#5ff;font-size:15px}footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer p{margin:0}
-.bar{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#000}
+.bar{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:#000}
 .bar a{display:flex;text-decoration:none;color:#000;background:#c4c4c4;font-size:15px;line-height:1.25;min-height:44px}.bar b{background:#000;color:#fff;padding:0 7px;display:grid;place-items:center;font-family:var(--mono)}.bar span{padding:5px 9px;align-self:center}.bar a:hover{background:var(--cyan)}
 
 [data-hide=ru] a[lang=ru],[data-hide=uk] a[lang=uk]{display:none!important}
 .root{min-height:100vh;display:grid;place-items:center}.root h1{display:flex;align-items:center;gap:16px}.root h1 svg{width:64px;height:64px;border:1px solid #fff5;border-radius:14px}.root nav{border:4px double var(--cyan)}.root nav a{display:block;padding:12px 24px;color:var(--cyan);text-decoration:none}.root nav a:hover,.root nav a:focus-visible{background:var(--teal);color:#fff}.root b,.root span{display:block}
 
-@media(max-width:1240px){.bar{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1240px){.bar{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1020px){.menu{order:3;flex:1 0 100%;overflow-x:auto;margin-inline:-10px}.langs{margin-left:auto}}
 @media(max-width:800px){.hero .intro{grid-template-columns:1fr}.hero h1{margin:0}.points article,.points article:nth-child(even){grid-template-columns:1fr}.points article:nth-child(even) .shot{order:0}.release{grid-template-columns:1fr}.release>div:first-child{display:flex;align-items:baseline;gap:14px}.doc{grid-template-columns:1fr}.doc nav{position:static;max-height:260px;border:1px solid var(--line);padding:8px 14px}}
 @media(max-width:520px){.bar{grid-template-columns:1fr 1fr}body{font-size:16px}.changes li{grid-template-columns:1fr;gap:0}.panels{gap:6px;padding:10px 6px}.panel span{padding:10px 6px}.arrow{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{header nav,.bar,.copy{display:none}}
+.guides{list-style:none;padding:0;margin:22px 0;display:flex;flex-wrap:wrap;gap:10px}.guides a{display:block;padding:9px 14px;border:1px solid var(--line);font-weight:700}
+.keys.one{columns:auto}.keys.one dt{flex:none}.cards h2{font-size:1.2em;margin:0 0 6px}
