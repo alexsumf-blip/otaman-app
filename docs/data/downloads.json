@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:19:12.463Z",
+ "updated": "2026-12-26T18:27:25.111Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -120,6 +120,12 @@
    "name": "Otaman-0.1.92-windows-x64.exe",
    "version": "0.1.92",
    "system": "windows",
+   "count": 0
+  },
+  "947951984": {
+   "name": "Otaman-0.1.93-macos-universal.dmg",
+   "version": "0.1.93",
+   "system": "macos",
    "count": 0
   }
  },
