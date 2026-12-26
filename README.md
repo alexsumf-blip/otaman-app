@@ -95,3 +95,7 @@ The same two panels, made for a finger: swipe to see the other one. Archives ope
 </table>
 
 The full help is in the program itself, press `F1`. The screenshots were taken on Ubuntu and in the Android emulator; the folders and servers in them are made up.
+
+---
+
+<sub>For the owner: after uploading a new build, refresh the download links on the website right away with [Run workflow](https://github.com/alexsumf-blip/otaman-app/actions/workflows/site.yml). Otherwise they refresh by themselves every three hours.</sub>
