@@ -145,7 +145,7 @@ body{font-size:15px}.wrap{--pad:24px;--w:clamp(860px,(100vh - 176px)*1.69,1000px
 h1{font-size:30px}h2{font-size:22px}h3{font-size:16px}.lead{font-size:15.5px}
 .small,small,.sum,.none,.kind,.field,.tip,.copy,.changes b,.release time,.release small,pre{font-size:13px}
 .logo{font-size:17px;min-height:32px}.logo svg{width:26px;height:26px}header .wrap{padding-block:4px;column-gap:14px}.menu{gap:0}
-.jump .wrap{flex-wrap:wrap;max-width:none;padding-left:max(var(--pad) - 9px,(100% - var(--w))/2 - 9px)}.menu a{font-size:14.5px;padding:4px 7px}.langs a{font-size:13px;padding:4px 7px}.jump a{font-size:14px;line-height:22px;padding:6px 9px}
+.jump .wrap{justify-content:space-between;padding-inline:calc(var(--pad) - 6px)}.menu a{font-size:14.5px;padding:4px 7px}.langs a{font-size:13px;padding:4px 7px}.jump a{font-size:14px;line-height:22px;padding:6px}
 /* На главной снимок программы помещается в окно целиком: от высоты окна зависит --w */
 .hero{padding-top:10px}.hero .intro{display:block}.hero h1{font-size:28px;margin:0 0 6px}.hero .intro>div{display:flex;gap:14px;align-items:center;justify-content:space-between}.hero .lead,.hero .actions{margin:0}.hero .lead{font-size:14.5px;line-height:1.5}.hero .actions{flex:none;gap:8px}.hero .actions a{font-size:14px;padding-inline:11px}.hero .shot{margin:10px 0 0;transform:none}
 .after{padding-top:32px}.top+.after{padding-top:28px}.top{padding-block:20px 22px}.top .lead{max-width:80ch}
