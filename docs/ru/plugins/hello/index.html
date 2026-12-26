@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Первый плагин: плагин для Otaman</title>
 <meta name="description" content="Здоровается и считает выбранные файлы. Плагин файлового менеджера Otaman с открытым примером кода.">
 <link rel="canonical" href="https://otaman.diy-app.org/ru/plugins/hello/">
@@ -37,8 +55,8 @@
 <section><div class="wrap two"><div><p>С него проще всего начать: одна команда, две настройки и короткая программа. В Windows хватает встроенного PowerShell.</p><h2>Как включить</h2><p>Откройте «Настройки», «Плагины…», «Добавить пример», выберите его и отметьте в списке. Otaman покажет, что именно будет запускаться.</p><p>Плагин работает с вашими правами и может менять ваши файлы. Включайте только то, чему доверяете.</p></div><dl class="list one"><div><dt>Команда</dt><dd>Действие с выбранными файлами в меню, с ходом работы и отменой</dd></div><div><dt>Что нужно</dt><dd>Windows: ничего, macOS и Ubuntu: Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Описание plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопировано">Копировать</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -47,11 +65,11 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
 }</code></pre></div><h2>Код плагина</h2><h3><code>hello.ps1</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопировано">Копировать</button><pre tabindex="0"><code># Первый плагин для Otaman на PowerShell: он есть в каждой Windows.
 # Файл сохранён в UTF-8 с BOM, иначе Windows PowerShell испортит русские буквы.

@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Файловый менеджер для Windows без установки</title>
 <meta name="description" content="Otaman для Windows 10 и 11: один .exe без установки, две панели, SFTP и FTP, архивы, права NTFS, меню Проводника. Как запустить и пройти предупреждение SmartScreen.">
 <link rel="canonical" href="https://otaman.diy-app.org/ru/download/windows/">

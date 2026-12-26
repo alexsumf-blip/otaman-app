@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Лічильник рядків: плагін для Otaman</title>
 <meta name="description" content="Рахує рядки у вибраних текстових файлах. Плагін файлового менеджера Otaman з відкритим прикладом коду.">
 <link rel="canonical" href="https://otaman.diy-app.org/uk/plugins/lines/">
@@ -37,20 +55,20 @@
 <section><div class="wrap two"><div><p>Рахує рядки у вибраних текстових файлах. Показує, як повідомляти про хід довгої роботи і як вона скасовується.</p><h2>Як увімкнути</h2><p>Відкрийте «Налаштування», «Плагіни…», «Додати приклад», виберіть його й позначте у списку. Otaman покаже, що саме запускатиметься.</p><p>Плагін працює з вашими правами й може змінювати ваші файли. Вмикайте лише те, чому довіряєте.</p></div><dl class="list one"><div><dt>Команда</dt><dd>Дія з вибраними файлами в меню, з ходом роботи й скасуванням</dd></div><div><dt>Що потрібно</dt><dd>Node.js</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Опис plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;lines&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Счётчик строк&quot;, &quot;uk&quot;: &quot;Лічильник рядків&quot;, &quot;en&quot;: &quot;Line counter&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Считает строки в выбранных текстовых файлах.&quot;, &quot;uk&quot;: &quot;Рахує рядки у вибраних текстових файлах.&quot;, &quot;en&quot;: &quot;Counts lines in the selected text files.&quot; },
+  &quot;name&quot;: { &quot;uk&quot;: &quot;Лічильник рядків&quot;, &quot;en&quot;: &quot;Line counter&quot; },
+  &quot;about&quot;: { &quot;uk&quot;: &quot;Рахує рядки у вибраних текстових файлах.&quot;, &quot;en&quot;: &quot;Counts lines in the selected text files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: [&quot;node&quot;, &quot;lines.mjs&quot;],
   &quot;commands&quot;: [
     {
       &quot;id&quot;: &quot;count&quot;,
-      &quot;title&quot;: { &quot;ru&quot;: &quot;Посчитать строки&quot;, &quot;uk&quot;: &quot;Порахувати рядки&quot;, &quot;en&quot;: &quot;Count lines&quot; },
+      &quot;title&quot;: { &quot;uk&quot;: &quot;Порахувати рядки&quot;, &quot;en&quot;: &quot;Count lines&quot; },
       &quot;files&quot;: [&quot;txt&quot;, &quot;md&quot;, &quot;log&quot;, &quot;csv&quot;, &quot;json&quot;, &quot;xml&quot;, &quot;html&quot;, &quot;css&quot;, &quot;js&quot;, &quot;ts&quot;, &quot;py&quot;, &quot;rs&quot;],
       &quot;menu&quot;: true
     }
   ]
-}</code></pre></div><h2>Код плагіна</h2><h3><code>lines.mjs</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>// Считает строки и по дороге показывает ход работы. Нужен Node.js.
+}</code></pre></div><h2>Код плагіна</h2><h3><code>lines.mjs</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>// Рахує рядки й дорогою показує хід роботи. Потрібен Node.js.
 import { createReadStream } from &quot;node:fs&quot;;
 import { basename } from &quot;node:path&quot;;
 import { stdin, stdout } from &quot;node:process&quot;;
@@ -59,11 +77,11 @@ function send(message) {
   const data = Buffer.from(JSON.stringify({ jsonrpc: &quot;2.0&quot;, ...message }));
   const head = Buffer.alloc(5);
   head.writeUInt32BE(data.length, 0);
-  head[4] = 0; // 0 это JSON, 1 это двоичные данные
+  head[4] = 0; // 0 це JSON, 1 це двійкові дані
   stdout.write(Buffer.concat([head, data]));
 }
 
-/** Сообщения приходят кусками, поэтому сначала собираем их целиком. */
+/** Повідомлення приходять шматками, тому спершу збираємо їх повністю. */
 async function* messages() {
   let kept = Buffer.alloc(0);
   for await (const part of stdin) {
@@ -90,7 +108,7 @@ async function run(files) {
   const out = [];
   let total = 0;
   for (const [i, file] of files.entries()) {
-    // Окно Otaman покажет полоску и имя файла, там же кнопка «Отмена».
+    // Вікно Otaman покаже смужку й ім’я файлу, там же кнопка «Скасувати».
     send({ method: &quot;progress&quot;, params: { text: basename(file), done: i, total: files.length } });
     const n = await count(file);
     total += n;

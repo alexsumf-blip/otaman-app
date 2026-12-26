@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>.asar archives: a plugin for Otaman</title>
 <meta name="description" content="Opens app.asar files, where Electron programs are kept, as folders. A plugin for the Otaman file manager with its sample code.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/plugins/asar/">
@@ -37,10 +55,8 @@
 <section><div class="wrap two"><div><p>Electron programs are kept in app.asar files. With this plugin such a file opens with Enter as a folder, and you can take anything out of it.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Archive</dt><dd>A format that opens as a folder, for reading only</dd></div><div><dt>What it needs</dt><dd>Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;asar&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Архивы .asar&quot;, &quot;uk&quot;: &quot;Архіви .asar&quot;, &quot;en&quot;: &quot;.asar archives&quot; },
+  &quot;name&quot;: { &quot;en&quot;: &quot;.asar archives&quot; },
   &quot;about&quot;: {
-    &quot;ru&quot;: &quot;Открывает как папки файлы app.asar, в которых лежат программы на Electron.&quot;,
-    &quot;uk&quot;: &quot;Відкриває як папки файли app.asar, у яких лежать програми на Electron.&quot;,
     &quot;en&quot;: &quot;Opens app.asar files, where Electron programs are kept, as folders.&quot;
   },
   &quot;version&quot;: &quot;1.0&quot;,
@@ -51,7 +67,7 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;asar.py&quot;]
   },
   &quot;archives&quot;: [&quot;asar&quot;]
-}</code></pre></div><h2>Plugin code</h2><h3><code>asar.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Архивы .asar как папки. Нужен только Python 3.
+}</code></pre></div><h2>Plugin code</h2><h3><code>asar.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># .asar archives as folders. Needs only Python 3.
 import json
 import os
 import struct
@@ -61,10 +77,10 @@ JSON, BYTES = 0, 1
 
 
 def frame():
-    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;One frame: length (4 bytes), type (1 byte), data.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman has closed
     size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return kind, sys.stdin.buffer.read(size)
 
@@ -73,17 +89,17 @@ def send(message, data=None):
     text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
     sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
     if data is not None:
-        # Двоичные данные идут отдельным кадром сразу за ответом.
+        # Binary data goes in a separate frame right after the answer.
         sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
     sys.stdout.buffer.flush()
 
 
-# Оглавление последнего архива: файлы из него обычно достают подряд.
+# The contents of the last archive: its files are usually read one after another.
 kept = {&quot;key&quot;: None, &quot;items&quot;: []}
 
 
 def contents(path):
-    &quot;&quot;&quot;Все файлы и папки архива по порядку: описание для Otaman и место в файле.&quot;&quot;&quot;
+    &quot;&quot;&quot;All files and folders of the archive in order: a description for Otaman and the place in the file.&quot;&quot;&quot;
     s = os.stat(path)
     key = (path, s.st_size, s.st_mtime)
     if kept[&quot;key&quot;] == key:
@@ -101,7 +117,7 @@ def contents(path):
                 items.append(({&quot;path&quot;: prefix + name, &quot;folder&quot;: True}, None, 0))
                 walk(x, prefix + name + &quot;/&quot;)
             elif &quot;offset&quot; in x:
-                # Файлы с пометкой `unpacked` лежат рядом с архивом, их здесь нет.
+                # Files marked `unpacked` lie next to the archive, they are not in here.
                 items.append(({&quot;path&quot;: prefix + name, &quot;size&quot;: x[&quot;size&quot;]}, 8 + whole + int(x[&quot;offset&quot;]), x[&quot;size&quot;]))
 
     walk(tree, &quot;&quot;)
@@ -113,7 +129,7 @@ def read(p):
     _, start, size = contents(p[&quot;path&quot;])[p[&quot;index&quot;]]
     with open(p[&quot;path&quot;], &quot;rb&quot;) as f:
         f.seek(start + p[&quot;offset&quot;])
-        # Пустой ответ значит, что файл кончился.
+        # An empty answer means the end of the file.
         return f.read(max(0, min(p[&quot;length&quot;], size - p[&quot;offset&quot;])))
 
 

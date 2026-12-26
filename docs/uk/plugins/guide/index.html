@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Як створити плагін для Otaman: посібник</title>
 <meta name="description" content="Покроковий посібник із плагінів Otaman: файл plugin.json, протокол JSON-RPC, команди, перегляд, сховища, архіви й стовпці, з прикладами на Python і PowerShell.">
 <link rel="canonical" href="https://otaman.diy-app.org/uk/plugins/guide/">
@@ -65,8 +83,8 @@
 <p>Створіть у папці плагінів свою папку, а в ній файл <code>plugin.json</code> у кодуванні UTF-8. Такий він у першого прикладу:</p>
 <pre tabindex="0"><code class="language-json">{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -75,11 +93,11 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привіт&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
 }
 </code></pre>
@@ -97,7 +115,7 @@
 </tr>
 <tr>
 <td><code>name</code>, <code>about</code></td>
-<td>назва й опис: рядок або свій текст для <code>ru</code>, <code>uk</code> і <code>en</code></td>
+<td>назва й опис: рядок або свій текст для кожної мови, наприклад <code>uk</code> і <code>en</code></td>
 </tr>
 <tr>
 <td><code>version</code>, <code>author</code></td>
@@ -133,7 +151,7 @@
 <h3 id="s3">Крок 2. Програма</h3>
 <p>Otaman запускає її один раз, коли плагін уперше знадобився, і далі надсилає запити по одному. Запити приходять на стандартний ввід, відповіді пишуться у стандартний вивід. Ось перший приклад повністю:</p>
 <p><strong>macOS, Linux:</strong></p>
-<pre tabindex="0"><code class="language-python"># Первый плагин для Otaman. Нужен только Python 3, без дополнительных библиотек.
+<pre tabindex="0"><code class="language-python"># Перший плагін для Otaman. Потрібен лише Python 3, без додаткових бібліотек.
 import json
 import struct
 import sys
@@ -141,10 +159,10 @@ import sys
 JSON = 0
 
 def read():
-    &quot;&quot;&quot;Читает одно сообщение: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;Читає одне повідомлення: довжина (4 байти), тип (1 байт), дані.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman закрився
     size, _kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return json.loads(sys.stdin.buffer.read(size))
 
@@ -173,8 +191,8 @@ while True:
         send({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: -32601, &quot;message&quot;: method}})
 </code></pre>
 <p><strong>Windows:</strong></p>
-<pre tabindex="0"><code class="language-powershell"># Первый плагин для Otaman на PowerShell: он есть в каждой Windows.
-# Файл сохранён в UTF-8 с BOM, иначе Windows PowerShell испортит русские буквы.
+<pre tabindex="0"><code class="language-powershell"># Перший плагін для Otaman на PowerShell: він є в кожній Windows.
+# Файл збережено в UTF-8 з BOM, інакше Windows PowerShell зіпсує українські літери.
 $ErrorActionPreference = 'Stop'
 $in = [Console]::OpenStandardInput()
 $out = [Console]::OpenStandardOutput()
@@ -185,13 +203,13 @@ function ReadBytes([int]$count) {
     $have = 0
     while ($have -lt $count) {
         $n = $in.Read($buf, $have, $count - $have)
-        if ($n -eq 0) { exit }  # Otaman закрылся
+        if ($n -eq 0) { exit }  # Otaman закрився
         $have += $n
     }
     return ,$buf
 }
 
-# Одно сообщение: длина (4 байта, старший первым), тип (1 байт), данные.
+# Одне повідомлення: довжина (4 байти, старший перший), тип (1 байт), дані.
 function ReadMessage {
     $h = ReadBytes 5
     $size = (([int]$h[0]) * 16777216) + (([int]$h[1]) * 65536) + (([int]$h[2]) * 256) + $h[3]

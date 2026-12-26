@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>Otaman releases: what is new, changed and fixed</title>
 <meta name="description" content="The version history of the Otaman file manager: what was added, changed and fixed in every version for Windows, macOS, Ubuntu and Android.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/releases/">
@@ -89,7 +107,7 @@
 <div class="release" id="v0.1.33"><div><h2><a href="#v0.1.33">0.1.33</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.33"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Google Drive as a folder in Network. Google documents download as Word, Excel, PowerPoint or PDF.</span></li></ul></div>
 <div class="release" id="v0.1.32"><div><h2><a href="#v0.1.32">0.1.32</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.32"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>SFTP, FTP and FTPS servers: copy, edit and synchronise files as if they were on a disk.</span></li><li data-type="add"><b class="add">Added</b> <span>Passwords in an encrypted file under a master password.</span></li></ul></div>
 <div class="release" id="v0.1.31"><div><h2><a href="#v0.1.31">0.1.31</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.31"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>If you lack the rights, Otaman offers to do just that action as administrator.</span></li><li data-type="add"><b class="add">Added</b> <span>The Explorer menu and system file icons on Windows.</span></li></ul></div>
-<div class="release" id="v0.1.30"><div><h2><a href="#v0.1.30">0.1.30</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.30"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Text recognition in pictures and PDF files: English, Ukrainian, Russian. All on your computer.</span></li></ul></div>
+<div class="release" id="v0.1.30"><div><h2><a href="#v0.1.30">0.1.30</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.30"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Text recognition in pictures and PDF files. All on your computer.</span></li></ul></div>
 <div class="release" id="v0.1.29"><div><h2><a href="#v0.1.29">0.1.29</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.29"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Thumbnails are kept on disk and open at once. The cache size is adjustable.</span></li></ul></div>
 <div class="release" id="v0.1.28"><div><h2><a href="#v0.1.28">0.1.28</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.28"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Drag and drop between panels and other programs, and “Save as” in the editor.</span></li><li data-type="fix"><b class="fix">Fixed</b> <span>A file dropped on the window no longer opens in place of the program.</span></li></ul></div>
 <div class="release" id="v0.1.27"><div><h2><a href="#v0.1.27">0.1.27</a></h2><time datetime="2026-12-24">24 December 2026</time><small data-count="0.1.27"></small></div><ul class="changes"><li data-type="add"><b class="add">Added</b> <span>Help with search. The “?” button opens the section about where you are.</span></li></ul></div>

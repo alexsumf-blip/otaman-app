@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otaman: file manager, файловый менеджер, файловий менеджер</title>
+<title>Otaman: two-panel file manager</title>
 <meta name="description" content="A file manager with two panels: archives, SFTP, FTP and clouds, document viewer, search, folder sync and file transfer between computer and phone.">
 <link rel="canonical" href="https://otaman.diy-app.org/">
 <link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/">
@@ -15,10 +15,29 @@
 <link rel="stylesheet" href="style.css">
 <script>
 (() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<script>
+(() => {
   // Возврат сюда с выбранной страницы не должен снова уводить вперёд.
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch {}
-  const want = saved || (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2)).find((x) => ["ru","uk","en"].includes(x)) || "en";
+  if (saved === document.documentElement.dataset.hide) saved = null;
+  const want = saved || (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => ["ru","uk","en"].includes(x)) || "en";
   location.replace(want + "/");
 })();
 </script>

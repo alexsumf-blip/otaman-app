@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
 <title>First plugin: a plugin for Otaman</title>
 <meta name="description" content="Says hello and counts the selected files. A plugin for the Otaman file manager with its sample code.">
 <link rel="canonical" href="https://otaman.diy-app.org/en/plugins/hello/">
@@ -37,8 +55,8 @@
 <section><div class="wrap two"><div><p>The easiest place to start: one command, two settings and a short program. On Windows the built-in PowerShell is enough.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Command</dt><dd>An action on selected files in the menu, with progress and cancel</dd></div><div><dt>What it needs</dt><dd>Windows: nothing, macOS and Ubuntu: Python 3</dd></div></dl></div></section>
 <section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
   &quot;id&quot;: &quot;hello&quot;,
-  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
-  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;name&quot;: { &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
   &quot;version&quot;: &quot;1.0&quot;,
   &quot;protocol&quot;: 1,
   &quot;run&quot;: {
@@ -47,14 +65,14 @@
     &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
   },
   &quot;commands&quot;: [
-    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
   ],
   &quot;settings&quot;: [
-    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
-    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Hello&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
   ]
-}</code></pre></div><h2>Plugin code</h2><h3><code>hello.ps1</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Первый плагин для Otaman на PowerShell: он есть в каждой Windows.
-# Файл сохранён в UTF-8 с BOM, иначе Windows PowerShell испортит русские буквы.
+}</code></pre></div><h2>Plugin code</h2><h3><code>hello.ps1</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># The first plugin for Otaman in PowerShell: every Windows has it.
+# The file is saved as UTF-8 with BOM, otherwise Windows PowerShell breaks non-English letters.
 $ErrorActionPreference = 'Stop'
 $in = [Console]::OpenStandardInput()
 $out = [Console]::OpenStandardOutput()
@@ -65,13 +83,13 @@ function ReadBytes([int]$count) {
     $have = 0
     while ($have -lt $count) {
         $n = $in.Read($buf, $have, $count - $have)
-        if ($n -eq 0) { exit }  # Otaman закрылся
+        if ($n -eq 0) { exit }  # Otaman has closed
         $have += $n
     }
     return ,$buf
 }
 
-# Одно сообщение: длина (4 байта, старший первым), тип (1 байт), данные.
+# One message: length (4 bytes, high byte first), type (1 byte), data.
 function ReadMessage {
     $h = ReadBytes 5
     $size = (([int]$h[0]) * 16777216) + (([int]$h[1]) * 65536) + (([int]$h[2]) * 256) + $h[3]
@@ -105,7 +123,7 @@ while ($true) {
     elseif ($null -ne $q.id) {
         Send @{ jsonrpc = '2.0'; id = $q.id; error = @{ code = -32601; message = $q.method } }
     }
-}</code></pre></div><h3><code>hello.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Первый плагин для Otaman. Нужен только Python 3, без дополнительных библиотек.
+}</code></pre></div><h3><code>hello.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># The first plugin for Otaman. Needs only Python 3, no extra libraries.
 import json
 import struct
 import sys
@@ -114,10 +132,10 @@ JSON = 0
 
 
 def read():
-    &quot;&quot;&quot;Читает одно сообщение: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    &quot;&quot;&quot;Reads one message: length (4 bytes), type (1 byte), data.&quot;&quot;&quot;
     head = sys.stdin.buffer.read(5)
     if len(head) &lt; 5:
-        sys.exit()  # Otaman закрылся
+        sys.exit()  # Otaman has closed
     size, _kind = struct.unpack(&quot;&gt;IB&quot;, head)
     return json.loads(sys.stdin.buffer.read(size))
 
