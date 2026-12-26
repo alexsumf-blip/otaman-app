@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otaman plugins: ready examples and how to make your own</title>
+<meta name="description" content="Plugins for the Otaman file manager: .torrent viewer, .asar archives, cloud storage, columns and commands. Write them in Python, Node.js, PowerShell or any other language.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/plugins/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Otaman plugins: ready examples and how to make your own">
+<meta property="og:description" content="Plugins for the Otaman file manager: .torrent viewer, .asar archives, cloud storage, columns and commands. Write them in Python, Node.js, PowerShell or any other language.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/plugins/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two panels of Otaman: documents on the left, photo thumbnails on the right">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="preload" href="../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/plugins/","url":"https://otaman.diy-app.org/en/plugins/","name":"Otaman plugins: ready examples and how to make your own","description":"Plugins for the Otaman file manager: .torrent viewer, .asar archives, cloud storage, columns and commands. Write them in Python, Node.js, PowerShell or any other language.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Plugins","item":"https://otaman.diy-app.org/en/plugins/"}]}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../en/features/">Features</a><a href="../../en/exchange/">File exchange</a><a href="../../en/download/">Install</a><a href="../../en/plugins/" aria-current="page">Plugins</a><a href="../../en/releases/">What’s new</a><a href="../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../ru/plugins/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../uk/plugins/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../en/plugins/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Plugins</h1><p class="lead">A plugin is a separate program in its own folder. It may crash, but Otaman keeps working. Plugins work in the desktop version.</p></div></section>
+<section><div class="wrap"><h2>Ready plugins</h2><p>All of them already come with Otaman: “Settings”, “Plugins…”, then add an example.</p><div class="cards"><div><h3><a href="../../en/plugins/torrent/">.torrent viewer</a></h3><p class="kind">Viewer</p><p>Shows which files a torrent describes.</p></div><div><h3><a href="../../en/plugins/asar/">.asar archives</a></h3><p class="kind">Archive</p><p>Opens app.asar files, where Electron programs are kept, as folders.</p></div><div><h3><a href="../../en/plugins/pixels/">Picture size</a></h3><p class="kind">Column</p><p>Adds a column with the width and height of PNG, GIF and JPEG pictures.</p></div><div><h3><a href="../../en/plugins/lines/">Line counter</a></h3><p class="kind">Command</p><p>Counts lines in the selected text files.</p></div><div><h3><a href="../../en/plugins/storage/">A folder as a storage</a></h3><p class="kind">Storage</p><p>Shows a folder of this computer in Network. A sample for your own cloud: replace the disk work with requests to it.</p></div><div><h3><a href="../../en/plugins/hello/">First plugin</a></h3><p class="kind">Command</p><p>Says hello and counts the selected files.</p></div></div></div></section>
+<section class="grey"><div class="wrap"><h2>What a plugin can add</h2><dl class="list"><div><dt>Command</dt><dd>An action on selected files in the menu, with progress and cancel</dd></div><div><dt>Viewer</dt><dd>Showing an unknown format with <code>F3</code> as a page, text or a picture</dd></div><div><dt>Archive</dt><dd>A format that opens as a folder, for reading only</dd></div><div><dt>Storage</dt><dd>Your own cloud or server in the Network section</dd></div><div><dt>Column</dt><dd>Your own value next to each file</dd></div></dl></div></section>
+<section id="make"><div class="wrap two"><div><h2>Make your own</h2><p>Two files: a description, <code>plugin.json</code>, and the program itself. It reads requests from standard input and writes answers to standard output, as in JSON-RPC 2.0.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p><p><a class="more" href="../../en/plugins/guide/">The full guide</a></p></div><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;hello&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-ExecutionPolicy&quot;, &quot;Bypass&quot;, &quot;-File&quot;, &quot;hello.ps1&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;hello.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
+  },
+  &quot;commands&quot;: [
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+  ],
+  &quot;settings&quot;: [
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+  ]
+}</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../en/"><b>1</b><span>Home</span></a><a href="../../en/features/"><b>2</b><span>Features</span></a><a href="../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../en/download/"><b>4</b><span>Install</span></a><a href="../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../en/total-commander/"><b>8</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

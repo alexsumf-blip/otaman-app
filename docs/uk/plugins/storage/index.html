@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Папка як сховище: плагін для Otaman</title>
+<meta name="description" content="Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї. Плагін файлового менеджера Otaman з відкритим прикладом коду.">
+<link rel="canonical" href="https://otaman.diy-app.org/uk/plugins/storage/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/storage/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/storage/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/storage/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/storage/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../uk/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Папка як сховище: плагін для Otaman">
+<meta property="og:description" content="Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї. Плагін файлового менеджера Otaman з відкритим прикладом коду.">
+<meta property="og:url" content="https://otaman.diy-app.org/uk/plugins/storage/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-uk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дві панелі Otaman: документи ліворуч, мініатюри фотографій праворуч">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двопанельний файловий менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/uk/plugins/storage/","url":"https://otaman.diy-app.org/uk/plugins/storage/","name":"Папка як сховище: плагін для Otaman","description":"Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї. Плагін файлового менеджера Otaman з відкритим прикладом коду.","inLanguage":"uk","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-uk.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://otaman.diy-app.org/uk/"},{"@type":"ListItem","position":2,"name":"Плагіни","item":"https://otaman.diy-app.org/uk/plugins/"},{"@type":"ListItem","position":3,"name":"Папка як сховище","item":"https://otaman.diy-app.org/uk/plugins/storage/"}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">До вмісту</a>
+<header><div class="wrap"><a class="logo" href="../../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/" aria-current="page">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../../ru/plugins/storage/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/storage/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../../en/plugins/storage/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Папка як сховище</h1><p class="lead">Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї.</p></div></section>
+<section><div class="wrap two"><div><p>Повний зразок хмари: вхід із паролем, список, читання, запис, перейменування й вільне місце. Замініть роботу з диском запитами до свого сервісу.</p><h2>Як увімкнути</h2><p>Відкрийте «Налаштування», «Плагіни…», «Додати приклад», виберіть його й позначте у списку. Otaman покаже, що саме запускатиметься.</p><p>Плагін працює з вашими правами й може змінювати ваші файли. Вмикайте лише те, чому довіряєте.</p></div><dl class="list one"><div><dt>Сховище</dt><dd>Власна хмара або сервер у розділі «Мережа»</dd></div><div><dt>Що потрібно</dt><dd>Python 3</dd></div></dl></div></section>
+<section class="grey"><div class="wrap"><h2>Опис plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;storage&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Папка как хранилище&quot;, &quot;uk&quot;: &quot;Папка як сховище&quot;, &quot;en&quot;: &quot;A folder as a storage&quot; },
+  &quot;about&quot;: {
+    &quot;ru&quot;: &quot;Показывает папку этого компьютера в «Сети». Образец для своего облака: замените работу с диском запросами к нему.&quot;,
+    &quot;uk&quot;: &quot;Показує папку цього комп'ютера в «Мережі». Зразок для своєї хмари: замініть роботу з диском запитами до неї.&quot;,
+    &quot;en&quot;: &quot;Shows a folder of this computer in Network. A sample for your own cloud: replace the disk work with requests to it.&quot;
+  },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;py&quot;, &quot;-3&quot;, &quot;storage.py&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;storage.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;storage.py&quot;]
+  },
+  &quot;storages&quot;: [
+    {
+      &quot;id&quot;: &quot;folder&quot;,
+      &quot;title&quot;: { &quot;ru&quot;: &quot;Папка (пример плагина)&quot;, &quot;uk&quot;: &quot;Папка (приклад плагіна)&quot;, &quot;en&quot;: &quot;Folder (plugin example)&quot; },
+      &quot;fields&quot;: [
+        { &quot;key&quot;: &quot;root&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Папка&quot;, &quot;uk&quot;: &quot;Папка&quot;, &quot;en&quot;: &quot;Folder&quot; } },
+        { &quot;key&quot;: &quot;password&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Пароль (в примере: otaman)&quot;, &quot;uk&quot;: &quot;Пароль (у прикладі: otaman)&quot;, &quot;en&quot;: &quot;Password (otaman in this example)&quot; }, &quot;kind&quot;: &quot;password&quot; }
+      ]
+    }
+  ]
+}</code></pre></div><h2>Код плагіна</h2><h3><code>storage.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопійовано">Копіювати</button><pre tabindex="0"><code># Хранилище для «Сети» Otaman. Нужен только Python 3.
+# Здесь это обычная папка; чтобы сделать своё облако, замените тело функций ниже.
+import json
+import os
+import shutil
+import struct
+import sys
+
+JSON, BYTES = 0, 1
+
+
+def frame():
+    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    head = sys.stdin.buffer.read(5)
+    if len(head) &lt; 5:
+        sys.exit()  # Otaman закрылся
+    size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
+    return kind, sys.stdin.buffer.read(size)
+
+
+def send(message, data=None):
+    text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
+    sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
+    if data is not None:
+        # Двоичные данные идут отдельным кадром сразу за ответом.
+        sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
+    sys.stdout.buffer.flush()
+
+
+class Refused(Exception):
+    &quot;&quot;&quot;Отказ с понятной Otaman причиной: 401, 403, 404, 409 и так далее.&quot;&quot;&quot;
+
+    def __init__(self, code, message=&quot;&quot;):
+        super().__init__(message)
+        self.code = code
+
+
+root = &quot;&quot;
+
+
+def real(path):
+    &quot;&quot;&quot;Путь в хранилище начинается с `/`. Наружу из папки он вести не должен.&quot;&quot;&quot;
+    full = os.path.realpath(os.path.join(root, *path.strip(&quot;/&quot;).split(&quot;/&quot;)))
+    if full != root and not full.startswith(root.rstrip(os.sep) + os.sep):
+        raise Refused(403, path)
+    return full
+
+
+def about(path, name):
+    s = os.stat(path)
+    return {&quot;name&quot;: name, &quot;folder&quot;: os.path.isdir(path), &quot;size&quot;: s.st_size, &quot;modified&quot;: s.st_mtime * 1000}
+
+
+def open_storage(p):
+    global root
+    if p[&quot;fields&quot;][&quot;password&quot;] != &quot;otaman&quot;:
+        raise Refused(401)
+    root = os.path.realpath(os.path.expanduser(p[&quot;fields&quot;][&quot;root&quot;]))
+    if not p[&quot;fields&quot;][&quot;root&quot;] or not os.path.isdir(root):
+        raise Refused(404, p[&quot;fields&quot;][&quot;root&quot;])
+    return {&quot;start&quot;: &quot;/&quot;}
+
+
+def listing(p):
+    folder = real(p[&quot;path&quot;])
+    out = []
+    for name in os.listdir(folder):
+        try:
+            out.append(about(os.path.join(folder, name), name))
+        except OSError:
+            pass  # файл успели удалить или это оборванная ссылка
+    return {&quot;entries&quot;: out}
+
+
+def stat(p):
+    path = real(p[&quot;path&quot;])
+    return about(path, os.path.basename(path))
+
+
+def read(p):
+    with open(real(p[&quot;path&quot;]), &quot;rb&quot;) as f:
+        f.seek(p[&quot;offset&quot;])
+        # Пустой ответ значит, что файл кончился.
+        return {&quot;data&quot;: True}, f.read(p[&quot;length&quot;])
+
+
+def write(p, data):
+    path = real(p[&quot;path&quot;])
+    # Первый кусок создаёт файл заново, остальные дописывают его.
+    with open(path, &quot;r+b&quot; if p[&quot;offset&quot;] else &quot;wb&quot;) as f:
+        f.seek(p[&quot;offset&quot;])
+        f.write(data)
+    if p[&quot;last&quot;] and p[&quot;modified&quot;]:
+        os.utime(path, (p[&quot;modified&quot;] / 1000, p[&quot;modified&quot;] / 1000))
+
+
+def free_place(path, replace):
+    if not replace and os.path.lexists(path):
+        raise Refused(409, path)
+    return path
+
+
+def rename(p):
+    os.replace(real(p[&quot;from&quot;]), free_place(real(p[&quot;to&quot;]), p[&quot;replace&quot;]))
+
+
+def copy(p):
+    shutil.copy2(real(p[&quot;from&quot;]), free_place(real(p[&quot;to&quot;]), p[&quot;replace&quot;]))
+
+
+def delete(p):
+    path = real(p[&quot;path&quot;])
+    if not p[&quot;folder&quot;]:
+        os.remove(path)
+    elif os.listdir(path):
+        raise Refused(409, path)
+    else:
+        os.rmdir(path)
+
+
+def space(_):
+    s = shutil.disk_usage(root)
+    return {&quot;free&quot;: s.free, &quot;total&quot;: s.total}
+
+
+METHODS = {
+    &quot;storage.open&quot;: open_storage,
+    &quot;storage.list&quot;: listing,
+    &quot;storage.stat&quot;: stat,
+    &quot;storage.read&quot;: read,
+    &quot;storage.write&quot;: write,
+    &quot;storage.mkdir&quot;: lambda p: os.mkdir(real(p[&quot;path&quot;])),
+    &quot;storage.rename&quot;: rename,
+    &quot;storage.copy&quot;: copy,
+    &quot;storage.delete&quot;: delete,
+    &quot;storage.space&quot;: space,
+}
+
+while True:
+    _, raw = frame()
+    q = json.loads(raw)
+    method, params = q[&quot;method&quot;], q.get(&quot;params&quot;, {})
+    if method == &quot;shutdown&quot;:
+        break
+    if &quot;id&quot; not in q:
+        continue
+    # Содержимое файла приходит следующим кадром, и прочитать его надо всегда.
+    extra = [frame()[1]] if params.get(&quot;data&quot;) else []
+    try:
+        if method == &quot;initialize&quot;:
+            result = {&quot;protocol&quot;: 1}
+        elif method in METHODS:
+            result = METHODS[method](params, *extra)
+        else:
+            raise Refused(405, method)
+        result, data = result if isinstance(result, tuple) else (result, None)
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: result or {}}, data)
+    except Refused as e:
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: e.code, &quot;message&quot;: str(e)}})
+    except OSError as e:
+        code = {FileNotFoundError: 404, FileExistsError: 409, PermissionError: 403}.get(type(e), 1)
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: code, &quot;message&quot;: str(e)}})</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Розділи"><a href="../../../uk/"><b>1</b><span>Головна</span></a><a href="../../../uk/features/"><b>2</b><span>Можливості</span></a><a href="../../../uk/exchange/"><b>3</b><span>Обмін файлами</span></a><a href="../../../uk/download/"><b>4</b><span>Встановлення</span></a><a href="../../../uk/plugins/"><b>5</b><span>Плагіни</span></a><a href="../../../uk/releases/"><b>6</b><span>Що нового</span></a><a href="../../../uk/stats/"><b>7</b><span>Статистика</span></a><a href="../../../uk/total-commander/"><b>8</b><span>Перехід із Total Commander</span></a></nav><div class="wrap"><p>Знімки зроблено на Ubuntu, папки й сервери на них вигадані.</p><p><a href="../../../uk/feed.xml">Нові версії в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

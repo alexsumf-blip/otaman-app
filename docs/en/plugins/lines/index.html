@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line counter: a plugin for Otaman</title>
+<meta name="description" content="Counts lines in the selected text files. A plugin for the Otaman file manager with its sample code.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/plugins/lines/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/lines/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/lines/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/lines/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/lines/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Line counter: a plugin for Otaman">
+<meta property="og:description" content="Counts lines in the selected text files. A plugin for the Otaman file manager with its sample code.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/plugins/lines/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two panels of Otaman: documents on the left, photo thumbnails on the right">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/plugins/lines/","url":"https://otaman.diy-app.org/en/plugins/lines/","name":"Line counter: a plugin for Otaman","description":"Counts lines in the selected text files. A plugin for the Otaman file manager with its sample code.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Plugins","item":"https://otaman.diy-app.org/en/plugins/"},{"@type":"ListItem","position":3,"name":"Line counter","item":"https://otaman.diy-app.org/en/plugins/lines/"}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/" aria-current="page">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/plugins/lines/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/lines/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/lines/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Line counter</h1><p class="lead">Counts lines in the selected text files.</p></div></section>
+<section><div class="wrap two"><div><p>Counts lines in the selected text files. It shows how to report the progress of a long job and how it is cancelled.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Command</dt><dd>An action on selected files in the menu, with progress and cancel</dd></div><div><dt>What it needs</dt><dd>Node.js</dd></div></dl></div></section>
+<section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;lines&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Счётчик строк&quot;, &quot;uk&quot;: &quot;Лічильник рядків&quot;, &quot;en&quot;: &quot;Line counter&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Считает строки в выбранных текстовых файлах.&quot;, &quot;uk&quot;: &quot;Рахує рядки у вибраних текстових файлах.&quot;, &quot;en&quot;: &quot;Counts lines in the selected text files.&quot; },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: [&quot;node&quot;, &quot;lines.mjs&quot;],
+  &quot;commands&quot;: [
+    {
+      &quot;id&quot;: &quot;count&quot;,
+      &quot;title&quot;: { &quot;ru&quot;: &quot;Посчитать строки&quot;, &quot;uk&quot;: &quot;Порахувати рядки&quot;, &quot;en&quot;: &quot;Count lines&quot; },
+      &quot;files&quot;: [&quot;txt&quot;, &quot;md&quot;, &quot;log&quot;, &quot;csv&quot;, &quot;json&quot;, &quot;xml&quot;, &quot;html&quot;, &quot;css&quot;, &quot;js&quot;, &quot;ts&quot;, &quot;py&quot;, &quot;rs&quot;],
+      &quot;menu&quot;: true
+    }
+  ]
+}</code></pre></div><h2>Plugin code</h2><h3><code>lines.mjs</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>// Считает строки и по дороге показывает ход работы. Нужен Node.js.
+import { createReadStream } from &quot;node:fs&quot;;
+import { basename } from &quot;node:path&quot;;
+import { stdin, stdout } from &quot;node:process&quot;;
+
+function send(message) {
+  const data = Buffer.from(JSON.stringify({ jsonrpc: &quot;2.0&quot;, ...message }));
+  const head = Buffer.alloc(5);
+  head.writeUInt32BE(data.length, 0);
+  head[4] = 0; // 0 это JSON, 1 это двоичные данные
+  stdout.write(Buffer.concat([head, data]));
+}
+
+/** Сообщения приходят кусками, поэтому сначала собираем их целиком. */
+async function* messages() {
+  let kept = Buffer.alloc(0);
+  for await (const part of stdin) {
+    kept = Buffer.concat([kept, part]);
+    while (kept.length &gt;= 5 &amp;&amp; kept.length &gt;= 5 + kept.readUInt32BE(0)) {
+      const end = 5 + kept.readUInt32BE(0);
+      yield JSON.parse(kept.subarray(5, end).toString(&quot;utf8&quot;));
+      kept = kept.subarray(end);
+    }
+  }
+}
+
+async function count(file) {
+  let lines = 0;
+  let last = 10;
+  for await (const part of createReadStream(file)) {
+    for (const byte of part) if (byte === 10) lines++;
+    last = part.at(-1);
+  }
+  return last === 10 ? lines : lines + 1;
+}
+
+async function run(files) {
+  const out = [];
+  let total = 0;
+  for (const [i, file] of files.entries()) {
+    // Окно Otaman покажет полоску и имя файла, там же кнопка «Отмена».
+    send({ method: &quot;progress&quot;, params: { text: basename(file), done: i, total: files.length } });
+    const n = await count(file);
+    total += n;
+    out.push(`${basename(file)}: ${n}`);
+  }
+  if (files.length &gt; 1) out.push(`= ${total}`);
+  return { message: out.join(&quot;\n&quot;) };
+}
+
+for await (const { id, method, params } of messages()) {
+  if (method === &quot;initialize&quot;) send({ id, result: { protocol: 1 } });
+  else if (method === &quot;command.run&quot;) {
+    await run(params.files).then(
+      (result) =&gt; send({ id, result }),
+      (e) =&gt; send({ id, error: { code: 1, message: e.message } }),
+    );
+  } else if (method === &quot;shutdown&quot;) break;
+  else if (id !== undefined) send({ id, error: { code: -32601, message: method } });
+}</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/total-commander/"><b>8</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

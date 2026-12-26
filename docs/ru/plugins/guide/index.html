@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как создать плагин для Otaman: руководство</title>
+<meta name="description" content="Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.">
+<link rel="canonical" href="https://otaman.diy-app.org/ru/plugins/guide/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/guide/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/guide/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/guide/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/guide/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Как создать плагин для Otaman: руководство">
+<meta property="og:description" content="Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.">
+<meta property="og:url" content="https://otaman.diy-app.org/ru/plugins/guide/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Две панели Otaman: документы слева, миниатюры фотографий справа">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двухпанельный файловый менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/ru/plugins/guide/","url":"https://otaman.diy-app.org/ru/plugins/guide/","name":"Как создать плагин для Otaman: руководство","description":"Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.","inLanguage":"ru","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-ru.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://otaman.diy-app.org/ru/"},{"@type":"ListItem","position":2,"name":"Плагины","item":"https://otaman.diy-app.org/ru/plugins/"},{"@type":"ListItem","position":3,"name":"Руководство целиком","item":"https://otaman.diy-app.org/ru/plugins/guide/"}]},{"@type":"TechArticle","headline":"Как создать плагин для Otaman: руководство","description":"Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.","inLanguage":"ru","about":{"@id":"https://otaman.diy-app.org/#app"}}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/" aria-current="page">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/plugins/guide/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/plugins/guide/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/guide/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Как создать плагин для Otaman: руководство</h1><p class="lead">Пошаговое руководство по плагинам Otaman: файл <code>plugin.json</code>, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.</p></div></section><section><div class="wrap doc"><nav aria-label="Разделы"><a class="h2" href="#s1">Как сделать плагин</a><a class="h3" href="#s2">Шаг 1. Описание</a><a class="h3" href="#s3">Шаг 2. Программа</a><a class="h3" href="#s4">Шаг 3. Проверка</a><a class="h2" href="#s5">Запросы к плагину</a><a class="h3" href="#s6">initialize</a><a class="h3" href="#s7">command.run</a><a class="h3" href="#s8">view.open</a><a class="h3" href="#s9">shutdown</a><a class="h3" href="#s10">Ошибки</a><a class="h2" href="#s11">Хранилища, архивы и столбцы</a><a class="h3" href="#s12">Хранилище</a><a class="h3" href="#s13">Архив</a><a class="h3" href="#s14">Столбец</a></nav><article>
+<p>Плагин добавляет в Otaman то, чего в программе нет: команды, просмотр форматов, архивы, хранилища в «Сети» и столбцы. Это отдельная программа в своей папке, написанная на любом языке.</p>
+<p>Окно открывается в меню «Настройки», «Плагины…».</p>
+<ul>
+<li><strong>Поставить.</strong> «Открыть папку плагинов» ведёт в нужное место. Скопируйте туда папку плагина и нажмите «Перечитать». Файл <code>plugin.json</code> должен лежать прямо в папке плагина.</li>
+<li><strong>Включить.</strong> Новый плагин выключен. Отметьте его, и программа покажет, что именно будет запускаться.</li>
+<li><strong>Команды</strong> стоят в меню «Инструменты», «Команды плагинов», а некоторые и в меню правой кнопки. <code>Ctrl+Shift+P</code> тоже их находит. В архивах и на серверах команды не работают.</li>
+<li><strong>Просмотр</strong> открывается как обычно, по <code>F3</code>. Плагин берёт только те форматы, которых Otaman не знает. Чтобы он показывал и знакомые, отметьте «Показывать этим плагином, даже если Otaman умеет сам».</li>
+<li><strong>Хранилища</strong> появляются в окне нового подключения, в списке «Протокол», рядом с SFTP и остальными. Пароль хранится там же, где и другие, под мастер-паролем.</li>
+<li><strong>Архивы</strong> открываются по <code>Enter</code> как папка. Менять в них ничего нельзя, только смотреть и доставать.</li>
+<li><strong>Столбцы</strong> включаются в настройке столбцов, вместе с обычными. В архивах и на серверах они пустые, сортировать по ним нельзя.</li>
+<li><strong>Удалить.</strong> Выключите плагин и удалите его папку.</li>
+</ul>
+<blockquote>
+<p><strong>Важно.</strong> Плагин работает с вашими правами: может читать и менять ваши файлы. Включайте только то, чему доверяете. Если описание плагина изменится, Otaman попросит включить его заново.</p>
+</blockquote>
+<p>Если плагин упал или молчит дольше минуты, Otaman его останавливает и работает дальше. Причина видна в окне плагинов.</p>
+<p>Плагины Total Commander не подходят.</p>
+<h2 id="s1">Как сделать плагин</h2>
+<p>Проще всего начать с готового примера: «Настройки», «Плагины…», «Добавить пример». Он ляжет в папку плагинов, его можно включить и сразу менять.</p>
+<ul>
+<li><strong>Первый плагин.</strong> Добавляет команду «Поздороваться». В Windows ему хватает PowerShell, на Mac и Ubuntu нужен Python 3.</li>
+<li><strong>Просмотр .torrent.</strong> Показывает файл по <code>F3</code> как страницу. Нужен Python 3.</li>
+<li><strong>Счётчик строк.</strong> Долгая команда с ходом работы и отменой. Нужен Node.js.</li>
+<li><strong>Папка как хранилище.</strong> Полный образец для своего облака. Пароль в примере <code>otaman</code>. Нужен Python 3.</li>
+<li><strong>Архивы .asar.</strong> Открывает папкой архивы программ на Electron. Нужен Python 3.</li>
+<li><strong>Размер картинки.</strong> Столбец с шириной и высотой. Нужен Python 3.</li>
+</ul>
+<h3 id="s2">Шаг 1. Описание</h3>
+<p>Создайте в папке плагинов свою папку, а в ней файл <code>plugin.json</code> в кодировке UTF-8. Так он выглядит у первого примера:</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;id&quot;: &quot;hello&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Первый плагин&quot;, &quot;uk&quot;: &quot;Перший плагін&quot;, &quot;en&quot;: &quot;First plugin&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Здоровается и считает выбранные файлы.&quot;, &quot;uk&quot;: &quot;Вітається й рахує вибрані файли.&quot;, &quot;en&quot;: &quot;Says hello and counts the selected files.&quot; },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-ExecutionPolicy&quot;, &quot;Bypass&quot;, &quot;-File&quot;, &quot;hello.ps1&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;hello.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;hello.py&quot;]
+  },
+  &quot;commands&quot;: [
+    { &quot;id&quot;: &quot;hello&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Поздороваться&quot;, &quot;uk&quot;: &quot;Привітатися&quot;, &quot;en&quot;: &quot;Say hello&quot; }, &quot;menu&quot;: true }
+  ],
+  &quot;settings&quot;: [
+    { &quot;key&quot;: &quot;word&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Приветствие&quot;, &quot;uk&quot;: &quot;Привітання&quot;, &quot;en&quot;: &quot;Greeting&quot; }, &quot;default&quot;: &quot;Привет&quot; },
+    { &quot;key&quot;: &quot;names&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Перечислять файлы&quot;, &quot;uk&quot;: &quot;Перелічувати файли&quot;, &quot;en&quot;: &quot;List the files&quot; }, &quot;kind&quot;: &quot;check&quot;, &quot;default&quot;: true }
+  ]
+}
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>имя плагина: латинские буквы, цифры, <code>-</code> и <code>_</code>; у двух плагинов одинаковым быть не может</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>about</code></td>
+<td>название и описание: строка или свой текст для <code>ru</code>, <code>uk</code> и <code>en</code></td>
+</tr>
+<tr>
+<td><code>version</code>, <code>author</code></td>
+<td>версия и автор, можно не писать</td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>всегда <code>1</code></td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>команда запуска: список из программы и её параметров, общий или свой для <code>windows</code>, <code>macos</code> и <code>linux</code></td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>расширения файлов, которые плагин показывает</td>
+</tr>
+<tr>
+<td><code>commands</code></td>
+<td>команды: <code>id</code>, <code>title</code>, расширения в <code>files</code> (пусто значит для любых файлов) и <code>menu</code>, если команда нужна в меню правой кнопки</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>настройки: <code>key</code>, <code>title</code>, <code>default</code> и <code>kind</code>: <code>text</code> или <code>check</code></td>
+</tr>
+<tr>
+<td><code>storages</code>, <code>archives</code>, <code>columns</code></td>
+<td>хранилища, архивы и столбцы, о них в разделе «Хранилища, архивы и столбцы»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Программа ищется сначала в папке плагина, потом среди установленных. Рабочая папка у неё та же, папка плагина.</p>
+<h3 id="s3">Шаг 2. Программа</h3>
+<p>Otaman запускает её один раз, когда плагин впервые понадобился, и дальше присылает запросы по одному. Запросы приходят на стандартный ввод, ответы пишутся в стандартный вывод. Вот первый пример целиком:</p>
+<p><strong>macOS, Linux:</strong></p>
+<pre tabindex="0"><code class="language-python"># Первый плагин для Otaman. Нужен только Python 3, без дополнительных библиотек.
+import json
+import struct
+import sys
+
+JSON = 0
+
+def read():
+    &quot;&quot;&quot;Читает одно сообщение: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    head = sys.stdin.buffer.read(5)
+    if len(head) &lt; 5:
+        sys.exit()  # Otaman закрылся
+    size, _kind = struct.unpack(&quot;&gt;IB&quot;, head)
+    return json.loads(sys.stdin.buffer.read(size))
+
+def send(message):
+    data = json.dumps(message).encode(&quot;utf-8&quot;)
+    sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), JSON) + data)
+    sys.stdout.buffer.flush()
+
+settings = {}
+
+while True:
+    q = read()
+    method, params = q[&quot;method&quot;], q.get(&quot;params&quot;, {})
+    if method == &quot;initialize&quot;:
+        settings = params[&quot;settings&quot;]
+        send({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;protocol&quot;: 1}})
+    elif method == &quot;command.run&quot;:
+        files = params[&quot;files&quot;]
+        text = f&quot;{settings['word']}! {len(files)}&quot;
+        if settings[&quot;names&quot;]:
+            text += &quot;\n&quot; + &quot;\n&quot;.join(files)
+        send({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;message&quot;: text}})
+    elif method == &quot;shutdown&quot;:
+        break
+    elif &quot;id&quot; in q:
+        send({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: -32601, &quot;message&quot;: method}})
+</code></pre>
+<p><strong>Windows:</strong></p>
+<pre tabindex="0"><code class="language-powershell"># Первый плагин для Otaman на PowerShell: он есть в каждой Windows.
+# Файл сохранён в UTF-8 с BOM, иначе Windows PowerShell испортит русские буквы.
+$ErrorActionPreference = 'Stop'
+$in = [Console]::OpenStandardInput()
+$out = [Console]::OpenStandardOutput()
+$utf8 = New-Object Text.UTF8Encoding $false
+
+function ReadBytes([int]$count) {
+    $buf = New-Object byte[] $count
+    $have = 0
+    while ($have -lt $count) {
+        $n = $in.Read($buf, $have, $count - $have)
+        if ($n -eq 0) { exit }  # Otaman закрылся
+        $have += $n
+    }
+    return ,$buf
+}
+
+# Одно сообщение: длина (4 байта, старший первым), тип (1 байт), данные.
+function ReadMessage {
+    $h = ReadBytes 5
+    $size = (([int]$h[0]) * 16777216) + (([int]$h[1]) * 65536) + (([int]$h[2]) * 256) + $h[3]
+    return $utf8.GetString((ReadBytes $size)) | ConvertFrom-Json
+}
+
+function Send($message) {
+    $data = $utf8.GetBytes((ConvertTo-Json $message -Compress -Depth 20))
+    $size = [BitConverter]::GetBytes([int]$data.Length)
+    [Array]::Reverse($size)
+    $out.Write($size, 0, 4)
+    $out.WriteByte(0)
+    $out.Write($data, 0, $data.Length)
+    $out.Flush()
+}
+
+$settings = $null
+while ($true) {
+    $q = ReadMessage
+    if ($q.method -eq 'initialize') {
+        $settings = $q.params.settings
+        Send @{ jsonrpc = '2.0'; id = $q.id; result = @{ protocol = 1 } }
+    }
+    elseif ($q.method -eq 'command.run') {
+        $files = @($q.params.files)
+        $text = &quot;$($settings.word)! $($files.Count)&quot;
+        if ($settings.names) { $text += &quot;`n&quot; + ($files -join &quot;`n&quot;) }
+        Send @{ jsonrpc = '2.0'; id = $q.id; result = @{ message = $text } }
+    }
+    elseif ($q.method -eq 'shutdown') { break }
+    elseif ($null -ne $q.id) {
+        Send @{ jsonrpc = '2.0'; id = $q.id; error = @{ code = -32601; message = $q.method } }
+    }
+}
+</code></pre>
+<h3 id="s4">Шаг 3. Проверка</h3>
+<ul>
+<li>Откройте «Плагины…», нажмите «Перечитать» и включите плагин.</li>
+<li>После правки программы выключите плагин и включите снова: старая копия закончится, запустится новая. После правки <code>plugin.json</code> нажмите «Перечитать», его надо включить заново.</li>
+<li>Для отладки пишите в поток ошибок (stderr). Если плагин упадёт, конец этого текста появится в окне плагинов.</li>
+<li>В стандартный вывод ничего своего печатать нельзя: Otaman примет это за ответ и остановит плагин.</li>
+</ul>
+<h2 id="s5">Запросы к плагину</h2>
+<p>Сообщения идут по правилам JSON-RPC 2.0. Каждое сообщение это кадр:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Часть кадра</th>
+<th>Размер</th>
+<th>Что в ней</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>длина данных</td>
+<td>4 байта</td>
+<td>целое число без знака, старший байт первым</td>
+</tr>
+<tr>
+<td>тип</td>
+<td>1 байт</td>
+<td><code>0</code>, если это JSON, <code>1</code>, если двоичные данные</td>
+</tr>
+<tr>
+<td>данные</td>
+<td>сколько сказано в длине</td>
+<td>JSON в UTF-8 до 16 МБ или двоичные данные до 64 МБ</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s6">initialize</h3>
+<p>Приходит первым. В <code>params</code> лежат <code>protocol</code>, <code>app</code>, <code>version</code>, <code>os</code>, <code>lang</code> (язык программы) и <code>settings</code> с настройками плагина. Ответить надо за 20 секунд:</p>
+<pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;result&quot;: {&quot;protocol&quot;: 1}}
+</code></pre>
+<h3 id="s7">command.run</h3>
+<p>Человек выбрал команду. В <code>params</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что в нём</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command</code></td>
+<td><code>id</code> команды из <code>plugin.json</code></td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>открытая папка</td>
+</tr>
+<tr>
+<td><code>other</code></td>
+<td>папка соседней панели, пусто, если там не папка этого компьютера</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>полные пути выбранных файлов и папок</td>
+</tr>
+</tbody>
+</table></div>
+<p>В ответе можно вернуть <code>message</code>, текст для человека, и <code>goto</code>, файл, на который поставить курсор. Оба поля необязательны. Панели после команды перечитываются сами.</p>
+<pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 2, &quot;result&quot;: {&quot;message&quot;: &quot;3&quot;}}
+</code></pre>
+<p>Если работа долгая, сообщайте о ней хотя бы раз в минуту. Otaman покажет окно с полоской и кнопкой «Отмена». При отмене плагин останавливается, поэтому незаконченные файлы пишите под временным именем.</p>
+<pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;progress&quot;, &quot;params&quot;: {&quot;text&quot;: &quot;a.txt&quot;, &quot;done&quot;: 1, &quot;total&quot;: 3}}
+</code></pre>
+<h3 id="s8">view.open</h3>
+<p>Нажали <code>F3</code>. В <code>params</code> лежат <code>path</code>, файл, который надо прочитать, и <code>name</code>, его настоящее имя. Файл из архива или с сервера приходит временной копией, менять её бесполезно. В ответе:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что в нём</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>html</code>, <code>markdown</code>, <code>text</code> или <code>image</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>сама страница, если она небольшая</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>true</code>, если страница или картинка идёт следом отдельным двоичным кадром</td>
+</tr>
+<tr>
+<td><code>mime</code></td>
+<td>для картинки: <code>image/png</code>, <code>image/jpeg</code>, <code>image/webp</code>, <code>image/gif</code> или <code>image/svg+xml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Скрипты на странице не выполняются, из интернета ничего не загружается. Картинки внутри страницы вставляйте как <code>data:image/png;base64,…</code>.</p>
+<h3 id="s9">shutdown</h3>
+<p>Otaman закрывается или плагин выключили. Отвечать не надо, просто закончите работу. Через полсекунды программа будет остановлена.</p>
+<h3 id="s10">Ошибки</h3>
+<p>Если что-то не вышло, верните <code>error</code> вместо <code>result</code>. Текст из <code>message</code> увидит человек, а плагин продолжит работать:</p>
+<pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 3, &quot;error&quot;: {&quot;code&quot;: 1, &quot;message&quot;: &quot;…&quot;}}
+</code></pre>
+<p>На незнакомый запрос с <code>id</code> тоже отвечайте ошибкой: в новых версиях запросов станет больше. Сообщения без <code>id</code> пропускайте.</p>
+<h2 id="s11">Хранилища, архивы и столбцы</h2>
+<p>Правила сообщений те же, что в разделе «Запросы к плагину». Готовые образцы: примеры «Папка как хранилище», «Архивы .asar» и «Размер картинки».</p>
+<h3 id="s12">Хранилище</h3>
+<p>Описывается в <code>plugin.json</code>. Поле вида <code>password</code> может быть только одно, его значение Otaman спросит при входе и сохранит в зашифрованном файле.</p>
+<pre tabindex="0"><code class="language-json">&quot;storages&quot;: [{ &quot;id&quot;: &quot;cloud&quot;, &quot;title&quot;: &quot;Cloud&quot;, &quot;whole&quot;: true, &quot;fields&quot;: [{ &quot;key&quot;: &quot;user&quot;, &quot;title&quot;: &quot;Login&quot; }, { &quot;key&quot;: &quot;secret&quot;, &quot;title&quot;: &quot;Password&quot;, &quot;kind&quot;: &quot;password&quot; }] }]
+</code></pre>
+<p>У каждого подключения свой процесс. Пути в запросах начинаются с <code>/</code>, это корень хранилища.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Что в <code>params</code></th>
+<th>Что ответить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage.open</code></td>
+<td><code>storage</code>, <code>fields</code> с тем, что ввёл человек</td>
+<td><code>start</code>, папка, с которой начать, можно не писать</td>
+</tr>
+<tr>
+<td><code>storage.list</code></td>
+<td><code>path</code></td>
+<td><code>entries</code>: список из <code>name</code>, <code>folder</code>, <code>size</code>, <code>modified</code>, <code>hidden</code>, <code>readonly</code></td>
+</tr>
+<tr>
+<td><code>storage.stat</code></td>
+<td><code>path</code></td>
+<td>то же для одного файла или папки</td>
+</tr>
+<tr>
+<td><code>storage.read</code></td>
+<td><code>path</code>, <code>offset</code>, <code>length</code></td>
+<td><code>data</code> и двоичный кадр; пустой кадр значит, что файл кончился</td>
+</tr>
+<tr>
+<td><code>storage.write</code></td>
+<td><code>path</code>, <code>offset</code>, <code>last</code>, <code>size</code>, <code>modified</code>, следом двоичный кадр</td>
+<td>ничего</td>
+</tr>
+<tr>
+<td><code>storage.cancel</code></td>
+<td><code>path</code></td>
+<td>ничего; запись прервана, начатое можно убрать</td>
+</tr>
+<tr>
+<td><code>storage.mkdir</code></td>
+<td><code>path</code></td>
+<td>ничего</td>
+</tr>
+<tr>
+<td><code>storage.rename</code>, <code>storage.copy</code></td>
+<td><code>from</code>, <code>to</code>, <code>replace</code></td>
+<td>ничего</td>
+</tr>
+<tr>
+<td><code>storage.delete</code></td>
+<td><code>path</code>, <code>folder</code></td>
+<td>ничего; папку Otaman удаляет уже пустой</td>
+</tr>
+<tr>
+<td><code>storage.space</code></td>
+<td><code>path</code></td>
+<td><code>free</code> и <code>total</code> в байтах</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Обязательны</strong> только <code>storage.open</code>, <code>storage.list</code> и <code>storage.read</code>. На остальные можно ответить ошибкой <code>405</code>, тогда программа обойдётся без них или скажет, что здесь так нельзя.</li>
+<li><strong>Запись.</strong> Файл приходит кусками до 4 МБ. Кусок с <code>offset</code>, равным нулю, начинает файл заново, у последнего <code>last</code> равно <code>true</code>.</li>
+<li><strong>Временное имя.</strong> Сначала Otaman пишет файл под временным именем, потом зовёт <code>storage.rename</code>. Если новый файл и так виден только целиком, напишите в описании <code>&quot;whole&quot;: true</code>, тогда запись пойдёт сразу на место.</li>
+<li><strong>Время</strong> это миллисекунды с 1 января 1970 года.</li>
+</ul>
+<p>Причину отказа называйте числом в <code>code</code>, тогда программа поведёт себя как с обычной папкой:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>401</code></td>
+<td>нужен пароль или он не подошёл</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>нет доступа</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>такого файла нет</td>
+</tr>
+<tr>
+<td><code>405</code></td>
+<td>так здесь нельзя</td>
+</tr>
+<tr>
+<td><code>409</code></td>
+<td>имя уже занято или папка не пустая</td>
+</tr>
+<tr>
+<td><code>507</code></td>
+<td>нет места</td>
+</tr>
+</tbody>
+</table></div>
+<p>С любым другим числом человек увидит текст из <code>message</code>.</p>
+<h3 id="s13">Архив</h3>
+<p>В описании перечислите расширения, например так:</p>
+<pre tabindex="0"><code class="language-json">&quot;archives&quot;: [&quot;asar&quot;]
+</code></pre>
+<p>Если формат знает сам Otaman, архив откроет он, а не плагин.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Что в <code>params</code></th>
+<th>Что ответить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archive.list</code></td>
+<td><code>path</code>, <code>name</code>, <code>password</code></td>
+<td><code>entries</code>: список из <code>path</code>, <code>folder</code>, <code>size</code>, <code>modified</code>, <code>encrypted</code></td>
+</tr>
+<tr>
+<td><code>archive.read</code></td>
+<td>то же и <code>index</code>, <code>entry</code>, <code>offset</code>, <code>length</code></td>
+<td><code>data</code> и двоичный кадр; пустой кадр значит, что файл кончился</td>
+</tr>
+</tbody>
+</table></div>
+<p>Здесь <code>index</code> это номер файла в вашем списке, считая с нуля. Поэтому список каждый раз должен идти в одном порядке. На код <code>401</code> Otaman спросит пароль и повторит запрос.</p>
+<h3 id="s14">Столбец</h3>
+<pre tabindex="0"><code class="language-json">&quot;columns&quot;: [{ &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: &quot;Picture&quot;, &quot;files&quot;: [&quot;png&quot;, &quot;jpg&quot;], &quot;width&quot;: 8 }]
+</code></pre>
+<p>Запрос <code>columns.get</code> приходит только для файлов, которые видны на экране. В <code>params</code> лежат <code>columns</code>, имена нужных столбцов, и <code>files</code>, пути. Ответьте в <code>values</code> строкой на каждый файл, а в ней значением на каждый столбец:</p>
+<pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 4, &quot;result&quot;: {&quot;values&quot;: [[&quot;640 × 480&quot;], [&quot;&quot;]]}}
+</code></pre>
+<p>Ответ запоминается, пока файл не изменится.</p>
+</article></div></section></main>
+<footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/total-commander/"><b>8</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Ubuntu, папки и серверы на них вымышленные.</p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
