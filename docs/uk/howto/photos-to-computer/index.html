@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Автокопіювання фото з Android на комп’ютер через Wi-Fi</title>
+<meta name="description" content="Нові знімки самі потрапляють із телефона на комп’ютер через Wi-Fi, у папки за місяцями. Безкоштовно, без кабелю та хмари. Windows, Mac і Ubuntu, з версії 0.1.92.">
+<link rel="canonical" href="https://otaman.diy-app.org/uk/howto/photos-to-computer/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/photos-to-computer/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/photos-to-computer/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/photos-to-computer/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/photos-to-computer/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../uk/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Автокопіювання фото з Android на комп’ютер через Wi-Fi">
+<meta property="og:description" content="Нові знімки самі потрапляють із телефона на комп’ютер через Wi-Fi, у папки за місяцями. Безкоштовно, без кабелю та хмари. Windows, Mac і Ubuntu, з версії 0.1.92.">
+<meta property="og:url" content="https://otaman.diy-app.org/uk/howto/photos-to-computer/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-uk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дві панелі Otaman: документи ліворуч, мініатюри фотографій праворуч">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двопанельний файловий менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/uk/howto/photos-to-computer/","url":"https://otaman.diy-app.org/uk/howto/photos-to-computer/","name":"Автокопіювання фото з Android на комп’ютер через Wi-Fi","description":"Нові знімки самі потрапляють із телефона на комп’ютер через Wi-Fi, у папки за місяцями. Безкоштовно, без кабелю та хмари. Windows, Mac і Ubuntu, з версії 0.1.92.","inLanguage":"uk","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-uk.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://otaman.diy-app.org/uk/"},{"@type":"ListItem","position":2,"name":"Як зробити","item":"https://otaman.diy-app.org/uk/howto/"},{"@type":"ListItem","position":3,"name":"Копіювати фото з телефона на комп’ютер","item":"https://otaman.diy-app.org/uk/howto/photos-to-computer/"}]},{"@type":"HowTo","name":"Автокопіювання фото з Android на комп’ютер через Wi-Fi","description":"Нові знімки самі потрапляють із телефона на комп’ютер через Wi-Fi, у папки за місяцями. Безкоштовно, без кабелю та хмари. Windows, Mac і Ubuntu, з версії 0.1.92.","inLanguage":"uk","image":"https://otaman.diy-app.org/shots/uk/phone-2-photos.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Установіть Otaman версії 0.1.92 або новішої на телефон і на комп’ютер."},{"@type":"HowToStep","position":2,"text":"На комп’ютері відкрийте «Мережа», «Мої комп’ютери…» і дозвольте підключатися сюди."},{"@type":"HowToStep","position":3,"text":"На телефоні відкрийте «Мої комп’ютери», виберіть комп’ютер і звірте код із шести цифр. Відкрийте телефону папку й дозвольте в неї писати."},{"@type":"HowToStep","position":4,"text":"У меню телефона виберіть «Нові фото на комп’ютер», потім комп’ютер і папку."},{"@type":"HowToStep","position":5,"text":"Натисніть «Копіювати сюди». Перше копіювання почнеться одразу."}]},{"@type":"FAQPage","inLanguage":"uk","mainEntity":[{"@type":"Question","name":"Чому знімки надходять не одразу?","acceptedAnswer":{"@type":"Answer","text":"Телефон перевіряє мережу раз на 15 хвилин, а коли лежить без діла, рідше: так Android береже батарею. «Скопіювати зараз» не чекає."}},{"@type":"Question","name":"Що робити, якщо знімки не надходять зовсім?","acceptedAnswer":{"@type":"Answer","text":"Натисніть «Дозволити роботу у фоні» і зніміть для Otaman обмеження батареї. Без цього Xiaomi, Huawei, Samsung і деякі інші телефони зупиняють програми у фоні."}},{"@type":"Question","name":"Чи працює це з iPhone?","acceptedAnswer":{"@type":"Answer","text":"Ні, автокопіювання є лише на Android. З iPhone файли можна передати через браузер за QR-кодом."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">До вмісту</a>
+<header><div class="wrap"><a class="logo" href="../../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../../ru/howto/photos-to-computer/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/howto/photos-to-computer/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../../en/howto/photos-to-computer/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Копіювати фото з телефона на комп’ютер</h1><p class="lead">Один раз зв’яжіть телефон із комп’ютером, і нові фото копіюватимуться самі, доки обидва в одній мережі Wi-Fi. Знімки йдуть напряму, без хмари та чужих серверів.</p><p class="actions"><a class="main" href="../../../uk/download/">Завантажити безкоштовно</a></p></div></section>
+<section><div class="wrap"><h2>За кроками</h2><ol class="steps"><li>Установіть Otaman версії 0.1.92 або новішої на телефон і на комп’ютер.</li><li>На комп’ютері відкрийте «Мережа», «Мої комп’ютери…» і дозвольте підключатися сюди.</li><li>На телефоні відкрийте «Мої комп’ютери», виберіть комп’ютер і звірте код із шести цифр. Відкрийте телефону папку й дозвольте в неї писати.</li><li>У меню телефона виберіть «Нові фото на комп’ютер», потім комп’ютер і папку.</li><li>Натисніть «Копіювати сюди». Перше копіювання почнеться одразу.</li></ol><ul class="phones" tabindex="0" aria-label="Знімки Otaman на телефоні"><li><a href="../../../shots/uk/phone-1-list.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-1-list.webp" width="720" height="1480" alt="Список файлів в Otaman на телефоні Android, світла тема" loading="lazy" decoding="async"></a><p>Файли й папки</p></li><li><a href="../../../shots/uk/phone-2-photos.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-2-photos.webp" width="720" height="1480" alt="Папка з фотографіями в Otaman на телефоні Android, темна тема" loading="lazy" decoding="async"></a><p>Фотографії сіткою</p></li><li><a href="../../../shots/uk/phone-3-select.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-3-select.webp" width="720" height="1480" alt="Три файли виділено в Otaman на телефоні, унизу кнопки копіювання, перенесення й видалення" loading="lazy" decoding="async"></a><p>Одразу кілька файлів</p></li><li><a href="../../../shots/uk/phone-4-menu.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-4-menu.webp" width="720" height="1480" alt="Меню Otaman на телефоні: пошук, карта диска, дублікати, синхронізація й підключення до серверів" loading="lazy" decoding="async"></a><p>Інструменти й мережа</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Що варто знати</h2><ul class="notes"><li>Знімки лягають у папки за місяцями, наприклад <code>Фото/2026-12</code>. Кожен копіюється один раз.</li><li>З телефона нічого не видаляється. Видаліть знімок на телефоні, і копія на комп’ютері залишиться.</li><li>Спершу копіюються лише нові знімки. Старі додасть «Усі знімки з телефона», відео вмикає окрема галочка.</li><li>Otaman на комп’ютері має працювати. Увімкніть запуск разом із системою та значок, тоді вікно тримати відкритим не потрібно.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Запитання й відповіді</h2><h3>Чому знімки надходять не одразу?</h3><p>Телефон перевіряє мережу раз на 15 хвилин, а коли лежить без діла, рідше: так Android береже батарею. «Скопіювати зараз» не чекає.</p><h3>Що робити, якщо знімки не надходять зовсім?</h3><p>Натисніть «Дозволити роботу у фоні» і зніміть для Otaman обмеження батареї. Без цього Xiaomi, Huawei, Samsung і деякі інші телефони зупиняють програми у фоні.</p><h3>Чи працює це з iPhone?</h3><p>Ні, автокопіювання є лише на Android. З iPhone файли можна передати через браузер за QR-кодом.</p></div><div><h2>Схожі справи</h2><ul class="guides"><li><a href="../../../uk/howto/find-duplicate-files/">Знайти дублікати файлів</a></li><li><a href="../../../uk/howto/edit-exif/">Прибрати місце й змінити дату у фото</a></li><li><a href="../../../uk/howto/open-heic/">Відкрити HEIC і зробити JPEG</a></li></ul><p><a class="more" href="../../../uk/howto/">Усі інструкції</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Розділи"><a href="../../../uk/"><b>1</b><span>Головна</span></a><a href="../../../uk/features/"><b>2</b><span>Можливості</span></a><a href="../../../uk/exchange/"><b>3</b><span>Обмін файлами</span></a><a href="../../../uk/download/"><b>4</b><span>Встановлення</span></a><a href="../../../uk/plugins/"><b>5</b><span>Плагіни</span></a><a href="../../../uk/releases/"><b>6</b><span>Що нового</span></a><a href="../../../uk/stats/"><b>7</b><span>Статистика</span></a><a href="../../../uk/howto/"><b>8</b><span>Як зробити</span></a><a href="../../../uk/total-commander/"><b>9</b><span>Перехід із Total Commander</span></a></nav><div class="wrap"><p>Знімки зроблено на Ubuntu, папки й сервери на них вигадані.</p><p><a href="../../../uk/feed.xml">Нові версії в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
