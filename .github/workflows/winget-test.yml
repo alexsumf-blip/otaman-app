@@ -1,0 +1,19 @@
+# Временная проверка пакета winget на настоящей Windows. В main не попадает.
+name: winget-test
+on:
+  push:
+    branches: [claude/project-thread-28fv8i]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [validate, start, fresh]
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: winget-test\run.ps1 ${{ matrix.part }}
