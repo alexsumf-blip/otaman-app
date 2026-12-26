@@ -38,7 +38,9 @@
   try { saved = localStorage.getItem("lang"); } catch {}
   if (saved === document.documentElement.dataset.hide) saved = null;
   const want = saved || (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => ["ru","uk","en"].includes(x)) || "en";
-  location.replace(want + "/");
+  // Ссылка на версию из описания релиза на GitHub: /#v0.1.84
+  const version = /^#v[\d.]+$/.test(location.hash) ? "releases/" : "";
+  location.replace(want + "/" + version + "" + location.hash);
 })();
 </script>
 </head>
