@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: DIYApp.Otaman
+PackageVersion: 0.1.98
+PackageLocale: en-US
+Publisher: DIYApp
+PublisherUrl: https://diy-app.org/
+PublisherSupportUrl: https://github.com/alexsumf-blip/otaman-app/discussions
+PackageName: Otaman
+PackageUrl: https://otaman.diy-app.org/en/
+License: Freeware
+ShortDescription: Two-panel file manager with archives, servers, document viewing, search and folder sync built in
+Description: |-
+  Otaman is a two-panel file manager for Windows, Ubuntu, macOS and Android. Two panels side by side, a key for every action, and everything you need already inside.
+  - Archives open as folders: ZIP, 7z, TAR and others can be changed, RAR and ISO can be read.
+  - SFTP, FTP, FTPS, WebDAV, S3 and Google Drive work like ordinary folders.
+  - Viewing of PDF, Word, Excel, OpenDocument, Markdown, EPUB, SQLite, pictures, audio and video.
+  - Search by name and content, folder comparison and synchronisation, duplicate search, disk map.
+  - Text and hex editors, themes, custom keys, and plugins in any language.
+  The interface is available in English, Ukrainian and Russian.
+Moniker: otaman
+Tags:
+- 7z
+- archive
+- dual-pane
+- duplicate-finder
+- file-manager
+- ftp
+- s3
+- sftp
+- sync
+- webdav
+ReleaseNotesUrl: https://github.com/alexsumf-blip/otaman-app/releases/tag/v0.1.98
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0
