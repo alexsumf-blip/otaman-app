@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Як зробити в Otaman: дублікати, синхронізація, SFTP, EXIF</title>
+<meta name="description" content="Короткі інструкції: знайти дублікати, синхронізувати папки, підключитися через SFTP, дізнатися, що займає диск, прибрати місце з фото, відкрити HEIC і DOCX.">
+<link rel="canonical" href="https://otaman.diy-app.org/uk/howto/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../uk/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Як зробити в Otaman: дублікати, синхронізація, SFTP, EXIF">
+<meta property="og:description" content="Короткі інструкції: знайти дублікати, синхронізувати папки, підключитися через SFTP, дізнатися, що займає диск, прибрати місце з фото, відкрити HEIC і DOCX.">
+<meta property="og:url" content="https://otaman.diy-app.org/uk/howto/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-uk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дві панелі Otaman: документи ліворуч, мініатюри фотографій праворуч">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="preload" href="../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двопанельний файловий менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/uk/howto/","url":"https://otaman.diy-app.org/uk/howto/","name":"Як зробити в Otaman: дублікати, синхронізація, SFTP, EXIF","description":"Короткі інструкції: знайти дублікати, синхронізувати папки, підключитися через SFTP, дізнатися, що займає диск, прибрати місце з фото, відкрити HEIC і DOCX.","inLanguage":"uk","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-uk.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://otaman.diy-app.org/uk/"},{"@type":"ListItem","position":2,"name":"Як зробити","item":"https://otaman.diy-app.org/uk/howto/"}]},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Знайти дублікати файлів","url":"https://otaman.diy-app.org/uk/howto/find-duplicate-files/"},{"@type":"ListItem","position":2,"name":"Синхронізувати папки","url":"https://otaman.diy-app.org/uk/howto/sync-folders/"},{"@type":"ListItem","position":3,"name":"Підключитися через SFTP і FTP","url":"https://otaman.diy-app.org/uk/howto/sftp-client/"},{"@type":"ListItem","position":4,"name":"Дізнатися, що займає місце на диску","url":"https://otaman.diy-app.org/uk/howto/disk-space/"},{"@type":"ListItem","position":5,"name":"Прибрати місце й змінити дату у фото","url":"https://otaman.diy-app.org/uk/howto/edit-exif/"},{"@type":"ListItem","position":6,"name":"Відкрити HEIC і зробити JPEG","url":"https://otaman.diy-app.org/uk/howto/open-heic/"},{"@type":"ListItem","position":7,"name":"Відкрити DOCX і XLSX без Office","url":"https://otaman.diy-app.org/uk/howto/open-docx/"},{"@type":"ListItem","position":8,"name":"Перейменувати багато файлів одразу","url":"https://otaman.diy-app.org/uk/howto/batch-rename/"},{"@type":"ListItem","position":9,"name":"Відкрити й створити ZIP, 7z і RAR","url":"https://otaman.diy-app.org/uk/howto/open-archives/"},{"@type":"ListItem","position":10,"name":"Дістати текст із фото або скану","url":"https://otaman.diy-app.org/uk/howto/text-from-image/"}]}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">До вмісту</a>
+<header><div class="wrap"><a class="logo" href="../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../uk/features/">Можливості</a><a href="../../uk/exchange/">Обмін файлами</a><a href="../../uk/download/">Встановлення</a><a href="../../uk/plugins/">Плагіни</a><a href="../../uk/releases/">Що нового</a><a href="../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../ru/howto/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../uk/howto/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../en/howto/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Як зробити</h1><p class="lead">Десять частих справ за кроками. Усе це вміє один безкоштовний файловий менеджер, окремі програми встановлювати не треба.</p></div></section>
+<section><div class="wrap"><div class="cards"><div><h2><a href="../../uk/howto/find-duplicate-files/">Знайти дублікати файлів</a></h2><p>Ті самі знімки з телефона часто лежать у трьох папках під різними іменами. Otaman порівнює самі файли, а не імена, і показує групи однакових.</p></div><div><h2><a href="../../uk/howto/sync-folders/">Синхронізувати папки</a></h2><p>Відкрийте одну папку ліворуч, іншу праворуч. Otaman покаже кожен файл, який відрізняється, і що з ним буде. Доки ви не натиснули кнопку, нічого не змінюється.</p></div><div><h2><a href="../../uk/howto/sftp-client/">Підключитися через SFTP і FTP</a></h2><p>Сервер в Otaman виглядає як звичайна папка: ліворуч ваші файли, праворуч сайт або сховище. Можна копіювати й між двома серверами одразу.</p></div><div><h2><a href="../../uk/howto/disk-space/">Дізнатися, що займає місце на диску</a></h2><p>Карта диска малює папки прямокутниками: що більше місця, то більший прямокутник. Забутий образ або старе відео видно одразу.</p></div><div><h2><a href="../../uk/howto/edit-exif/">Прибрати місце й змінити дату у фото</a></h2><p>Телефон записує у знімок, де й коли його зроблено. Перед тим як надіслати фото або викласти його, місце можна стерти. Сама картинка не перетискається.</p></div><div><h2><a href="../../uk/howto/open-heic/">Відкрити HEIC і зробити JPEG</a></h2><p>iPhone і багато телефонів з Android знімають у HEIC, а Windows і сайти розуміють його не завжди. Otaman показує такі знімки сам і перетворює їх на звичайний JPEG просто на вашому комп’ютері.</p></div><div><h2><a href="../../uk/howto/open-docx/">Відкрити DOCX і XLSX без Office</a></h2><p>Коли треба лише прочитати документ, Office не обов’язковий. Натисніть <code>F3</code>, і файл відкриється справжніми аркушами: з полями, шрифтами, картинками й колонтитулами.</p></div><div><h2><a href="../../uk/howto/batch-rename/">Перейменувати багато файлів одразу</a></h2><p>З «IMG_2041» легко зробити «Подорож у гори 01». Нові імена видно поруч зі старими ще до перейменування, а помилку можна скасувати однією дією.</p></div><div><h2><a href="../../uk/howto/open-archives/">Відкрити й створити ZIP, 7z і RAR</a></h2><p>Щоб узяти з архіву один файл, не треба розпаковувати все. Зайдіть у нього, як у папку, перегляньте вміст і скопіюйте, що потрібно.</p></div><div><h2><a href="../../uk/howto/text-from-image/">Дістати текст із фото або скану</a></h2><p>Сфотографували сторінку й потрібен її текст? Otaman розпізнає його сам, просто на комп’ютері або телефоні. Документи не йдуть на чужий сайт.</p></div></div></div></section></main>
+<footer><nav class="bar" aria-label="Розділи"><a href="../../uk/"><b>1</b><span>Головна</span></a><a href="../../uk/features/"><b>2</b><span>Можливості</span></a><a href="../../uk/exchange/"><b>3</b><span>Обмін файлами</span></a><a href="../../uk/download/"><b>4</b><span>Встановлення</span></a><a href="../../uk/plugins/"><b>5</b><span>Плагіни</span></a><a href="../../uk/releases/"><b>6</b><span>Що нового</span></a><a href="../../uk/stats/"><b>7</b><span>Статистика</span></a><a href="../../uk/howto/"><b>8</b><span>Як зробити</span></a><a href="../../uk/total-commander/"><b>9</b><span>Перехід із Total Commander</span></a></nav><div class="wrap"><p>Знімки зроблено на Ubuntu, папки й сервери на них вигадані.</p><p><a href="../../uk/feed.xml">Нові версії в RSS</a></p></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
