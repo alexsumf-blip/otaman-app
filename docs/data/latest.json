@@ -1,34 +1,34 @@
 {
- "windows": {
-  "version": "0.1.88",
-  "name": "Otaman-0.1.88-windows-x64.exe",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.88/Otaman-0.1.88-windows-x64.exe",
-  "size": 65421312,
-  "sha256": "6d1ea82b37af9a3ea7fbd1e465961681da1e7cdb4ea7509e57e231455a732f7f",
-  "date": "2026-12-26"
- },
  "android": {
-  "version": "0.1.87",
-  "name": "Otaman-0.1.87-android-arm64.apk",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.87/Otaman-0.1.87-android-arm64.apk",
-  "size": 28105296,
-  "sha256": "c7907089fb48b152328580018d1da9717a6c55e9f9a47afdf534667ea32fda13",
+  "version": "0.1.89",
+  "name": "Otaman-0.1.89-android-arm64.apk",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.89/Otaman-0.1.89-android-arm64.apk",
+  "size": 28211792,
+  "sha256": "f50ebd32ed47da14b345ead8615a792cae51ec36a36204a57505279b22fb39dd",
   "date": "2026-12-26"
  },
  "macos": {
-  "version": "0.1.87",
-  "name": "Otaman-0.1.87-macos-universal.dmg",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.87/Otaman-0.1.87-macos-universal.dmg",
-  "size": 53413272,
-  "sha256": "7ffb8fd4760b475249c2fc3f11b0155463b7061cac9aae777b2c8a1002a12a4a",
+  "version": "0.1.89",
+  "name": "Otaman-0.1.89-macos-universal.dmg",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.89/Otaman-0.1.89-macos-universal.dmg",
+  "size": 53686195,
+  "sha256": "91b5b1ddc3928f0c2cd2f7eb7f152c61572d5f68f4003cf39a904b1ee5c6e249",
   "date": "2026-12-26"
  },
  "ubuntu": {
-  "version": "0.1.87",
-  "name": "Otaman-0.1.87-ubuntu-amd64.deb",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.87/Otaman-0.1.87-ubuntu-amd64.deb",
-  "size": 27022094,
-  "sha256": "17d3e8f53ee3e5dfc1979097cb2f6d29c20b9fce2b787d321302bd808c0c618c",
+  "version": "0.1.89",
+  "name": "Otaman-0.1.89-ubuntu-amd64.deb",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.89/Otaman-0.1.89-ubuntu-amd64.deb",
+  "size": 27139364,
+  "sha256": "64ed990f4d6f86b3d97c0292e94d1d99c92ed442a27e4b91ac527a334baaaf4b",
+  "date": "2026-12-26"
+ },
+ "windows": {
+  "version": "0.1.89",
+  "name": "Otaman-0.1.89-windows-x64.exe",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.89/Otaman-0.1.89-windows-x64.exe",
+  "size": 65851904,
+  "sha256": "c22b2dc7cbd8d40c8e1cb07e2132400abe6fc1cc5c9b8ecb12d9f92cbdaac63c",
   "date": "2026-12-26"
  }
 }
