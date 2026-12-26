@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://otaman.diy-app.org/sitemap.xml

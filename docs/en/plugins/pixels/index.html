@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture size: a plugin for Otaman</title>
+<meta name="description" content="Adds a column with the width and height of PNG, GIF and JPEG pictures. A plugin for the Otaman file manager with its sample code.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/plugins/pixels/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/pixels/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/pixels/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/pixels/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/pixels/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Picture size: a plugin for Otaman">
+<meta property="og:description" content="Adds a column with the width and height of PNG, GIF and JPEG pictures. A plugin for the Otaman file manager with its sample code.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/plugins/pixels/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two panels of Otaman: documents on the left, photo thumbnails on the right">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/plugins/pixels/","url":"https://otaman.diy-app.org/en/plugins/pixels/","name":"Picture size: a plugin for Otaman","description":"Adds a column with the width and height of PNG, GIF and JPEG pictures. A plugin for the Otaman file manager with its sample code.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Plugins","item":"https://otaman.diy-app.org/en/plugins/"},{"@type":"ListItem","position":3,"name":"Picture size","item":"https://otaman.diy-app.org/en/plugins/pixels/"}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/" aria-current="page">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/plugins/pixels/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/pixels/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/pixels/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Picture size</h1><p class="lead">Adds a column with the width and height of PNG, GIF and JPEG pictures.</p></div></section>
+<section><div class="wrap two"><div><p>The width and height of pictures show right in the list. The plugin is asked only about the pictures on the screen.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Column</dt><dd>Your own value next to each file</dd></div><div><dt>What it needs</dt><dd>Python 3</dd></div></dl></div></section>
+<section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;pixels&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Размер картинки&quot;, &quot;uk&quot;: &quot;Розмір картинки&quot;, &quot;en&quot;: &quot;Picture size&quot; },
+  &quot;about&quot;: {
+    &quot;ru&quot;: &quot;Добавляет столбец с шириной и высотой картинок PNG, GIF и JPEG.&quot;,
+    &quot;uk&quot;: &quot;Додає стовпець із шириною та висотою картинок PNG, GIF і JPEG.&quot;,
+    &quot;en&quot;: &quot;Adds a column with the width and height of PNG, GIF and JPEG pictures.&quot;
+  },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;py&quot;, &quot;-3&quot;, &quot;pixels.py&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;pixels.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;pixels.py&quot;]
+  },
+  &quot;columns&quot;: [
+    { &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: { &quot;ru&quot;: &quot;Картинка&quot;, &quot;uk&quot;: &quot;Картинка&quot;, &quot;en&quot;: &quot;Picture&quot; }, &quot;files&quot;: [&quot;png&quot;, &quot;gif&quot;, &quot;jpg&quot;, &quot;jpeg&quot;], &quot;width&quot;: 8 }
+  ]
+}</code></pre></div><h2>Plugin code</h2><h3><code>pixels.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Столбец с размером картинки. Нужен только Python 3.
+import json
+import struct
+import sys
+
+JSON, BYTES = 0, 1
+
+
+def frame():
+    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    head = sys.stdin.buffer.read(5)
+    if len(head) &lt; 5:
+        sys.exit()  # Otaman закрылся
+    size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
+    return kind, sys.stdin.buffer.read(size)
+
+
+def send(message, data=None):
+    text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
+    sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
+    if data is not None:
+        # Двоичные данные идут отдельным кадром сразу за ответом.
+        sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
+    sys.stdout.buffer.flush()
+
+
+def jpeg(f):
+    &quot;&quot;&quot;Размер записан в одном из блоков SOF, до него надо дойти.&quot;&quot;&quot;
+    f.seek(2)
+    while True:
+        while (b := f.read(1)) != b&quot;\xff&quot;:
+            if not b:
+                return None
+        while (b := f.read(1)) == b&quot;\xff&quot;:
+            pass
+        mark = b[0]
+        length = struct.unpack(&quot;&gt;H&quot;, f.read(2))[0]
+        if 0xC0 &lt;= mark &lt;= 0xCF and mark not in (0xC4, 0xC8, 0xCC):
+            _, height, width = struct.unpack(&quot;&gt;BHH&quot;, f.read(5))
+            return width, height
+        f.seek(length - 2, 1)
+
+
+def pixels(path):
+    with open(path, &quot;rb&quot;) as f:
+        head = f.read(24)
+        if head.startswith(b&quot;\x89PNG&quot;):
+            return struct.unpack(&quot;&gt;II&quot;, head[16:24])
+        if head.startswith(b&quot;GIF8&quot;):
+            return struct.unpack(&quot;&lt;HH&quot;, head[6:10])
+        return jpeg(f) if head.startswith(b&quot;\xff\xd8&quot;) else None
+
+
+def cell(path):
+    # Испорченная картинка не повод оставить без ответа остальные.
+    try:
+        size = pixels(path)
+        return f&quot;{size[0]} × {size[1]}&quot; if size else &quot;&quot;
+    except (OSError, struct.error, IndexError):
+        return &quot;&quot;
+
+
+while True:
+    _, raw = frame()
+    q = json.loads(raw)
+    method, params = q[&quot;method&quot;], q.get(&quot;params&quot;, {})
+    if method == &quot;shutdown&quot;:
+        break
+    if &quot;id&quot; not in q:
+        continue
+    if method == &quot;initialize&quot;:
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;protocol&quot;: 1}})
+    elif method == &quot;columns.get&quot;:
+        # На каждый файл строка, в ней по значению на каждый столбец из запроса.
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;values&quot;: [[cell(path) for _ in params[&quot;columns&quot;]] for path in params[&quot;files&quot;]]}})
+    else:
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: 405, &quot;message&quot;: method}})</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/total-commander/"><b>8</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

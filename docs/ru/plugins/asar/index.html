@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архивы .asar: плагин для Otaman</title>
+<meta name="description" content="Открывает как папки файлы app.asar, в которых лежат программы на Electron. Плагин файлового менеджера Otaman с открытым примером кода.">
+<link rel="canonical" href="https://otaman.diy-app.org/ru/plugins/asar/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/asar/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/asar/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/asar/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/asar/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Архивы .asar: плагин для Otaman">
+<meta property="og:description" content="Открывает как папки файлы app.asar, в которых лежат программы на Electron. Плагин файлового менеджера Otaman с открытым примером кода.">
+<meta property="og:url" content="https://otaman.diy-app.org/ru/plugins/asar/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Две панели Otaman: документы слева, миниатюры фотографий справа">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двухпанельный файловый менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/ru/plugins/asar/","url":"https://otaman.diy-app.org/ru/plugins/asar/","name":"Архивы .asar: плагин для Otaman","description":"Открывает как папки файлы app.asar, в которых лежат программы на Electron. Плагин файлового менеджера Otaman с открытым примером кода.","inLanguage":"ru","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-ru.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://otaman.diy-app.org/ru/"},{"@type":"ListItem","position":2,"name":"Плагины","item":"https://otaman.diy-app.org/ru/plugins/"},{"@type":"ListItem","position":3,"name":"Архивы .asar","item":"https://otaman.diy-app.org/ru/plugins/asar/"}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/" aria-current="page">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/plugins/asar/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/plugins/asar/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/asar/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Архивы .asar</h1><p class="lead">Открывает как папки файлы app.asar, в которых лежат программы на Electron.</p></div></section>
+<section><div class="wrap two"><div><p>В файлах app.asar лежат программы на Electron. С плагином такой файл открывается по Enter как папка, и из него можно достать что угодно.</p><h2>Как включить</h2><p>Откройте «Настройки», «Плагины…», «Добавить пример», выберите его и отметьте в списке. Otaman покажет, что именно будет запускаться.</p><p>Плагин работает с вашими правами и может менять ваши файлы. Включайте только то, чему доверяете.</p></div><dl class="list one"><div><dt>Архив</dt><dd>Формат, который открывается папкой, только для чтения</dd></div><div><dt>Что нужно</dt><dd>Python 3</dd></div></dl></div></section>
+<section class="grey"><div class="wrap"><h2>Описание plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Скопировано">Копировать</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;asar&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Архивы .asar&quot;, &quot;uk&quot;: &quot;Архіви .asar&quot;, &quot;en&quot;: &quot;.asar archives&quot; },
+  &quot;about&quot;: {
+    &quot;ru&quot;: &quot;Открывает как папки файлы app.asar, в которых лежат программы на Electron.&quot;,
+    &quot;uk&quot;: &quot;Відкриває як папки файли app.asar, у яких лежать програми на Electron.&quot;,
+    &quot;en&quot;: &quot;Opens app.asar files, where Electron programs are kept, as folders.&quot;
+  },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;py&quot;, &quot;-3&quot;, &quot;asar.py&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;asar.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;asar.py&quot;]
+  },
+  &quot;archives&quot;: [&quot;asar&quot;]
+}</code></pre></div><h2>Код плагина</h2><h3><code>asar.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Скопировано">Копировать</button><pre tabindex="0"><code># Архивы .asar как папки. Нужен только Python 3.
+import json
+import os
+import struct
+import sys
+
+JSON, BYTES = 0, 1
+
+
+def frame():
+    &quot;&quot;&quot;Один кадр: длина (4 байта), тип (1 байт), данные.&quot;&quot;&quot;
+    head = sys.stdin.buffer.read(5)
+    if len(head) &lt; 5:
+        sys.exit()  # Otaman закрылся
+    size, kind = struct.unpack(&quot;&gt;IB&quot;, head)
+    return kind, sys.stdin.buffer.read(size)
+
+
+def send(message, data=None):
+    text = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, **message}).encode(&quot;utf-8&quot;)
+    sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(text), JSON) + text)
+    if data is not None:
+        # Двоичные данные идут отдельным кадром сразу за ответом.
+        sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), BYTES) + data)
+    sys.stdout.buffer.flush()
+
+
+# Оглавление последнего архива: файлы из него обычно достают подряд.
+kept = {&quot;key&quot;: None, &quot;items&quot;: []}
+
+
+def contents(path):
+    &quot;&quot;&quot;Все файлы и папки архива по порядку: описание для Otaman и место в файле.&quot;&quot;&quot;
+    s = os.stat(path)
+    key = (path, s.st_size, s.st_mtime)
+    if kept[&quot;key&quot;] == key:
+        return kept[&quot;items&quot;]
+    with open(path, &quot;rb&quot;) as f:
+        four, whole, _, size = struct.unpack(&quot;&lt;4I&quot;, f.read(16))
+        if four != 4 or size &gt; s.st_size:
+            raise ValueError(&quot;asar&quot;)
+        tree = json.loads(f.read(size))
+    items = []
+
+    def walk(folder, prefix):
+        for name, x in folder[&quot;files&quot;].items():
+            if &quot;files&quot; in x:
+                items.append(({&quot;path&quot;: prefix + name, &quot;folder&quot;: True}, None, 0))
+                walk(x, prefix + name + &quot;/&quot;)
+            elif &quot;offset&quot; in x:
+                # Файлы с пометкой `unpacked` лежат рядом с архивом, их здесь нет.
+                items.append(({&quot;path&quot;: prefix + name, &quot;size&quot;: x[&quot;size&quot;]}, 8 + whole + int(x[&quot;offset&quot;]), x[&quot;size&quot;]))
+
+    walk(tree, &quot;&quot;)
+    kept.update(key=key, items=items)
+    return items
+
+
+def read(p):
+    _, start, size = contents(p[&quot;path&quot;])[p[&quot;index&quot;]]
+    with open(p[&quot;path&quot;], &quot;rb&quot;) as f:
+        f.seek(start + p[&quot;offset&quot;])
+        # Пустой ответ значит, что файл кончился.
+        return f.read(max(0, min(p[&quot;length&quot;], size - p[&quot;offset&quot;])))
+
+
+while True:
+    _, raw = frame()
+    q = json.loads(raw)
+    method, params = q[&quot;method&quot;], q.get(&quot;params&quot;, {})
+    if method == &quot;shutdown&quot;:
+        break
+    if &quot;id&quot; not in q:
+        continue
+    try:
+        if method == &quot;initialize&quot;:
+            send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;protocol&quot;: 1}})
+        elif method == &quot;archive.list&quot;:
+            send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;entries&quot;: [x[0] for x in contents(params[&quot;path&quot;])]}})
+        elif method == &quot;archive.read&quot;:
+            send({&quot;id&quot;: q[&quot;id&quot;], &quot;result&quot;: {&quot;data&quot;: True}}, read(params))
+        else:
+            send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: 405, &quot;message&quot;: method}})
+    except (OSError, ValueError, KeyError, struct.error) as e:
+        send({&quot;id&quot;: q[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: 1, &quot;message&quot;: f&quot;{type(e).__name__}: {e}&quot;}})</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/total-commander/"><b>8</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Ubuntu, папки и серверы на них вымышленные.</p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

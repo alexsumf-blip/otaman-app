@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.torrent viewer: a plugin for Otaman</title>
+<meta name="description" content="Shows which files a torrent describes. A plugin for the Otaman file manager with its sample code.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/plugins/torrent/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/plugins/torrent/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/plugins/torrent/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/plugins/torrent/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/plugins/torrent/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content=".torrent viewer: a plugin for Otaman">
+<meta property="og:description" content="Shows which files a torrent describes. A plugin for the Otaman file manager with its sample code.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/plugins/torrent/">
+<meta property="og:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two panels of Otaman: documents on the left, photo thumbnails on the right">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/plugins/torrent/","url":"https://otaman.diy-app.org/en/plugins/torrent/","name":".torrent viewer: a plugin for Otaman","description":"Shows which files a torrent describes. A plugin for the Otaman file manager with its sample code.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Plugins","item":"https://otaman.diy-app.org/en/plugins/"},{"@type":"ListItem","position":3,"name":".torrent viewer","item":"https://otaman.diy-app.org/en/plugins/torrent/"}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/" aria-current="page">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/plugins/torrent/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/torrent/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/torrent/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>.torrent viewer</h1><p class="lead">Shows which files a torrent describes.</p></div></section>
+<section><div class="wrap two"><div><p>Press <code>F3</code> on a .torrent file to see a page with its name, the list of files and their sizes. A good sample for viewing any format of your own.</p><h2>How to turn it on</h2><p>Open “Settings”, “Plugins…”, add the example and tick it in the list. Otaman shows exactly what will be run.</p><p>A plugin runs with your rights and can change your files. Turn on only what you trust.</p></div><dl class="list one"><div><dt>Viewer</dt><dd>Showing an unknown format with <code>F3</code> as a page, text or a picture</dd></div><div><dt>What it needs</dt><dd>Python 3</dd></div></dl></div></section>
+<section class="grey"><div class="wrap"><h2>Description, plugin.json</h2><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;torrent&quot;,
+  &quot;name&quot;: { &quot;ru&quot;: &quot;Просмотр .torrent&quot;, &quot;uk&quot;: &quot;Перегляд .torrent&quot;, &quot;en&quot;: &quot;.torrent viewer&quot; },
+  &quot;about&quot;: { &quot;ru&quot;: &quot;Показывает, какие файлы описаны в торренте.&quot;, &quot;uk&quot;: &quot;Показує, які файли описано в торенті.&quot;, &quot;en&quot;: &quot;Shows which files a torrent describes.&quot; },
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;protocol&quot;: 1,
+  &quot;run&quot;: {
+    &quot;windows&quot;: [&quot;py&quot;, &quot;-3&quot;, &quot;torrent.py&quot;],
+    &quot;macos&quot;: [&quot;python3&quot;, &quot;torrent.py&quot;],
+    &quot;linux&quot;: [&quot;python3&quot;, &quot;torrent.py&quot;]
+  },
+  &quot;view&quot;: [&quot;torrent&quot;]
+}</code></pre></div><h2>Plugin code</h2><h3><code>torrent.py</code></h3><div class="code tall"><button type="button" class="copy" data-done="Copied">Copy</button><pre tabindex="0"><code># Просмотр файлов .torrent по F3. Нужен только Python 3.
+import html
+import json
+import struct
+import sys
+
+JSON, BYTES = 0, 1
+
+WORDS = {
+    &quot;ru&quot;: (&quot;Название&quot;, &quot;Файлов&quot;, &quot;Всего&quot;, &quot;Файл&quot;, &quot;Размер, байт&quot;),
+    &quot;uk&quot;: (&quot;Назва&quot;, &quot;Файлів&quot;, &quot;Усього&quot;, &quot;Файл&quot;, &quot;Розмір, байтів&quot;),
+    &quot;en&quot;: (&quot;Name&quot;, &quot;Files&quot;, &quot;Total&quot;, &quot;File&quot;, &quot;Size, bytes&quot;),
+}
+
+
+def read():
+    head = sys.stdin.buffer.read(5)
+    if len(head) &lt; 5:
+        sys.exit()
+    size, _kind = struct.unpack(&quot;&gt;IB&quot;, head)
+    return json.loads(sys.stdin.buffer.read(size))
+
+
+def frame(kind, data):
+    sys.stdout.buffer.write(struct.pack(&quot;&gt;IB&quot;, len(data), kind) + data)
+
+
+def answer(q, result=None, error=None, data=None):
+    message = {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: q[&quot;id&quot;]}
+    if error is None:
+        message[&quot;result&quot;] = result
+    else:
+        message[&quot;error&quot;] = {&quot;code&quot;: 1, &quot;message&quot;: error}
+    frame(JSON, json.dumps(message).encode(&quot;utf-8&quot;))
+    if data is not None:
+        # Двоичные данные идут отдельным кадром сразу за ответом.
+        frame(BYTES, data)
+    sys.stdout.buffer.flush()
+
+
+def bdecode(b, i=0):
+    &quot;&quot;&quot;Разбирает bencode, формат торрентов. Возвращает значение и место после него.&quot;&quot;&quot;
+    c = b[i : i + 1]
+    if c == b&quot;i&quot;:
+        end = b.index(b&quot;e&quot;, i)
+        return int(b[i + 1 : end]), end + 1
+    if c == b&quot;l&quot;:
+        out, i = [], i + 1
+        while b[i : i + 1] != b&quot;e&quot;:
+            x, i = bdecode(b, i)
+            out.append(x)
+        return out, i + 1
+    if c == b&quot;d&quot;:
+        out, i = {}, i + 1
+        while b[i : i + 1] != b&quot;e&quot;:
+            k, i = bdecode(b, i)
+            out[k], i = bdecode(b, i)
+        return out, i + 1
+    if not c.isdigit():
+        raise ValueError(&quot;bencode&quot;)
+    colon = b.index(b&quot;:&quot;, i)
+    end = colon + 1 + int(b[i:colon])
+    return b[colon + 1 : end], end
+
+
+def text(x):
+    return html.escape(x.decode(&quot;utf-8&quot;, &quot;replace&quot;))
+
+
+def number(n):
+    return f&quot;{n:,}&quot;.replace(&quot;,&quot;, &quot;&amp;nbsp;&quot;)
+
+
+def page(path, lang):
+    with open(path, &quot;rb&quot;) as f:
+        info = bdecode(f.read())[0][b&quot;info&quot;]
+    name = info[b&quot;name&quot;]
+    if b&quot;files&quot; in info:
+        files = [(b&quot;/&quot;.join(x[b&quot;path&quot;]), x[b&quot;length&quot;]) for x in info[b&quot;files&quot;]]
+    else:
+        files = [(name, info[b&quot;length&quot;])]
+    w = WORDS.get(lang, WORDS[&quot;en&quot;])
+    rows = &quot;&quot;.join(f&quot;&lt;tr&gt;&lt;td&gt;{text(p)}&lt;/td&gt;&lt;td align=right&gt;{number(n)}&lt;/td&gt;&lt;/tr&gt;&quot; for p, n in files)
+    return (
+        &quot;&lt;style&gt;body{font:15px sans-serif;margin:2em}td,th{padding:.2em .8em;text-align:left}&lt;/style&gt;&quot;
+        f&quot;&lt;h2&gt;{w[0]}: {text(name)}&lt;/h2&gt;&lt;p&gt;{w[1]}: {len(files)}. {w[2]}: {number(sum(n for _, n in files))}&lt;/p&gt;&quot;
+        f&quot;&lt;table&gt;&lt;tr&gt;&lt;th&gt;{w[3]}&lt;/th&gt;&lt;th&gt;{w[4]}&lt;/th&gt;&lt;/tr&gt;{rows}&lt;/table&gt;&quot;
+    )
+
+
+lang = &quot;en&quot;
+
+while True:
+    q = read()
+    method, params = q[&quot;method&quot;], q.get(&quot;params&quot;, {})
+    if method == &quot;initialize&quot;:
+        lang = params[&quot;lang&quot;]
+        answer(q, {&quot;protocol&quot;: 1})
+    elif method == &quot;view.open&quot;:
+        try:
+            answer(q, {&quot;type&quot;: &quot;html&quot;, &quot;data&quot;: True}, data=page(params[&quot;path&quot;], lang).encode(&quot;utf-8&quot;))
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            answer(q, error=f&quot;{type(e).__name__}: {e}&quot;)
+    elif method == &quot;shutdown&quot;:
+        break
+    elif &quot;id&quot; in q:
+        answer(q, error=method)</code></pre></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/total-commander/"><b>8</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
