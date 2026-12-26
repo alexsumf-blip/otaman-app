@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:00:02.881Z",
+ "updated": "2026-12-26T16:11:40.293Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -96,7 +96,7 @@
    "name": "Otaman-0.1.90-android-arm64.apk",
    "version": "0.1.90",
    "system": "android",
-   "count": 0
+   "count": 3
   }
  },
  "days": {
@@ -124,6 +124,9 @@
     "macos": 2,
     "ubuntu": 2,
     "windows": 2
+   },
+   "0.1.90": {
+    "android": 3
    }
   }
  }
