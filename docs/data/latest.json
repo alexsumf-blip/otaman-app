@@ -1,10 +1,10 @@
 {
  "android": {
-  "version": "0.1.89",
-  "name": "Otaman-0.1.89-android-arm64.apk",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.89/Otaman-0.1.89-android-arm64.apk",
-  "size": 28211792,
-  "sha256": "f50ebd32ed47da14b345ead8615a792cae51ec36a36204a57505279b22fb39dd",
+  "version": "0.1.90",
+  "name": "Otaman-0.1.90-android-arm64.apk",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.90/Otaman-0.1.90-android-arm64.apk",
+  "size": 28228176,
+  "sha256": "bf9c90e615eedc49fdbfeb475a2c1aa1c7788a02381d9d98d56fd3c6144a667f",
   "date": "2026-12-26"
  },
  "macos": {
