@@ -55,7 +55,9 @@
 <p>A plugin adds to Otaman what the program does not have: commands, viewing of formats, archives, storages in Network and columns. It is a separate program in its own folder, written in any language.</p>
 <p>The window opens from the Settings menu, “Plugins…”.</p>
 <ul>
-<li><strong>Install.</strong> “Open the plugins folder” takes you to the right place. Copy the plugin's folder there and press “Reread”. The <code>plugin.json</code> file must be directly in the plugin's folder.</li>
+<li><strong>Install.</strong> Download the plugin's archive, press “Install from archive…” and show where it is. There is nothing to unpack, and Otaman offers to turn the plugin on. If it is already installed, Otaman shows both versions and offers to update.</li>
+<li><strong>Update.</strong> Download the archive of the new version and press “Update from archive…” beside the plugin. Otaman checks that it is the same plugin and that the new version starts, then disconnects the old one and connects the new one by itself. There is no need to restart Otaman, and the plugin's settings are kept. If something is wrong, the previous version stays. A command the plugin is running at that moment is interrupted.</li>
+<li><strong>Install by hand.</strong> “Open the plugins folder” takes you to the right place. Copy the plugin's folder there and press “Reread”. The <code>plugin.json</code> file must be directly in the plugin's folder.</li>
 <li><strong>Turn on.</strong> A new plugin is off. Tick it, and the program shows what exactly will run.</li>
 <li><strong>Commands</strong> are in the Tools menu, “Plugin commands”, and some are in the right-click menu too. <code>Ctrl+Shift+P</code> also finds them. Commands do not work inside archives and on servers.</li>
 <li><strong>Viewing</strong> opens as usual, with <code>F3</code>. A plugin takes only formats Otaman does not know. To have it show familiar ones too, tick “Use this plugin even for files Otaman can show itself”.</li>
