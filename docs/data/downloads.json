@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:37:51.300Z",
+ "updated": "2026-12-27T18:06:52.864Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -241,6 +241,24 @@
    "version": "0.1.102",
    "system": "windows",
    "count": 2
+  },
+  "953613686": {
+   "name": "Otaman-0.1.105-macos-universal.dmg",
+   "version": "0.1.105",
+   "system": "macos",
+   "count": 0
+  },
+  "953644100": {
+   "name": "Otaman-0.1.105-windows-x64.exe",
+   "version": "0.1.105",
+   "system": "windows",
+   "count": 0
+  },
+  "953658736": {
+   "name": "Otaman-0.1.105-ubuntu-amd64.deb",
+   "version": "0.1.105",
+   "system": "ubuntu",
+   "count": 0
   }
  },
  "days": {
