@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:38:30.582Z",
+ "updated": "2026-12-27T19:41:55.533Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -222,7 +222,7 @@
    "name": "Otaman-0.1.102-android-arm64.apk",
    "version": "0.1.102",
    "system": "android",
-   "count": 3
+   "count": 4
   },
   "952861129": {
    "name": "Otaman-0.1.102-macos-universal.dmg",
@@ -252,19 +252,19 @@
    "name": "Otaman-0.1.105-windows-x64.exe",
    "version": "0.1.105",
    "system": "windows",
-   "count": 1
+   "count": 2
   },
   "953658736": {
    "name": "Otaman-0.1.105-ubuntu-amd64.deb",
    "version": "0.1.105",
    "system": "ubuntu",
-   "count": 1
+   "count": 3
   },
   "953788118": {
    "name": "Otaman-0.1.106-android-arm64.apk",
    "version": "0.1.106",
    "system": "android",
-   "count": 0
+   "count": 3
   }
  },
  "days": {
@@ -334,15 +334,18 @@
     "ubuntu": 1
    },
    "0.1.102": {
-    "android": 3,
+    "android": 4,
     "macos": 2,
     "ubuntu": 2,
     "windows": 2
    },
    "0.1.105": {
     "macos": 2,
-    "ubuntu": 1,
-    "windows": 1
+    "ubuntu": 3,
+    "windows": 2
+   },
+   "0.1.106": {
+    "android": 3
    }
   }
  }
