@@ -153,7 +153,7 @@ h1{font-size:30px}h2{font-size:22px}h3{font-size:16px}.lead{font-size:15.5px}
 .points article{gap:32px;margin-block:30px}.two{gap:16px 48px}
 .panel span{font-size:14.5px;padding:4px 14px}.arrow{font-size:36px}.panels{padding:16px}.ways{padding:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.top+.after .exchange:first-child{margin-top:0}
 .phones{max-width:860px;gap:20px;grid-template-columns:repeat(4,1fr)}
-.systems{grid-template-columns:repeat(4,1fr)}.systems h3{font-size:20px}.release{padding:16px 0;grid-template-columns:160px 1fr}.release h2,.release h3{font-size:18px}
+.systems{grid-template-columns:repeat(4,1fr)}.systems.three{grid-template-columns:repeat(3,1fr)}.systems h3{font-size:20px}.release{padding:16px 0;grid-template-columns:160px 1fr}.release h2,.release h3{font-size:18px}
 .changes li{grid-template-columns:92px 1fr;margin-bottom:6px}.changes b{line-height:23px}
 .seg button{font-size:15px;min-height:36px;padding:6px 12px}input[type=search]{min-height:40px;padding:6px 10px}
 .notes li{padding:8px 0}.keys div{padding:7px 0}#main .list{gap:18px 36px}.cards{gap:22px 36px}
