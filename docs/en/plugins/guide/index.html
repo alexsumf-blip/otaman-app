@@ -51,17 +51,19 @@
 <body data-root="../../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/" aria-current="page">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/plugins/guide/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/guide/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/guide/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
-<main id="main"><section class="top"><div class="wrap"><h1>How to make an Otaman plugin: the guide</h1><p class="lead">A step-by-step guide to Otaman plugins: <code>plugin.json</code>, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.</p></div></section><section><div class="wrap doc"><nav aria-label="Sections"><a class="h2" href="#s1">How to make a plugin</a><a class="h3" href="#s2">Step 1. Description</a><a class="h3" href="#s3">Step 2. The program</a><a class="h3" href="#s4">Step 3. Trying it out</a><a class="h2" href="#s5">Requests to a plugin</a><a class="h3" href="#s6">initialize</a><a class="h3" href="#s7">command.run</a><a class="h3" href="#s8">view.open</a><a class="h3" href="#s9">shutdown</a><a class="h3" href="#s10">Errors</a><a class="h2" href="#s11">Storages, archives and columns</a><a class="h3" href="#s12">Storage</a><a class="h3" href="#s13">Archive</a><a class="h3" href="#s14">Column</a></nav><article>
+<main id="main"><section class="top"><div class="wrap"><h1>How to make an Otaman plugin: the guide</h1><p class="lead">A step-by-step guide to Otaman plugins: <code>plugin.json</code>, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.</p></div></section><section><div class="wrap doc"><nav aria-label="Sections"><a class="h2" href="#s1">How to make a plugin</a><a class="h3" href="#s2">Step 1. Description</a><a class="h3" href="#s3">Opening files with F3 and F4</a><a class="h3" href="#s4">Step 2. The program</a><a class="h3" href="#s5">Step 3. Trying it out</a><a class="h2" href="#s6">Requests to a plugin</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Errors</a><a class="h2" href="#s12">Storages, archives and columns</a><a class="h3" href="#s13">Storage</a><a class="h3" href="#s14">Archive</a><a class="h3" href="#s15">Column</a></nav><article>
 <p>A plugin adds to Otaman what the program does not have: commands, viewing of formats, archives, storages in Network and columns. It is a separate program in its own folder, written in any language.</p>
 <p>The window opens from the Settings menu, “Plugins…”.</p>
 <ul>
-<li><strong>Where to get them.</strong> Examples come with Otaman, the “Add an example” button adds them. “APK viewer” is a separate download from the plugins page of otaman.diy-app.org: with <code>F3</code> it shows what app an APK file holds.</li>
+<li><strong>Where to get them.</strong> Examples come with Otaman, the “Add an example” button adds them. “APK viewer” is a separate download from the plugins page of otaman.diy-app.org: with <code>F3</code> it shows what app an APK file holds, and <code>F4</code> opens the file in its own window.</li>
 <li><strong>Install.</strong> Download the plugin's archive, press “Install from archive…” and show where it is. There is nothing to unpack, and Otaman offers to turn the plugin on. If it is already installed, Otaman shows both versions and offers to update.</li>
 <li><strong>Update.</strong> Download the archive of the new version and press “Update from archive…” beside the plugin. Otaman checks that it is the same plugin and that the new version starts, then disconnects the old one and connects the new one by itself. There is no need to restart Otaman, and the plugin's settings are kept. If something is wrong, the previous version stays. A command the plugin is running at that moment is interrupted.</li>
 <li><strong>Install by hand.</strong> “Open the plugins folder” takes you to the right place. Copy the plugin's folder there and press “Reread”. The <code>plugin.json</code> file must be directly in the plugin's folder.</li>
 <li><strong>Turn on.</strong> A new plugin is off. Tick it, and the program shows what exactly will run.</li>
 <li><strong>Commands</strong> are in the Tools menu, “Plugin commands”, and some are in the right-click menu too. <code>Ctrl+Shift+P</code> also finds them. Commands do not work inside archives and on servers.</li>
-<li><strong>Viewing</strong> opens as usual, with <code>F3</code>. A plugin takes only formats Otaman does not know. To have it show familiar ones too, tick “Use this plugin even for files Otaman can show itself”.</li>
+<li><strong>Viewing and editing.</strong> A plugin says itself which files it opens with <code>F3</code> and which with <code>F4</code>. You see this when you turn it on. If several plugins take a file, or Otaman can open it too, the “Choose a program for viewing” or “Choose a program for editing” window opens. With “Always use” ticked it does not ask again, and the choice is kept separately for <code>F3</code> and <code>F4</code>.</li>
+<li><strong>Change or reset the choice.</strong> Right-click the file and press “View with…” or “Edit with…”: there you can pick another or clear the tick. Saved choices are at the bottom of the plugins window, in the “Programs for viewing and editing” list, and “Reset” removes one. If the chosen plugin is turned off or removed, Otaman asks again too.</li>
+<li><strong>Inside archives and on servers</strong> a plugin only shows a page inside Otaman with <code>F3</code>. It does not open its own windows there, the built-in viewer or editor is used.</li>
 <li><strong>Storages</strong> appear in the new connection window, in the “Protocol” list, next to SFTP and the others. The password is kept with the rest, under the master password.</li>
 <li><strong>Archives</strong> open as a folder with <code>Enter</code>. Nothing in them can be changed, only viewed and taken out.</li>
 <li><strong>Columns</strong> are turned on in the column settings, together with the usual ones. They are empty inside archives and on servers, and you cannot sort by them.</li>
@@ -138,7 +140,7 @@
 </tr>
 <tr>
 <td><code>commands</code></td>
-<td>commands: <code>id</code>, <code>title</code>, extensions in <code>files</code> (empty means any files) and <code>menu</code> if the command belongs in the right-click menu</td>
+<td>commands: <code>id</code>, <code>title</code>, extensions in <code>files</code> (empty means any files) <code>menu</code> if the command belongs in the right-click menu, and <code>role</code> if it opens a file with a key</td>
 </tr>
 <tr>
 <td><code>settings</code></td>
@@ -151,7 +153,34 @@
 </tbody>
 </table></div>
 <p>The program is looked for in the plugin's folder first and then among installed ones. Its working folder is the plugin's folder.</p>
-<h3 id="s3">Step 2. The program</h3>
+<h3 id="s3">Opening files with F3 and F4</h3>
+<p>A plugin says itself which extensions to call it for:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a page inside Otaman with <code>F3</code></td>
+<td>extensions in <code>view</code>, the plugin answers <code>view.open</code> with a page</td>
+</tr>
+<tr>
+<td>its own window with <code>F3</code></td>
+<td>a command with <code>&quot;role&quot;: &quot;view&quot;</code> and extensions in <code>files</code></td>
+</tr>
+<tr>
+<td>its own editing window with <code>F4</code></td>
+<td>a command with <code>&quot;role&quot;: &quot;edit&quot;</code> and extensions in <code>files</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code class="language-json">&quot;commands&quot;: [{ &quot;id&quot;: &quot;window&quot;, &quot;title&quot;: &quot;Open in my editor&quot;, &quot;files&quot;: [&quot;abc&quot;], &quot;role&quot;: &quot;edit&quot; }]
+</code></pre>
+<p>Otaman sends the usual <code>command.run</code> request with one file in <code>files</code>. Open the window as a separate program and answer at once, without waiting for it to be closed. A command with <code>role</code> must have <code>files</code>. If an extension is both in <code>view</code> and in a command with <code>&quot;role&quot;: &quot;view&quot;</code>, <code>F3</code> opens the page.</p>
+<h3 id="s4">Step 2. The program</h3>
 <p>Otaman starts it once, when the plugin is first needed, and then sends requests one at a time. Requests come to standard input, answers go to standard output. Here is the whole first example:</p>
 <p><strong>macOS, Linux:</strong></p>
 <pre tabindex="0"><code class="language-python"># The first plugin for Otaman. Needs only Python 3, no extra libraries.
@@ -248,14 +277,14 @@ while ($true) {
     }
 }
 </code></pre>
-<h3 id="s4">Step 3. Trying it out</h3>
+<h3 id="s5">Step 3. Trying it out</h3>
 <ul>
 <li>Open “Plugins…”, press “Reread” and turn the plugin on.</li>
 <li>After changing the program, turn the plugin off and on again: the old copy ends and the new one starts. After changing <code>plugin.json</code> press “Reread”, it has to be turned on again.</li>
 <li>For debugging, write to standard error (stderr). If the plugin crashes, the end of that text appears in the plugins window.</li>
 <li>Do not print anything else to standard output: Otaman would take it for an answer and stop the plugin.</li>
 </ul>
-<h2 id="s5">Requests to a plugin</h2>
+<h2 id="s6">Requests to a plugin</h2>
 <p>Messages follow JSON-RPC 2.0. Each message is a frame:</p>
 <div class="scroll"><table>
 <thead>
@@ -283,11 +312,11 @@ while ($true) {
 </tr>
 </tbody>
 </table></div>
-<h3 id="s6">initialize</h3>
+<h3 id="s7">initialize</h3>
 <p>Comes first. <code>params</code> has <code>protocol</code>, <code>app</code>, <code>version</code>, <code>os</code>, <code>lang</code> (the program's language) and <code>settings</code> with the plugin's settings. Answer within 20 seconds:</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;result&quot;: {&quot;protocol&quot;: 1}}
 </code></pre>
-<h3 id="s7">command.run</h3>
+<h3 id="s8">command.run</h3>
 <p>Someone chose a command. In <code>params</code>:</p>
 <div class="scroll"><table>
 <thead>
@@ -321,7 +350,7 @@ while ($true) {
 <p>If the work is long, report on it at least once a minute. Otaman shows a window with a bar and a Cancel button. Cancelling stops the plugin, so write unfinished files under a temporary name.</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;progress&quot;, &quot;params&quot;: {&quot;text&quot;: &quot;a.txt&quot;, &quot;done&quot;: 1, &quot;total&quot;: 3}}
 </code></pre>
-<h3 id="s8">view.open</h3>
+<h3 id="s9">view.open</h3>
 <p>Someone pressed <code>F3</code>. <code>params</code> has <code>path</code>, the file to read, and <code>name</code>, its real name. A file from an archive or server comes as a temporary copy, there is no point in changing it. In the answer:</p>
 <div class="scroll"><table>
 <thead>
@@ -350,16 +379,16 @@ while ($true) {
 </tbody>
 </table></div>
 <p>Scripts on the page do not run, and nothing is loaded from the internet. Put pictures inside the page as <code>data:image/png;base64,…</code>.</p>
-<h3 id="s9">shutdown</h3>
+<h3 id="s10">shutdown</h3>
 <p>Otaman is closing or the plugin was turned off. Do not answer, just finish. The program is stopped after half a second.</p>
-<h3 id="s10">Errors</h3>
+<h3 id="s11">Errors</h3>
 <p>If something went wrong, return <code>error</code> instead of <code>result</code>. The person sees the text from <code>message</code>, and the plugin goes on working:</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 3, &quot;error&quot;: {&quot;code&quot;: 1, &quot;message&quot;: &quot;…&quot;}}
 </code></pre>
 <p>Answer unknown requests that have an <code>id</code> with an error too: newer versions will have more requests. Skip messages without an <code>id</code>.</p>
-<h2 id="s11">Storages, archives and columns</h2>
+<h2 id="s12">Storages, archives and columns</h2>
 <p>Messages follow the same rules as in “Requests to a plugin”. Ready samples: the examples “A folder as a storage”, “.asar archives” and “Picture size”.</p>
-<h3 id="s12">Storage</h3>
+<h3 id="s13">Storage</h3>
 <p>It is described in <code>plugin.json</code>. There can be only one field of the <code>password</code> kind; Otaman asks for its value at sign-in and keeps it in the encrypted file.</p>
 <pre tabindex="0"><code class="language-json">&quot;storages&quot;: [{ &quot;id&quot;: &quot;cloud&quot;, &quot;title&quot;: &quot;Cloud&quot;, &quot;whole&quot;: true, &quot;fields&quot;: [{ &quot;key&quot;: &quot;user&quot;, &quot;title&quot;: &quot;Login&quot; }, { &quot;key&quot;: &quot;secret&quot;, &quot;title&quot;: &quot;Password&quot;, &quot;kind&quot;: &quot;password&quot; }] }]
 </code></pre>
@@ -467,7 +496,7 @@ while ($true) {
 </tbody>
 </table></div>
 <p>With any other number the person sees the text from <code>message</code>.</p>
-<h3 id="s13">Archive</h3>
+<h3 id="s14">Archive</h3>
 <p>List the extensions in the description, for example:</p>
 <pre tabindex="0"><code class="language-json">&quot;archives&quot;: [&quot;asar&quot;]
 </code></pre>
@@ -494,7 +523,7 @@ while ($true) {
 </tbody>
 </table></div>
 <p>Here <code>index</code> is the number of the file in your list, counting from zero. That is why the list must come in the same order every time. On code <code>401</code> Otaman asks for a password and repeats the request.</p>
-<h3 id="s14">Column</h3>
+<h3 id="s15">Column</h3>
 <pre tabindex="0"><code class="language-json">&quot;columns&quot;: [{ &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: &quot;Picture&quot;, &quot;files&quot;: [&quot;png&quot;, &quot;jpg&quot;], &quot;width&quot;: 8 }]
 </code></pre>
 <p>The <code>columns.get</code> request comes only for files visible on the screen. <code>params</code> has <code>columns</code>, the names of the columns needed, and <code>files</code>, the paths. Answer in <code>values</code> with a row for each file and in it a value for each column:</p>
