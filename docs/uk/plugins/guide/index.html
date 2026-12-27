@@ -51,17 +51,19 @@
 <body data-root="../../../">
 <a class="skip" href="#main">До вмісту</a>
 <header><div class="wrap"><a class="logo" href="../../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/" aria-current="page">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../../ru/plugins/guide/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/guide/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../../en/plugins/guide/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
-<main id="main"><section class="top"><div class="wrap"><h1>Як створити плагін для Otaman: посібник</h1><p class="lead">Покроковий посібник із плагінів Otaman: файл <code>plugin.json</code>, протокол JSON-RPC, команди, перегляд, сховища, архіви й стовпці, з прикладами на Python і PowerShell.</p></div></section><section><div class="wrap doc"><nav aria-label="Розділи"><a class="h2" href="#s1">Як зробити плагін</a><a class="h3" href="#s2">Крок 1. Опис</a><a class="h3" href="#s3">Крок 2. Програма</a><a class="h3" href="#s4">Крок 3. Перевірка</a><a class="h2" href="#s5">Запити до плагіна</a><a class="h3" href="#s6">initialize</a><a class="h3" href="#s7">command.run</a><a class="h3" href="#s8">view.open</a><a class="h3" href="#s9">shutdown</a><a class="h3" href="#s10">Помилки</a><a class="h2" href="#s11">Сховища, архіви та стовпці</a><a class="h3" href="#s12">Сховище</a><a class="h3" href="#s13">Архів</a><a class="h3" href="#s14">Стовпець</a></nav><article>
+<main id="main"><section class="top"><div class="wrap"><h1>Як створити плагін для Otaman: посібник</h1><p class="lead">Покроковий посібник із плагінів Otaman: файл <code>plugin.json</code>, протокол JSON-RPC, команди, перегляд, сховища, архіви й стовпці, з прикладами на Python і PowerShell.</p></div></section><section><div class="wrap doc"><nav aria-label="Розділи"><a class="h2" href="#s1">Як зробити плагін</a><a class="h3" href="#s2">Крок 1. Опис</a><a class="h3" href="#s3">Відкривати файли за F3 і F4</a><a class="h3" href="#s4">Крок 2. Програма</a><a class="h3" href="#s5">Крок 3. Перевірка</a><a class="h2" href="#s6">Запити до плагіна</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Помилки</a><a class="h2" href="#s12">Сховища, архіви та стовпці</a><a class="h3" href="#s13">Сховище</a><a class="h3" href="#s14">Архів</a><a class="h3" href="#s15">Стовпець</a></nav><article>
 <p>Плагін додає в Otaman те, чого в програмі немає: команди, перегляд форматів, архіви, сховища в «Мережі» і стовпці. Це окрема програма у своїй папці, написана будь-якою мовою.</p>
 <p>Вікно відкривається в меню «Налаштування», «Плагіни…».</p>
 <ul>
-<li><strong>Де взяти.</strong> Приклади вже лежать в Otaman, їх додає кнопка «Додати приклад». Окремо, на сторінці плагінів сайту otaman.diy-app.org, завантажується «Перегляд APK»: він показує за <code>F3</code>, що за застосунок у файлі APK.</li>
-<li><strong>Поставити.</strong> Завантажте архів плагіна, натисніть «Поставити з архіву…» і покажіть, де він лежить. Розпаковувати нічого не треба, Otaman сам запропонує ввімкнути плагін. Якщо такий уже стоїть, він покаже обидві версії й запропонує оновити.</li>
+<li><strong>Де взяти.</strong> Приклади вже лежать в Otaman, їх додає кнопка «Додати приклад». Окремо, на сторінці плагінів сайту otaman.diy-app.org, завантажується «Перегляд APK»: він показує за <code>F3</code>, що за застосунок у файлі APK, а за <code>F4</code> відкриває його у своєму вікні.</li>
+<li><strong>Встановити.</strong> Завантажте архів плагіна, натисніть «Встановити з архіву…» і покажіть, де він лежить. Розпаковувати нічого не треба, Otaman сам запропонує ввімкнути плагін. Якщо такий уже встановлено, він покаже обидві версії й запропонує оновити.</li>
 <li><strong>Оновити.</strong> Завантажте архів нової версії й натисніть біля плагіна «Оновити з архіву…». Otaman перевірить, що це той самий плагін і що нова версія запускається, сам відключить стару й підключить нову. Перезапускати Otaman не треба, налаштування плагіна збережуться. Якщо щось не так, залишиться попередня версія. Команда, яку плагін виконує в цю хвилину, перерветься.</li>
-<li><strong>Поставити вручну.</strong> «Відкрити папку плагінів» веде в потрібне місце. Скопіюйте туди папку плагіна й натисніть «Перечитати». Файл <code>plugin.json</code> має лежати просто в папці плагіна.</li>
+<li><strong>Встановити вручну.</strong> «Відкрити папку плагінів» веде в потрібне місце. Скопіюйте туди папку плагіна й натисніть «Перечитати». Файл <code>plugin.json</code> має лежати просто в папці плагіна.</li>
 <li><strong>Увімкнути.</strong> Новий плагін вимкнений. Позначте його, і програма покаже, що саме запускатиметься.</li>
 <li><strong>Команди</strong> стоять у меню «Інструменти», «Команди плагінів», а деякі й у меню правої кнопки. <code>Ctrl+Shift+P</code> теж їх знаходить. В архівах і на серверах команди не працюють.</li>
-<li><strong>Перегляд</strong> відкривається як завжди, за <code>F3</code>. Плагін бере лише ті формати, яких Otaman не знає. Щоб він показував і знайомі, позначте «Показувати цим плагіном, навіть якщо Otaman уміє сам».</li>
+<li><strong>Перегляд і редагування.</strong> Плагін сам повідомляє, які файли відкривати ним за <code>F3</code>, а які за <code>F4</code>. Це видно, коли ви його вмикаєте. Якщо за файл беруться кілька плагінів або Otaman теж уміє його відкривати, відкриється вікно «Вибір програми для перегляду» або «Вибір програми для редагування». З позначкою «Завжди використовувати» запитання більше не буде, вибір для <code>F3</code> і <code>F4</code> запам'ятовується окремо.</li>
+<li><strong>Змінити або скинути вибір.</strong> Клацніть файл правою кнопкою й натисніть «Перегляд за допомогою…» або «Редагування за допомогою…»: там можна вибрати інше або зняти позначку. Збережений вибір видно внизу вікна плагінів, у списку «Програми для перегляду й редагування», кнопка «Скинути» його скасовує. Якщо вибраний плагін вимкнено або видалено, Otaman теж запитає знову.</li>
+<li><strong>В архівах і на серверах</strong> плагін показує за <code>F3</code> лише сторінку всередині Otaman. Свої вікна він там не відкриває, працює вбудований перегляд або редактор.</li>
 <li><strong>Сховища</strong> з'являються у вікні нового підключення, у списку «Протокол», поруч із SFTP та іншими. Пароль зберігається там само, де й інші, під майстер-паролем.</li>
 <li><strong>Архіви</strong> відкриваються за <code>Enter</code> як папка. Змінювати в них нічого не можна, лише дивитися й діставати.</li>
 <li><strong>Стовпці</strong> вмикаються в налаштуванні стовпців, разом зі звичайними. В архівах і на серверах вони порожні, сортувати за ними не можна.</li>
@@ -138,7 +140,7 @@
 </tr>
 <tr>
 <td><code>commands</code></td>
-<td>команди: <code>id</code>, <code>title</code>, розширення у <code>files</code> (порожньо означає для будь-яких файлів) і <code>menu</code>, якщо команда потрібна в меню правої кнопки</td>
+<td>команди: <code>id</code>, <code>title</code>, розширення у <code>files</code> (порожньо означає для будь-яких файлів) <code>menu</code>, якщо команда потрібна в меню правої кнопки, і <code>role</code>, якщо вона відкриває файл за клавішею</td>
 </tr>
 <tr>
 <td><code>settings</code></td>
@@ -151,7 +153,34 @@
 </tbody>
 </table></div>
 <p>Програма шукається спершу в папці плагіна, потім серед установлених. Робоча папка в неї та сама, папка плагіна.</p>
-<h3 id="s3">Крок 2. Програма</h3>
+<h3 id="s3">Відкривати файли за F3 і F4</h3>
+<p>Плагін сам каже, для яких розширень його кликати:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Що потрібно</th>
+<th>Що написати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>сторінка всередині Otaman за <code>F3</code></td>
+<td>розширення у <code>view</code>, на запит <code>view.open</code> плагін відповідає сторінкою</td>
+</tr>
+<tr>
+<td>своє вікно за <code>F3</code></td>
+<td>команда з <code>&quot;role&quot;: &quot;view&quot;</code> і розширеннями у <code>files</code></td>
+</tr>
+<tr>
+<td>своє вікно з редагуванням за <code>F4</code></td>
+<td>команда з <code>&quot;role&quot;: &quot;edit&quot;</code> і розширеннями у <code>files</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code class="language-json">&quot;commands&quot;: [{ &quot;id&quot;: &quot;window&quot;, &quot;title&quot;: &quot;Open in my editor&quot;, &quot;files&quot;: [&quot;abc&quot;], &quot;role&quot;: &quot;edit&quot; }]
+</code></pre>
+<p>Otaman надішле звичайний запит <code>command.run</code> з одним файлом у <code>files</code>. Відкрийте вікно окремою програмою й відповідайте одразу, не чекаючи, поки його закриють. У команди з <code>role</code> список <code>files</code> обов'язковий. Якщо розширення є і у <code>view</code>, і в команди з <code>&quot;role&quot;: &quot;view&quot;</code>, за <code>F3</code> відкриється сторінка.</p>
+<h3 id="s4">Крок 2. Програма</h3>
 <p>Otaman запускає її один раз, коли плагін уперше знадобився, і далі надсилає запити по одному. Запити приходять на стандартний ввід, відповіді пишуться у стандартний вивід. Ось перший приклад повністю:</p>
 <p><strong>macOS, Linux:</strong></p>
 <pre tabindex="0"><code class="language-python"># Перший плагін для Otaman. Потрібен лише Python 3, без додаткових бібліотек.
@@ -248,14 +277,14 @@ while ($true) {
     }
 }
 </code></pre>
-<h3 id="s4">Крок 3. Перевірка</h3>
+<h3 id="s5">Крок 3. Перевірка</h3>
 <ul>
 <li>Відкрийте «Плагіни…», натисніть «Перечитати» й увімкніть плагін.</li>
 <li>Після зміни програми вимкніть плагін і ввімкніть знову: стара копія закінчиться, запуститься нова. Після зміни <code>plugin.json</code> натисніть «Перечитати», його треба ввімкнути знову.</li>
 <li>Для налагодження пишіть у потік помилок (stderr). Якщо плагін упаде, кінець цього тексту з'явиться у вікні плагінів.</li>
 <li>У стандартний вивід нічого свого друкувати не можна: Otaman сприйме це як відповідь і зупинить плагін.</li>
 </ul>
-<h2 id="s5">Запити до плагіна</h2>
+<h2 id="s6">Запити до плагіна</h2>
 <p>Повідомлення йдуть за правилами JSON-RPC 2.0. Кожне повідомлення це кадр:</p>
 <div class="scroll"><table>
 <thead>
@@ -283,11 +312,11 @@ while ($true) {
 </tr>
 </tbody>
 </table></div>
-<h3 id="s6">initialize</h3>
+<h3 id="s7">initialize</h3>
 <p>Приходить першим. У <code>params</code> лежать <code>protocol</code>, <code>app</code>, <code>version</code>, <code>os</code>, <code>lang</code> (мова програми) і <code>settings</code> з налаштуваннями плагіна. Відповісти треба за 20 секунд:</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;result&quot;: {&quot;protocol&quot;: 1}}
 </code></pre>
-<h3 id="s7">command.run</h3>
+<h3 id="s8">command.run</h3>
 <p>Людина вибрала команду. У <code>params</code>:</p>
 <div class="scroll"><table>
 <thead>
@@ -321,7 +350,7 @@ while ($true) {
 <p>Якщо робота довга, повідомляйте про неї хоча б раз на хвилину. Otaman покаже вікно зі смужкою та кнопкою «Скасувати». Після скасування плагін зупиняється, тому незакінчені файли пишіть під тимчасовим ім'ям.</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;progress&quot;, &quot;params&quot;: {&quot;text&quot;: &quot;a.txt&quot;, &quot;done&quot;: 1, &quot;total&quot;: 3}}
 </code></pre>
-<h3 id="s8">view.open</h3>
+<h3 id="s9">view.open</h3>
 <p>Натиснули <code>F3</code>. У <code>params</code> лежать <code>path</code>, файл, який треба прочитати, і <code>name</code>, його справжнє ім'я. Файл з архіву або із сервера приходить тимчасовою копією, змінювати її марно. У відповіді:</p>
 <div class="scroll"><table>
 <thead>
@@ -350,16 +379,16 @@ while ($true) {
 </tbody>
 </table></div>
 <p>Скрипти на сторінці не виконуються, з інтернету нічого не завантажується. Картинки всередині сторінки вставляйте як <code>data:image/png;base64,…</code>.</p>
-<h3 id="s9">shutdown</h3>
+<h3 id="s10">shutdown</h3>
 <p>Otaman закривається або плагін вимкнули. Відповідати не треба, просто закінчіть роботу. За пів секунди програму буде зупинено.</p>
-<h3 id="s10">Помилки</h3>
+<h3 id="s11">Помилки</h3>
 <p>Якщо щось не вийшло, поверніть <code>error</code> замість <code>result</code>. Текст із <code>message</code> побачить людина, а плагін працюватиме далі:</p>
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 3, &quot;error&quot;: {&quot;code&quot;: 1, &quot;message&quot;: &quot;…&quot;}}
 </code></pre>
 <p>На незнайомий запит з <code>id</code> теж відповідайте помилкою: у нових версіях запитів стане більше. Повідомлення без <code>id</code> пропускайте.</p>
-<h2 id="s11">Сховища, архіви та стовпці</h2>
+<h2 id="s12">Сховища, архіви та стовпці</h2>
 <p>Правила повідомлень ті самі, що в розділі «Запити до плагіна». Готові зразки: приклади «Папка як сховище», «Архіви .asar» і «Розмір картинки».</p>
-<h3 id="s12">Сховище</h3>
+<h3 id="s13">Сховище</h3>
 <p>Описується в <code>plugin.json</code>. Поле виду <code>password</code> може бути лише одне, його значення Otaman запитає під час входу й збереже в зашифрованому файлі.</p>
 <pre tabindex="0"><code class="language-json">&quot;storages&quot;: [{ &quot;id&quot;: &quot;cloud&quot;, &quot;title&quot;: &quot;Cloud&quot;, &quot;whole&quot;: true, &quot;fields&quot;: [{ &quot;key&quot;: &quot;user&quot;, &quot;title&quot;: &quot;Login&quot; }, { &quot;key&quot;: &quot;secret&quot;, &quot;title&quot;: &quot;Password&quot;, &quot;kind&quot;: &quot;password&quot; }] }]
 </code></pre>
@@ -467,7 +496,7 @@ while ($true) {
 </tbody>
 </table></div>
 <p>З будь-яким іншим числом людина побачить текст із <code>message</code>.</p>
-<h3 id="s13">Архів</h3>
+<h3 id="s14">Архів</h3>
 <p>В описі перелічіть розширення, наприклад так:</p>
 <pre tabindex="0"><code class="language-json">&quot;archives&quot;: [&quot;asar&quot;]
 </code></pre>
@@ -494,7 +523,7 @@ while ($true) {
 </tbody>
 </table></div>
 <p>Тут <code>index</code> це номер файлу у вашому списку, рахуючи з нуля. Тому список щоразу має йти в одному порядку. На код <code>401</code> Otaman запитає пароль і повторить запит.</p>
-<h3 id="s14">Стовпець</h3>
+<h3 id="s15">Стовпець</h3>
 <pre tabindex="0"><code class="language-json">&quot;columns&quot;: [{ &quot;id&quot;: &quot;size&quot;, &quot;title&quot;: &quot;Picture&quot;, &quot;files&quot;: [&quot;png&quot;, &quot;jpg&quot;], &quot;width&quot;: 8 }]
 </code></pre>
 <p>Запит <code>columns.get</code> приходить лише для файлів, які видно на екрані. У <code>params</code> лежать <code>columns</code>, імена потрібних стовпців, і <code>files</code>, шляхи. Відповідайте у <code>values</code> рядком на кожен файл, а в ньому значенням на кожен стовпець:</p>
