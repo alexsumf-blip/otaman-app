@@ -90,6 +90,8 @@ header~main .hero .main,.top .get{border-color:var(--yellow)}
 .release{display:grid;grid-template-columns:190px 1fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
 .release h2,.release h3{font:800 22px var(--mono);margin:0}.release h2 a,.release h3 a{text-decoration:none}.release time,.release small{display:block;font-size:14px;color:var(--dim)}
 .release:target{outline:4px double var(--link);outline-offset:8px}
+.partly{font-size:14px;color:var(--dim);margin:0 0 10px}
+.top .partly{color:inherit;font-size:15px}
 .changes{list-style:none;margin:0;padding:0}.changes li{display:grid;grid-template-columns:104px 1fr;gap:12px;margin-bottom:8px}
 .changes b{font-size:14px;line-height:26px;font-weight:600}
 .add{color:light-dark(#00691a,#55e070)}.chg{color:light-dark(#0000a8,#7fc0ff)}.fix{color:light-dark(#a02048,#ff8fae)}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Как скачать папку или файл с GitHub на компьютер и телефон</title>
+<meta name="description" content="Проект GitHub открывается как папка: смотрите файлы, скачивайте один файл, целую папку или релиз. Закрытые проекты после входа. Windows, Mac, Linux, Android.">
+<link rel="canonical" href="https://otaman.diy-app.org/ru/howto/open-github/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/open-github/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/open-github/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/open-github/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/open-github/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Как скачать папку или файл с GitHub на компьютер и телефон">
+<meta property="og:description" content="Проект GitHub открывается как папка: смотрите файлы, скачивайте один файл, целую папку или релиз. Закрытые проекты после входа. Windows, Mac, Linux, Android.">
+<meta property="og:url" content="https://otaman.diy-app.org/ru/howto/open-github/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/open-github-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Как скачать папку или файл с GitHub на компьютер и телефон">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как скачать папку или файл с GitHub на компьютер и телефон">
+<meta name="twitter:description" content="Проект GitHub открывается как папка: смотрите файлы, скачивайте один файл, целую папку или релиз. Закрытые проекты после входа. Windows, Mac, Linux, Android.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/open-github-ru.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двухпанельный файловый менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/ru/howto/open-github/","url":"https://otaman.diy-app.org/ru/howto/open-github/","name":"Как скачать папку или файл с GitHub на компьютер и телефон","description":"Проект GitHub открывается как папка: смотрите файлы, скачивайте один файл, целую папку или релиз. Закрытые проекты после входа. Windows, Mac, Linux, Android.","inLanguage":"ru","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-ru.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://otaman.diy-app.org/ru/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://otaman.diy-app.org/ru/howto/"},{"@type":"ListItem","position":3,"name":"Открыть и скачать файлы с GitHub","item":"https://otaman.diy-app.org/ru/howto/open-github/"}]},{"@type":"HowTo","name":"Как скачать папку или файл с GitHub на компьютер и телефон","description":"Проект GitHub открывается как папка: смотрите файлы, скачивайте один файл, целую папку или релиз. Закрытые проекты после входа. Windows, Mac, Linux, Android.","inLanguage":"ru","image":"https://otaman.diy-app.org/shots/ru/22-github.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Открытый проект: скопируйте адрес его страницы, выберите «Сеть», «Открыть ссылку на GitHub…» и вставьте. Вход не нужен, шаги ниже можно пропустить."},{"@type":"HowToStep","position":2,"text":"Свои и закрытые проекты: выберите «Сеть», «Новое подключение» (Ctrl+N), протокол «GitHub», вход «по коду с сайта GitHub» и подключитесь."},{"@type":"HowToStep","position":3,"text":"Нажмите «Получить код», потом «Скопировать код и открыть GitHub»."},{"@type":"HowToStep","position":4,"text":"В браузере войдите в свой аккаунт, вставьте код и разрешите доступ программе Otaman."},{"@type":"HowToStep","position":5,"text":"Вернитесь в Otaman: проекты откроются сами. F3 показывает файл, F5 копирует файлы и папки к вам."}]},{"@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Можно ли скачать одну папку, а не весь проект?","acceptedAnswer":{"@type":"Answer","text":"Да. Откройте проект и скопируйте нужную папку, как обычную. Скачаются только её файлы."}},{"@type":"Question","name":"Почему закрытый проект не найден?","acceptedAnswer":{"@type":"Answer","text":"Без доступа GitHub показывает его как несуществующий. Войдите в аккаунт, которому проект открыт. Если проект принадлежит организации, её владелец должен разрешить программу или ключ."}},{"@type":"Question","name":"Что значит «GitHub просит подождать»?","acceptedAnswer":{"@type":"Answer","text":"Без входа GitHub отвечает на 60 запросов в час с одного адреса. После входа их 5000."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/howto/open-github/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/howto/open-github/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/howto/open-github/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Открыть и скачать файлы с GitHub</h1><p class="lead">С сайта GitHub, особенно с телефона, неудобно забрать один файл или папку. Otaman открывает проект как обычную папку: смотрите что нужно и копируйте к себе. На GitHub программа ничего не меняет. Нужна версия 0.1.117 или новее.</p><p class="partly" data-from="0.1.117">Версия 0.1.117 пока вышла только для: <span>Android</span></p><p class="actions"><a class="main" href="../../../ru/download/">Скачать бесплатно</a></p></div></section>
+<section><div class="wrap"><h2>Подключить GitHub на компьютере</h2><ol class="steps"><li>Открытый проект: скопируйте адрес его страницы, выберите «Сеть», «Открыть ссылку на GitHub…» и вставьте. Вход не нужен, шаги ниже можно пропустить.</li><li>Свои и закрытые проекты: выберите «Сеть», «Новое подключение» (<code>Ctrl+N</code>), протокол «GitHub», вход «по коду с сайта GitHub» и подключитесь.</li><li>Нажмите «Получить код», потом «Скопировать код и открыть GitHub».</li><li>В браузере войдите в свой аккаунт, вставьте код и разрешите доступ программе Otaman.</li><li>Вернитесь в Otaman: проекты откроются сами. <code>F3</code> показывает файл, <code>F5</code> копирует файлы и папки к вам.</li></ol><a class="shot" href="../../../shots/ru/22-github.webp" title="Открыть снимок целиком"><img src="../../../shots/ru/22-github.webp" srcset="../../../shots/ru/22-github-s.webp 960w, ../../../shots/ru/22-github.webp 1920w" sizes="(max-width: 900px) 94vw, 1100px" width="1920" height="1120" alt="Проект GitHub открыт как папка рядом с вашими файлами" loading="lazy" decoding="async"></a></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Важно знать</h2><ul class="notes"><li>Рядом с основной веткой лежат папки «Ветки», «Теги» и «Релизы». В «Релизах» готовые файлы: установщики, архивы, APK.</li><li>Пароль вводится только на сайте GitHub, Otaman его не видит. Запомненный вход лежит в файле, зашифрованном мастер-паролем.</li><li>При входе по коду GitHub пишет о полном доступе, вместе с записью: разрешения только на чтение закрытых проектов у него для такого входа нет. Otaman только читает.</li><li>Чтобы закрыть запись и со стороны GitHub, войдите с ключом доступа: <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">создайте ключ</a>, в <b>Repository access</b> укажите проекты, в <b>Permissions</b> добавьте <b>Contents</b> с доступом <b>Read-only</b>.</li></ul></div><div><h2>На телефоне с Android</h2><p>На странице GitHub нажмите в браузере «Поделиться» и выберите Otaman: проект, папка или файл откроется в программе. Можно и вставить адрес в «Открыть ссылку на GitHub…» в главном меню. Для закрытых проектов выберите там же «Новое подключение…», протокол «GitHub», и войдите по коду, как на компьютере.</p></div></div></section>
+<section><div class="wrap two"><div><h2>Вопросы и ответы</h2><h3>Можно ли скачать одну папку, а не весь проект?</h3><p>Да. Откройте проект и скопируйте нужную папку, как обычную. Скачаются только её файлы.</p><h3>Почему закрытый проект не найден?</h3><p>Без доступа GitHub показывает его как несуществующий. Войдите в аккаунт, которому проект открыт. Если проект принадлежит организации, её владелец должен разрешить программу или ключ.</p><h3>Что значит «GitHub просит подождать»?</h3><p>Без входа GitHub отвечает на 60 запросов в час с одного адреса. После входа их 5000.</p></div><div><h2>Похожие инструкции</h2><ul class="guides"><li><a href="../../../ru/howto/sftp-client/">Подключиться по SFTP и FTP</a></li><li><a href="../../../ru/howto/open-archives/">Открыть и создать ZIP, 7z и RAR</a></li><li><a href="../../../ru/howto/sync-folders/">Синхронизировать папки</a></li></ul><p><a class="more" href="../../../ru/howto/">Все инструкции</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/howto/"><b>8</b><span>Инструкции</span></a><a href="../../../ru/total-commander/"><b>9</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Linux, папки и серверы на них вымышленные.</p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

@@ -20,8 +20,17 @@
     main.href = main.href.replace(/(download\/)(index\.html)?$/, (_, a, b) => `${a}${mine}/${b ?? ""}`);
   }
   const buttons = document.querySelectorAll("[data-get]");
-  if (buttons.length)
+  const notes = document.querySelectorAll("[data-from]");
+  if (buttons.length || notes.length)
     get("latest").then((all) => {
+      // Пометка «пока только для…» уходит, когда версия вышла для всех систем.
+      const family = { Windows: ["windows"], Mac: ["macos"], Linux: ["ubuntu", "linux"], Android: ["android"] };
+      for (const p of notes) {
+        const has = (id) => all[id] && all[id].version.localeCompare(p.dataset.from, "en", { numeric: true }) >= 0;
+        const ready = Object.keys(family).filter((name) => family[name].some(has));
+        if (ready.length === Object.keys(family).length) p.remove();
+        else if (ready.length) p.querySelector("span").textContent = ready.join(", ");
+      }
       for (const b of buttons) {
         const f = all[b.dataset.get];
         if (!f || !/^https:\/\//.test(f.url)) continue;
