@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const REPO = process.env.GITHUB_REPOSITORY ?? "alexsumf-blip/otaman-app";
-const NAME = /^Otaman-(\d+\.\d+\.\d+)-(windows|macos|ubuntu|android)-[\w-]+\.(?:exe|dmg|deb|apk)$/;
+const NAME = /^Otaman-(\d+\.\d+\.\d+)-(windows|macos|ubuntu|linux|android)-[\w-]+\.(?:exe|dmg|deb|AppImage|apk)$/;
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split(".").map(Number));
   return (x[0] - y[0] || x[1] - y[1] || x[2] - y[2]) > 0;
@@ -31,7 +31,9 @@ export function merge(old, assets, now) {
   for (const a of assets) {
     const m = NAME.exec(a.name);
     if (!m) continue;
-    const [, version, system] = m;
+    const [, version] = m;
+    // AppImage качают вместо .deb, поэтому в статистике Linux один.
+    const system = m[2] === "linux" ? "ubuntu" : m[2];
     const known = data.files[a.id];
     // Файл появился после прошлого снимка, значит, все его скачивания свежие.
     // Старый файл при самом первом запуске: когда его скачивали, уже не узнать, в дни он не попадает.
