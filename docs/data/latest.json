@@ -7,6 +7,14 @@
   "sha256": "2d325764b830215d41b2cad8bacffdf878996b12ab9bf4806b2bb53ca1d16335",
   "date": "2026-12-30"
  },
+ "windows": {
+  "version": "0.1.116",
+  "name": "Otaman-0.1.116-windows-x64.exe",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.116/Otaman-0.1.116-windows-x64.exe",
+  "size": 72277504,
+  "sha256": "a56c53240bc283fe3f00db0a72f59c72e649deb226feb7a7c2ce9ac9f1ce30e1",
+  "date": "2026-12-30"
+ },
  "linux": {
   "version": "0.1.113",
   "name": "Otaman-0.1.113-linux-x86_64.AppImage",
@@ -21,14 +29,6 @@
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.113/Otaman-0.1.113-ubuntu-amd64.deb",
   "size": 30860506,
   "sha256": "be15db12e48418b48311efde757515bfd69651113839489d37ab32e47ffb5333",
-  "date": "2026-12-30"
- },
- "windows": {
-  "version": "0.1.113",
-  "name": "Otaman-0.1.113-windows-x64.exe",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.113/Otaman-0.1.113-windows-x64.exe",
-  "size": 72592384,
-  "sha256": "44a71443ce7d4ded42c7f84d73baa08dbdfe17f462600879b762e70e02da3944",
   "date": "2026-12-30"
  },
  "android": {
