@@ -35,11 +35,16 @@
 <meta property="og:description" content="A step-by-step guide to Otaman plugins: plugin.json, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.">
 <meta property="og:url" content="https://otaman.diy-app.org/en/plugins/guide/">
 <meta property="og:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two panels of Otaman: documents on the left, photo thumbnails on the right">
+<meta property="og:image:alt" content="How to make an Otaman plugin: the guide">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to make an Otaman plugin: the guide">
+<meta name="twitter:description" content="A step-by-step guide to Otaman plugins: plugin.json, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og-en.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0000a8">
 <link rel="icon" href="../../../icon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
@@ -51,7 +56,7 @@
 <body data-root="../../../">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/" aria-current="page">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/plugins/guide/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/plugins/guide/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/guide/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav></div></header>
-<main id="main"><section class="top"><div class="wrap"><h1>How to make an Otaman plugin: the guide</h1><p class="lead">A step-by-step guide to Otaman plugins: <code>plugin.json</code>, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.</p></div></section><section><div class="wrap doc"><nav aria-label="Sections"><a class="h2" href="#s1">How to make a plugin</a><a class="h3" href="#s2">Step 1. Description</a><a class="h3" href="#s3">Opening files with F3 and F4</a><a class="h3" href="#s4">Step 2. The program</a><a class="h3" href="#s5">Step 3. Trying it out</a><a class="h2" href="#s6">Requests to a plugin</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Errors</a><a class="h2" href="#s12">Storages, archives and columns</a><a class="h3" href="#s13">Storage</a><a class="h3" href="#s14">Archive</a><a class="h3" href="#s15">Column</a></nav><article>
+<main id="main"><section class="top"><div class="wrap"><h1>How to make an Otaman plugin: the guide</h1><p class="lead">A step-by-step guide to Otaman plugins: <code>plugin.json</code>, the JSON-RPC protocol, commands, viewers, storages, archives and columns, with Python and PowerShell examples.</p></div></section><section><div class="wrap doc"><nav aria-label="Sections"><a class="h2" href="#s1">How to make a plugin</a><a class="h3" href="#s2">Step 1. Description</a><a class="h3" href="#s3">Opening files with F3 and F4</a><a class="h3" href="#s4">Step 2. The program</a><a class="h3" href="#s5">Step 3. Trying it out</a><a class="h2" href="#s6">Requests to a plugin</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Errors</a><a class="h2" href="#s12">Storages, archives and columns</a><a class="h3" href="#s13">Storage</a><a class="h3" href="#s14">Archive</a><a class="h3" href="#s15">Column</a><a class="h3" href="#s16">Rsync</a></nav><article>
 <p>A plugin adds to Otaman what the program does not have: commands, viewing of formats, archives, storages in Network and columns. It is a separate program in its own folder, written in any language.</p>
 <p>The window opens from the Settings menu, “Plugins…”.</p>
 <ul>
@@ -65,6 +70,7 @@
 <li><strong>Change or reset the choice.</strong> Right-click the file and press “View with…” or “Edit with…”: there you can pick another or clear the tick. Saved choices are at the bottom of the plugins window, in the “Programs for viewing and editing” list, and “Reset” removes one. If the chosen plugin is turned off or removed, Otaman asks again too.</li>
 <li><strong>Inside archives and on servers</strong> a plugin only shows a page inside Otaman with <code>F3</code>. It does not open its own windows there, the built-in viewer or editor is used.</li>
 <li><strong>Storages</strong> appear in the new connection window, in the “Protocol” list, next to SFTP and the others. The password is kept with the rest, under the master password.</li>
+<li><strong>Copying with rsync.</strong> A separate plugin for SFTP servers, described in the section about servers.</li>
 <li><strong>Archives</strong> open as a folder with <code>Enter</code>. Nothing in them can be changed, only viewed and taken out.</li>
 <li><strong>Columns</strong> are turned on in the column settings, together with the usual ones. They are empty inside archives and on servers, and you cannot sort by them.</li>
 <li><strong>Remove.</strong> Turn the plugin off and delete its folder.</li>
@@ -530,6 +536,44 @@ while ($true) {
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 4, &quot;result&quot;: {&quot;values&quot;: [[&quot;640 × 480&quot;], [&quot;&quot;]]}}
 </code></pre>
 <p>The answer is remembered until the file changes.</p>
+<h3 id="s16">Rsync</h3>
+<p>A plugin with <code>&quot;rsync&quot;: true</code> brings the rsync program with it, and Otaman copies through it to SFTP servers and back. The plugin does not contact the server: Otaman itself answers on <code>127.0.0.1</code> as an rsync daemon and passes the conversation through its own SSH connection. Each job starts its own plugin process.</p>
+<p>The request is <code>rsync.run</code>, followed by a binary frame with the list of files: paths from <code>dir</code> with <code>/</code>, <code>./</code> before each and a zero byte after each.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port</code>, <code>password</code></td>
+<td>the port on <code>127.0.0.1</code> and a one-time password; the user and module are both <code>otaman</code></td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>the folder on this computer</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td><code>true</code> to the server, <code>false</code> from it</td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td><code>true</code>: these files replace the old ones, <code>false</code>: leave existing files alone</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>compare the contents after the transfer</td>
+</tr>
+<tr>
+<td><code>modes</code></td>
+<td>carry over Unix permissions</td>
+</tr>
+</tbody>
+</table></div>
+<p>While rsync works, send <code>progress</code>: <code>text</code> is the file name, <code>done</code> the bytes ready, <code>total</code> the files ready. With nothing to report, an <code>alive</code> message without an id will do, at least once a minute. In the answer <code>code</code> is the rsync exit code and <code>differs</code> the number of files that failed the comparison. Otaman copies everything that did not get through over SFTP.</p>
 </article></div></section></main>
 <footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/howto/"><b>8</b><span>Guides</span></a><a href="../../../en/total-commander/"><b>9</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Ubuntu; the folders and servers in them are made up.</p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
 <script src="../../../site.js" defer></script>

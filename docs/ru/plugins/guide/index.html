@@ -35,11 +35,17 @@
 <meta property="og:description" content="Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.">
 <meta property="og:url" content="https://otaman.diy-app.org/ru/plugins/guide/">
 <meta property="og:image" content="https://otaman.diy-app.org/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Две панели Otaman: документы слева, миниатюры фотографий справа">
+<meta property="og:image:alt" content="Как создать плагин для Otaman: руководство">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как создать плагин для Otaman: руководство">
+<meta name="twitter:description" content="Пошаговое руководство по плагинам Otaman: файл plugin.json, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og-ru.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0000a8">
 <link rel="icon" href="../../../icon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
@@ -51,7 +57,7 @@
 <body data-root="../../../">
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/" aria-current="page">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/plugins/guide/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/plugins/guide/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/plugins/guide/" lang="en" hreflang="en" title="English">EN</a></nav></div></header>
-<main id="main"><section class="top"><div class="wrap"><h1>Как создать плагин для Otaman: руководство</h1><p class="lead">Пошаговое руководство по плагинам Otaman: файл <code>plugin.json</code>, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.</p></div></section><section><div class="wrap doc"><nav aria-label="Разделы"><a class="h2" href="#s1">Как сделать плагин</a><a class="h3" href="#s2">Шаг 1. Описание</a><a class="h3" href="#s3">Открывать файлы по F3 и F4</a><a class="h3" href="#s4">Шаг 2. Программа</a><a class="h3" href="#s5">Шаг 3. Проверка</a><a class="h2" href="#s6">Запросы к плагину</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Ошибки</a><a class="h2" href="#s12">Хранилища, архивы и столбцы</a><a class="h3" href="#s13">Хранилище</a><a class="h3" href="#s14">Архив</a><a class="h3" href="#s15">Столбец</a></nav><article>
+<main id="main"><section class="top"><div class="wrap"><h1>Как создать плагин для Otaman: руководство</h1><p class="lead">Пошаговое руководство по плагинам Otaman: файл <code>plugin.json</code>, протокол JSON-RPC, команды, просмотр, хранилища, архивы и столбцы, с примерами на Python и PowerShell.</p></div></section><section><div class="wrap doc"><nav aria-label="Разделы"><a class="h2" href="#s1">Как сделать плагин</a><a class="h3" href="#s2">Шаг 1. Описание</a><a class="h3" href="#s3">Открывать файлы по F3 и F4</a><a class="h3" href="#s4">Шаг 2. Программа</a><a class="h3" href="#s5">Шаг 3. Проверка</a><a class="h2" href="#s6">Запросы к плагину</a><a class="h3" href="#s7">initialize</a><a class="h3" href="#s8">command.run</a><a class="h3" href="#s9">view.open</a><a class="h3" href="#s10">shutdown</a><a class="h3" href="#s11">Ошибки</a><a class="h2" href="#s12">Хранилища, архивы и столбцы</a><a class="h3" href="#s13">Хранилище</a><a class="h3" href="#s14">Архив</a><a class="h3" href="#s15">Столбец</a><a class="h3" href="#s16">Rsync</a></nav><article>
 <p>Плагин добавляет в Otaman то, чего в программе нет: команды, просмотр форматов, архивы, хранилища в «Сети» и столбцы. Это отдельная программа в своей папке, написанная на любом языке.</p>
 <p>Окно открывается в меню «Настройки», «Плагины…».</p>
 <ul>
@@ -65,6 +71,7 @@
 <li><strong>Изменить или сбросить выбор.</strong> Щёлкните файл правой кнопкой и нажмите «Просмотр с помощью…» или «Правка с помощью…»: там можно выбрать другое или снять галочку. Сохранённый выбор виден внизу окна плагинов, в списке «Программы для просмотра и правки», кнопка «Сбросить» его отменяет. Если выбранный плагин выключен или удалён, Otaman тоже спросит заново.</li>
 <li><strong>В архивах и на серверах</strong> плагин показывает по <code>F3</code> только страницу внутри Otaman. Свои окна он там не открывает, работает встроенный просмотр или редактор.</li>
 <li><strong>Хранилища</strong> появляются в окне нового подключения, в списке «Протокол», рядом с SFTP и остальными. Пароль хранится там же, где и другие, под мастер-паролем.</li>
+<li><strong>Копирование через rsync.</strong> Отдельный плагин для серверов SFTP, о нём написано в разделе о серверах.</li>
 <li><strong>Архивы</strong> открываются по <code>Enter</code> как папка. Менять в них ничего нельзя, только смотреть и доставать.</li>
 <li><strong>Столбцы</strong> включаются в настройке столбцов, вместе с обычными. В архивах и на серверах они пустые, сортировать по ним нельзя.</li>
 <li><strong>Удалить.</strong> Выключите плагин и удалите его папку.</li>
@@ -530,6 +537,44 @@ while ($true) {
 <pre tabindex="0"><code class="language-json">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 4, &quot;result&quot;: {&quot;values&quot;: [[&quot;640 × 480&quot;], [&quot;&quot;]]}}
 </code></pre>
 <p>Ответ запоминается, пока файл не изменится.</p>
+<h3 id="s16">Rsync</h3>
+<p>Плагин с <code>&quot;rsync&quot;: true</code> приносит с собой программу rsync, и Otaman копирует через неё на серверы SFTP и обратно. С сервером плагин не связывается: Otaman сам отвечает на <code>127.0.0.1</code> как служба rsync и передаёт разговор через своё подключение SSH. Для каждого задания запускается отдельный процесс плагина.</p>
+<p>Запрос <code>rsync.run</code>, следом двоичный кадр со списком файлов: пути от <code>dir</code> через <code>/</code>, перед каждым <code>./</code>, после каждого нулевой байт.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port</code>, <code>password</code></td>
+<td>порт на <code>127.0.0.1</code> и пароль на один раз; имя пользователя и раздела <code>otaman</code></td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>папка на этом компьютере</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td><code>true</code> на сервер, <code>false</code> с сервера</td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td><code>true</code>: эти файлы заменяют прежние, <code>false</code>: существующие не трогать</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>после передачи сверить содержимое</td>
+</tr>
+<tr>
+<td><code>modes</code></td>
+<td>переносить права Unix</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пока rsync работает, присылайте <code>progress</code>: <code>text</code> имя файла, <code>done</code> готовые байты, <code>total</code> готовые файлы. Если сказать нечего, подойдёт сообщение <code>alive</code> без номера, хотя бы раз в минуту. В ответе <code>code</code> это код завершения rsync, а <code>differs</code> число файлов, не прошедших сверку. Всё, что не передалось, Otaman скопирует по SFTP.</p>
 </article></div></section></main>
 <footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/howto/"><b>8</b><span>Инструкции</span></a><a href="../../../ru/total-commander/"><b>9</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Ubuntu, папки и серверы на них вымышленные.</p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
 <script src="../../../site.js" defer></script>
