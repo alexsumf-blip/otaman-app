@@ -1,18 +1,18 @@
 {
+ "macos": {
+  "version": "0.1.116",
+  "name": "Otaman-0.1.116-macos-universal.dmg",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.116/Otaman-0.1.116-macos-universal.dmg",
+  "size": 58091847,
+  "sha256": "2d325764b830215d41b2cad8bacffdf878996b12ab9bf4806b2bb53ca1d16335",
+  "date": "2026-12-30"
+ },
  "linux": {
   "version": "0.1.113",
   "name": "Otaman-0.1.113-linux-x86_64.AppImage",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.113/Otaman-0.1.113-linux-x86_64.AppImage",
   "size": 112794104,
   "sha256": "60cbe2837977b68c09b1b9ca06be9e2ad0ea74e9846edf6b4c41e5b3fa7b66ab",
-  "date": "2026-12-30"
- },
- "macos": {
-  "version": "0.1.113",
-  "name": "Otaman-0.1.113-macos-universal.dmg",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.113/Otaman-0.1.113-macos-universal.dmg",
-  "size": 58220137,
-  "sha256": "92d89d613d1a421a10a825a6b688710bdbaadd4ee53a2fe45fb85f20ab45bdc9",
   "date": "2026-12-30"
  },
  "ubuntu": {

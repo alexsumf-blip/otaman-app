@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:10:22.773Z",
+ "updated": "2026-12-30T07:53:22.857Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -360,7 +360,13 @@
    "name": "Otaman-0.1.113-linux-x86_64.AppImage",
    "version": "0.1.113",
    "system": "ubuntu",
-   "count": 1
+   "count": 2
+  },
+  "970262144": {
+   "name": "Otaman-0.1.116-macos-universal.dmg",
+   "version": "0.1.116",
+   "system": "macos",
+   "count": 0
   }
  },
  "days": {
@@ -474,7 +480,7 @@
    "0.1.113": {
     "macos": 1,
     "windows": 1,
-    "ubuntu": 3
+    "ubuntu": 4
    }
   }
  }
