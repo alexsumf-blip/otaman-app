@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:01:46.093Z",
+ "updated": "2026-12-30T01:16:02.985Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -318,36 +318,48 @@
    "name": "Otaman-0.1.110-macos-universal.dmg",
    "version": "0.1.110",
    "system": "macos",
-   "count": 0
+   "count": 1
   },
   "968383893": {
    "name": "Otaman-0.1.110-windows-x64.exe",
    "version": "0.1.110",
    "system": "windows",
-   "count": 0
+   "count": 1
   },
   "968386037": {
    "name": "Otaman-0.1.110-ubuntu-amd64.deb",
    "version": "0.1.110",
    "system": "ubuntu",
-   "count": 1
+   "count": 2
   },
   "968387115": {
    "name": "Otaman-0.1.110-linux-x86_64.AppImage",
    "version": "0.1.110",
    "system": "ubuntu",
-   "count": 0
+   "count": 1
   },
   "968507832": {
    "name": "Otaman-0.1.113-macos-universal.dmg",
    "version": "0.1.113",
    "system": "macos",
-   "count": 0
+   "count": 1
   },
   "968513437": {
    "name": "Otaman-0.1.113-windows-x64.exe",
    "version": "0.1.113",
    "system": "windows",
+   "count": 1
+  },
+  "968538104": {
+   "name": "Otaman-0.1.113-ubuntu-amd64.deb",
+   "version": "0.1.113",
+   "system": "ubuntu",
+   "count": 0
+  },
+  "968540007": {
+   "name": "Otaman-0.1.113-linux-x86_64.AppImage",
+   "version": "0.1.113",
+   "system": "ubuntu",
    "count": 0
   }
  },
@@ -455,7 +467,13 @@
    },
    "0.1.110": {
     "android": 1,
-    "ubuntu": 1
+    "ubuntu": 3,
+    "macos": 1,
+    "windows": 1
+   },
+   "0.1.113": {
+    "macos": 1,
+    "windows": 1
    }
   }
  }
