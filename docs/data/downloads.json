@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:30:30.977Z",
+ "updated": "2026-12-30T01:00:17.157Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -270,7 +270,7 @@
    "name": "Otaman-0.1.107-windows-x64.exe",
    "version": "0.1.107",
    "system": "windows",
-   "count": 2
+   "count": 3
   },
   "958750727": {
    "name": "Otaman-0.1.107-ubuntu-amd64.deb",
@@ -289,6 +289,66 @@
    "version": "0.1.107",
    "system": "macos",
    "count": 1
+  },
+  "968262161": {
+   "name": "Otaman-0.1.107-android-arm64.apk",
+   "version": "0.1.107",
+   "system": "android",
+   "count": 1
+  },
+  "968279099": {
+   "name": "Otaman-0.1.107-macos-universal.dmg",
+   "version": "0.1.107",
+   "system": "macos",
+   "count": 1
+  },
+  "968302929": {
+   "name": "Otaman-0.1.107-ubuntu-amd64.deb",
+   "version": "0.1.107",
+   "system": "ubuntu",
+   "count": 1
+  },
+  "968340355": {
+   "name": "Otaman-0.1.110-android-arm64.apk",
+   "version": "0.1.110",
+   "system": "android",
+   "count": 1
+  },
+  "968382944": {
+   "name": "Otaman-0.1.110-macos-universal.dmg",
+   "version": "0.1.110",
+   "system": "macos",
+   "count": 0
+  },
+  "968383893": {
+   "name": "Otaman-0.1.110-windows-x64.exe",
+   "version": "0.1.110",
+   "system": "windows",
+   "count": 0
+  },
+  "968386037": {
+   "name": "Otaman-0.1.110-ubuntu-amd64.deb",
+   "version": "0.1.110",
+   "system": "ubuntu",
+   "count": 1
+  },
+  "968387115": {
+   "name": "Otaman-0.1.110-linux-x86_64.AppImage",
+   "version": "0.1.110",
+   "system": "ubuntu",
+   "count": 0
+  },
+  "968507832": {
+   "name": "Otaman-0.1.113-macos-universal.dmg",
+   "version": "0.1.113",
+   "system": "macos",
+   "count": 0
+  },
+  "968513437": {
+   "name": "Otaman-0.1.113-windows-x64.exe",
+   "version": "0.1.113",
+   "system": "windows",
+   "count": 0
   }
  },
  "days": {
@@ -388,7 +448,14 @@
   },
   "2026-12-30": {
    "0.1.107": {
-    "android": 1
+    "android": 2,
+    "macos": 1,
+    "ubuntu": 1,
+    "windows": 1
+   },
+   "0.1.110": {
+    "android": 1,
+    "ubuntu": 1
    }
   }
  }
