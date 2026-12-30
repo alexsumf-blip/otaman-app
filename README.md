@@ -2,7 +2,7 @@
 
 **[otaman.diy-app.org](https://otaman.diy-app.org/)** · [Releases](../../releases) · [Discussions](../../discussions)
 
-Otaman is a two-panel file manager for Windows, Ubuntu, macOS and Android. Two panels side by side, a key for every action, and everything you need already inside: archives, servers, document viewing, search and comparison.
+Otaman is a two-panel file manager for Windows, macOS, Linux and Android. Two panels side by side, a key for every action, and everything you need already inside: archives, servers, document viewing, search and comparison. The interface is in English, Ukrainian and Russian.
 
 ![Two panels: documents and photo thumbnails](images/en/1-panels.webp)
 
@@ -14,7 +14,8 @@ The files are in the [releases](../../releases) under **Assets**, one for each s
 | --- | --- | --- |
 | Windows 10 and 11 | `Otaman-…-windows-x64.exe` | Just open it, there is nothing to install. Settings are kept next to it, so you can carry the program on a USB stick. It can add itself to the Start menu if you ask. |
 | macOS | `Otaman-…-macos-….dmg` | Drag Otaman to Applications. The `universal` file suits both Intel and Apple Silicon. |
-| Ubuntu 22.04 and later | `Otaman-…-ubuntu-amd64.deb` | `sudo apt install ./Otaman-….deb` |
+| Linux: Ubuntu 22.04 and later | `Otaman-…-ubuntu-amd64.deb` | `sudo apt install ./Otaman-….deb` |
+| Linux: other distributions | `Otaman-…-linux-x86_64.AppImage` | Allow running it in the file properties and open it, there is nothing to install. |
 | Android 8 and newer | `Otaman-…-android-arm64.apk` | Open the file on the phone and allow the installation. A new version installs over the old one. |
 
 Later versions download right in Otaman with one button, and before updating you see what is new.
@@ -38,16 +39,18 @@ The command removes the “downloaded from the internet” mark from Otaman only
 
 ### Files
 - **Two panels with tabs**, drives, favourites and folder history, a command line, and a terminal in the folder you need.
-- **Copying and moving** in the background and in a queue. An interrupted copy can be continued. The last action can be undone.
+- **Copying and moving** in the background and in a queue. An interrupted copy can be continued. The last 20 actions can be undone.
 - **Renaming many files** by a template, checksums, splitting and joining, finding duplicates.
 - **Similar photos:** almost identical shots side by side, the best one marked, and one press sends the rest to the trash.
-- **Colour labels**, comments, Git marks, your own columns, and thumbnails, video frames included.
+- **Colour labels**, comments, Git marks, your own columns, a view of its own for each folder, and thumbnails, video frames included.
 - **Printing** a file list, a text, a document, a spreadsheet or a picture.
 
 ### Viewing and editing
 - **Documents and spreadsheets:** PDF, DOCX, ODT, RTF, DOC, XLSX, XLS, ODS, CSV, Markdown, HTML. Word files are shown as real sheets: A3, A4, A5, portrait and landscape.
 - **Books and databases:** EPUB, FB2, SQLite, DBF.
 - **Pictures, HEIC, XCF and PSD included, audio and video.** Pictures can be turned, cropped and converted, many at once too. Photo details (EXIF) are shown, the place opens on a map, and the date and place can be fixed or removed.
+- **An image editor:** colour curves and a histogram, straightening, cropping, drawing with a pen, arrows, captions, and blurring what others should not see.
+- **Who signed a document:** above a PDF, an Office file or a file with a .p7s signature you see who signed it and whether it has changed since.
 - **A text editor** with code highlighting, and a hex editor.
 - **Text recognition** in pictures and scans, with nothing sent anywhere.
 - **Windows programs:** `F3` on an EXE or DLL shows the version, publisher, signature and libraries. The icon, name and version can be changed, and the result goes into a new file.
@@ -67,6 +70,8 @@ The command removes the “downloaded from the internet” mark from Otaman only
 - **A disk map**, processes, ports, and which program is holding a file.
 - **Plugins** in any language: new commands, viewing of rare formats, archives, clouds and columns. They install and update from an archive, and the guide for writing your own is in the help, `F1`.
 - **[APK viewer](https://otaman.diy-app.org/en/plugins/apk/)**, a separate plugin: the version, permissions, screens and signature of an Android app on `F3`. In its own window you can edit the translations and build a new APK.
+- **[Copying with rsync](https://otaman.diy-app.org/en/plugins/rsync/)**, a separate plugin: only what has changed goes to the server, and many small files travel in one stream.
+- **[Document signing](https://otaman.diy-app.org/en/plugins/sign/)**, a separate plugin: signs files with your own key right on the computer.
 
 <table>
 <tr>
@@ -99,6 +104,7 @@ The command removes the “downloaded from the internet” mark from Otaman only
 Two panels, as on the computer: swipe to see the other one. Archives open as folders, and Otaman itself shows documents, books and pictures. There is a trash, undo, batch renaming, colour labels, search, a disk map, similar photos and folder synchronising.
 
 - **Servers and clouds** open here too, and connections move over from the computer in one file.
+- **The “Photos” feed:** pictures and videos from all folders by month, with details and a map below each photo. The editor changes light and colour, draws with a finger and blurs what others should not see.
 - **A video and music player** with subtitles and a floating window. Video from a server or a computer plays without downloading.
 - **Apps** can be saved as APK files, and .apks, .apkm and .xapk sets install right from the list.
 
@@ -111,7 +117,7 @@ Two panels, as on the computer: swipe to see the other one. Archives open as fol
 </tr>
 </table>
 
-The full help is in the program itself, press `F1`. The screenshots were taken on Ubuntu and in the Android emulator; the folders and servers in them are made up.
+The full help is in the program itself, press `F1`. The screenshots were taken on Linux and in the Android emulator; the folders and servers in them are made up.
 
 ---
 

@@ -13,7 +13,7 @@
   // Кнопки «Скачать» ведут на самую свежую сборку, даже если страница собрана раньше неё.
   const ua = navigator.userAgent;
   const mine = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) ? null : /Windows/.test(ua) ? "windows" : /Macintosh/.test(ua) ? (navigator.maxTouchPoints > 1 ? null : "macos") : /Linux/.test(ua) ? "ubuntu" : null;
-  const names = { windows: "Windows", macos: "Mac", ubuntu: "Ubuntu", android: "Android" };
+  const names = { windows: "Windows", macos: "Mac", ubuntu: "Linux", android: "Android" };
   const main = $("mine");
   if (main && mine) {
     main.textContent = `${main.dataset.for} ${names[mine]}`;
