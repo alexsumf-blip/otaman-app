@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:58:55.056Z",
+ "updated": "2026-12-31T15:54:51.745Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -427,6 +427,12 @@
    "version": "0.1.121",
    "system": "macos",
    "count": 1
+  },
+  "978894819": {
+   "name": "Otaman-0.1.124-macos-universal.dmg",
+   "version": "0.1.124",
+   "system": "macos",
+   "count": 0
   }
  },
  "days": {
