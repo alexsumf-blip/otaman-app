@@ -1,12 +1,4 @@
 {
- "android": {
-  "version": "0.1.124",
-  "name": "Otaman-0.1.124-android-arm64.apk",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-android-arm64.apk",
-  "size": 31830575,
-  "sha256": "7da541d09d48a0f6b2c00575736cb8e741c2ad51884b0420e04aa3cb196155f6",
-  "date": "2026-12-31"
- },
  "macos": {
   "version": "0.1.124",
   "name": "Otaman-0.1.124-macos-universal.dmg",
@@ -15,20 +7,28 @@
   "sha256": "46a69cd42951d15724c36c82e1788017ed34c09dae36f69166670b4f7a3ccae6",
   "date": "2026-12-31"
  },
- "ubuntu": {
-  "version": "0.1.124",
-  "name": "Otaman-0.1.124-ubuntu-amd64.deb",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-ubuntu-amd64.deb",
-  "size": 32029104,
-  "sha256": "109f64adf0432bdcdd319f56c53c82f01e00325386af30b3076a8a1730eb9a05",
-  "date": "2026-12-31"
- },
  "windows": {
   "version": "0.1.124",
   "name": "Otaman-0.1.124-windows-x64.exe",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-windows-x64.exe",
   "size": 75845632,
   "sha256": "4d3a32cec41eb39cd4d8acc47f966ac1ce2b43fa10a3284ffa559fce74c1eed5",
+  "date": "2026-12-31"
+ },
+ "android": {
+  "version": "0.1.124",
+  "name": "Otaman-0.1.124-android-arm64.apk",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-android-arm64.apk",
+  "size": 31830575,
+  "sha256": "7da541d09d48a0f6b2c00575736cb8e741c2ad51884b0420e04aa3cb196155f6",
+  "date": "2026-12-31"
+ },
+ "ubuntu": {
+  "version": "0.1.124",
+  "name": "Otaman-0.1.124-ubuntu-amd64.deb",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-ubuntu-amd64.deb",
+  "size": 32029104,
+  "sha256": "109f64adf0432bdcdd319f56c53c82f01e00325386af30b3076a8a1730eb9a05",
   "date": "2026-12-31"
  },
  "linux": {
