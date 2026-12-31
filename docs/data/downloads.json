@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:57:38.116Z",
+ "updated": "2026-12-31T16:07:47.198Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -438,6 +438,18 @@
    "name": "Otaman-0.1.124-windows-x64.exe",
    "version": "0.1.124",
    "system": "windows",
+   "count": 0
+  },
+  "978953792": {
+   "name": "Otaman-0.1.124-android-arm64.apk",
+   "version": "0.1.124",
+   "system": "android",
+   "count": 0
+  },
+  "978954610": {
+   "name": "Otaman-0.1.124-ubuntu-amd64.deb",
+   "version": "0.1.124",
+   "system": "ubuntu",
    "count": 0
   }
  },

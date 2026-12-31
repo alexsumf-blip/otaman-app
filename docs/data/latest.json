@@ -1,10 +1,26 @@
 {
+ "android": {
+  "version": "0.1.124",
+  "name": "Otaman-0.1.124-android-arm64.apk",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-android-arm64.apk",
+  "size": 31830575,
+  "sha256": "7da541d09d48a0f6b2c00575736cb8e741c2ad51884b0420e04aa3cb196155f6",
+  "date": "2026-12-31"
+ },
  "macos": {
   "version": "0.1.124",
   "name": "Otaman-0.1.124-macos-universal.dmg",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-macos-universal.dmg",
   "size": 61636550,
   "sha256": "46a69cd42951d15724c36c82e1788017ed34c09dae36f69166670b4f7a3ccae6",
+  "date": "2026-12-31"
+ },
+ "ubuntu": {
+  "version": "0.1.124",
+  "name": "Otaman-0.1.124-ubuntu-amd64.deb",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-ubuntu-amd64.deb",
+  "size": 32029104,
+  "sha256": "109f64adf0432bdcdd319f56c53c82f01e00325386af30b3076a8a1730eb9a05",
   "date": "2026-12-31"
  },
  "windows": {
@@ -15,28 +31,12 @@
   "sha256": "4d3a32cec41eb39cd4d8acc47f966ac1ce2b43fa10a3284ffa559fce74c1eed5",
   "date": "2026-12-31"
  },
- "android": {
-  "version": "0.1.121",
-  "name": "Otaman-0.1.121-android-arm64.apk",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.121/Otaman-0.1.121-android-arm64.apk",
-  "size": 31243546,
-  "sha256": "a187bf5132143b851804ce076d5b53afe775e5e472bf73d9d67597a8e7e52447",
-  "date": "2026-12-30"
- },
  "linux": {
   "version": "0.1.121",
   "name": "Otaman-0.1.121-linux-x86_64.AppImage",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.121/Otaman-0.1.121-linux-x86_64.AppImage",
   "size": 114084344,
   "sha256": "f7a3467015779725ef26afe36acdc27b85025877759daeb08b9ef0acfdb758c2",
-  "date": "2026-12-30"
- },
- "ubuntu": {
-  "version": "0.1.121",
-  "name": "Otaman-0.1.121-ubuntu-amd64.deb",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.121/Otaman-0.1.121-ubuntu-amd64.deb",
-  "size": 31934842,
-  "sha256": "a3810ed122927ea02fa815fa3ff1446ef4270f439eef85359d70313e20ae4e1f",
   "date": "2026-12-30"
  }
 }
