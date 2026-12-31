@@ -8,6 +8,17 @@
       try { localStorage.setItem("lang", a.lang); } catch {}
     });
 
+  // Меню на телефоне закрывается касанием мимо него и клавишей Esc.
+  const sections = document.querySelector(".sections");
+  if (sections) {
+    addEventListener("click", (e) => { if (sections.open && !sections.contains(e.target)) sections.open = false; });
+    addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !sections.open) return;
+      sections.open = false;
+      sections.querySelector("summary").focus();
+    });
+  }
+
   const get = (name) => fetch(`${root}data/${name}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
   // Кнопки «Скачать» ведут на самую свежую сборку, даже если страница собрана раньше неё.
