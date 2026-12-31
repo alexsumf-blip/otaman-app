@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:08:10.725Z",
+ "updated": "2026-12-31T16:09:08.428Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -448,6 +448,12 @@
   },
   "978954610": {
    "name": "Otaman-0.1.124-ubuntu-amd64.deb",
+   "version": "0.1.124",
+   "system": "ubuntu",
+   "count": 0
+  },
+  "978956306": {
+   "name": "Otaman-0.1.124-linux-x86_64.AppImage",
    "version": "0.1.124",
    "system": "ubuntu",
    "count": 0
