@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Як звільнити місце на телефоні Android без реклами й «прискорювачів»</title>
+<meta name="description" content="Великі файли, зайві APK, старі завантаження, дублікати, схожі фото й застосунки на одному екрані. Видалене спершу йде в кошик. Безкоштовно й без реклами.">
+<link rel="canonical" href="https://otaman.diy-app.org/uk/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../uk/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Як звільнити місце на телефоні Android без реклами й «прискорювачів»">
+<meta property="og:description" content="Великі файли, зайві APK, старі завантаження, дублікати, схожі фото й застосунки на одному екрані. Видалене спершу йде в кошик. Безкоштовно й без реклами.">
+<meta property="og:url" content="https://otaman.diy-app.org/uk/howto/free-up-phone-space/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/free-up-phone-space-uk.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Як звільнити місце на телефоні Android без реклами й «прискорювачів»">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Як звільнити місце на телефоні Android без реклами й «прискорювачів»">
+<meta name="twitter:description" content="Великі файли, зайві APK, старі завантаження, дублікати, схожі фото й застосунки на одному екрані. Видалене спершу йде в кошик. Безкоштовно й без реклами.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/free-up-phone-space-uk.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двопанельний файловий менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/uk/howto/free-up-phone-space/","url":"https://otaman.diy-app.org/uk/howto/free-up-phone-space/","name":"Як звільнити місце на телефоні Android без реклами й «прискорювачів»","description":"Великі файли, зайві APK, старі завантаження, дублікати, схожі фото й застосунки на одному екрані. Видалене спершу йде в кошик. Безкоштовно й без реклами.","inLanguage":"uk","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-uk.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://otaman.diy-app.org/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://otaman.diy-app.org/uk/howto/"},{"@type":"ListItem","position":3,"name":"Звільнити місце на телефоні","item":"https://otaman.diy-app.org/uk/howto/free-up-phone-space/"}]},{"@type":"HowTo","name":"Як звільнити місце на телефоні Android без реклами й «прискорювачів»","description":"Великі файли, зайві APK, старі завантаження, дублікати, схожі фото й застосунки на одному екрані. Видалене спершу йде в кошик. Безкоштовно й без реклами.","inLanguage":"uk","image":"https://otaman.diy-app.org/shots/uk/phone-9-space.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Відкрийте в головному меню «Звільнити місце»."},{"@type":"HowToStep","position":2,"text":"Торкніться рядка, наприклад «Великі файли», і позначте зайве. Довге натискання відкриває файл."},{"@type":"HowToStep","position":3,"text":"Натисніть «Видалити вибране». На кнопці видно, скільки це займає."},{"@type":"HowToStep","position":4,"text":"Погодьтеся очистити кошик, якщо файли точно не потрібні. Місце звільниться лише після цього."}]},{"@type":"FAQPage","inLanguage":"uk","mainEntity":[{"@type":"Question","name":"Чи прискорить це телефон?","acceptedAnswer":{"@type":"Answer","text":"Otaman такого не обіцяє. Він звільняє пам’ять для файлів, а запущені програми не чіпає."}},{"@type":"Question","name":"Чи видаляться мої фото?","acceptedAnswer":{"@type":"Answer","text":"Лише якщо ви самі їх позначите. Мініатюри це зменшені копії, самі знімки лишаються."}},{"@type":"Question","name":"Чому після видалення місця не побільшало?","acceptedAnswer":{"@type":"Answer","text":"Файли лежать у кошику. Очистьте його, і місце звільниться."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">До вмісту</a>
+<header><div class="wrap"><a class="logo" href="../../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../../ru/howto/free-up-phone-space/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/howto/free-up-phone-space/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../../en/howto/free-up-phone-space/" lang="en" hreflang="en" title="English">EN</a></nav><details class="sections"><summary>Меню</summary><nav aria-label="Розділи"><a href="../../../uk/">Головна</a><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="../../../uk/howto/" aria-current="page">Інструкції</a><a href="../../../uk/total-commander/">Перехід із Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Звільнити місце на телефоні</h1><p class="lead">Один екран показує, чим зайнято пам’ять і що можна видалити. Otaman нічого не вирішує за вас: заздалегідь позначено лише мініатюри, які з’являться знову самі.</p><p class="actions"><a class="main" href="../../../uk/download/">Завантажити безкоштовно</a></p></div></section>
+<section><div class="wrap"><h2>Порядок дій</h2><ol class="steps"><li>Відкрийте в головному меню «Звільнити місце».</li><li>Торкніться рядка, наприклад «Великі файли», і позначте зайве. Довге натискання відкриває файл.</li><li>Натисніть «Видалити вибране». На кнопці видно, скільки це займає.</li><li>Погодьтеся очистити кошик, якщо файли точно не потрібні. Місце звільниться лише після цього.</li></ol><ul class="phones few" tabindex="0" aria-label="Знімки Otaman на телефоні"><li><a href="../../../shots/uk/phone-9-space.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-9-space.webp" width="720" height="1480" alt="Екран «Звільнити місце» в Otaman: мініатюри, кошик, великі файли, зайві APK, старі завантаження" loading="lazy" decoding="async"></a><p>Чим зайнято пам’ять</p></li><li><a href="../../../shots/uk/phone-10-old.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-10-old.webp" width="720" height="1480" alt="Великі файли у «Звільнити місце», частину позначено, на кнопці видно розмір" loading="lazy" decoding="async"></a><p>Ви самі позначаєте зайве</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Важливо знати</h2><ul class="notes"><li>У «Великі файли» потрапляє все від 100 МБ, у «Старі завантаження» те, що лежить у Download понад пів року.</li><li>«Зайві APK» це файли застосунків, які вже стоять на телефоні в такій самій або новішій версії.</li><li>Дублікати й схожі фото шукаються в усій пам’яті, коли ви торкнетеся рядка. З однакових файлів лишається найстаріший.</li><li>Файли з кошика можна повернути, доки його не очищено.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Запитання й відповіді</h2><h3>Чи прискорить це телефон?</h3><p>Otaman такого не обіцяє. Він звільняє пам’ять для файлів, а запущені програми не чіпає.</p><h3>Чи видаляться мої фото?</h3><p>Лише якщо ви самі їх позначите. Мініатюри це зменшені копії, самі знімки лишаються.</p><h3>Чому після видалення місця не побільшало?</h3><p>Файли лежать у кошику. Очистьте його, і місце звільниться.</p></div><div><h2>Схожі інструкції</h2><ul class="guides"><li><a href="../../../uk/howto/manage-android-apps/">Видалити зайві застосунки й зберегти APK</a></li><li><a href="../../../uk/howto/find-similar-photos/">Знайти схожі фото</a></li><li><a href="../../../uk/howto/find-duplicate-files/">Знайти дублікати файлів</a></li><li><a href="../../../uk/howto/disk-space/">Дізнатися, що займає місце на диску</a></li></ul><p><a class="more" href="../../../uk/howto/">Усі інструкції</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Розділи"><a href="../../../uk/"><b>1</b><span>Головна</span></a><a href="../../../uk/features/"><b>2</b><span>Можливості</span></a><a href="../../../uk/exchange/"><b>3</b><span>Обмін файлами</span></a><a href="../../../uk/download/"><b>4</b><span>Встановлення</span></a><a href="../../../uk/plugins/"><b>5</b><span>Плагіни</span></a><a href="../../../uk/releases/"><b>6</b><span>Що нового</span></a><a href="../../../uk/stats/"><b>7</b><span>Статистика</span></a><a href="../../../uk/howto/"><b>8</b><span>Інструкції</span></a><a href="../../../uk/total-commander/"><b>9</b><span>Перехід із Total Commander</span></a></nav><div class="wrap"><p>Знімки зроблено на Linux, папки й сервери на них вигадані.</p><p><a href="https://diy-app.org/?lang=uk" target="_blank" rel="noopener">Інші програми: diy-app.org</a></p><p><a href="../../../uk/feed.xml">Нові версії в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

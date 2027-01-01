@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Диспетчер приложений Android: удалить несколько сразу, сохранить APK</title>
+<meta name="description" content="Список приложений по размеру и по тому, что давно не открывали. Удаление нескольких подряд, сохранение APK перед удалением, разрешения и подпись. Бесплатно.">
+<link rel="canonical" href="https://otaman.diy-app.org/ru/howto/manage-android-apps/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/manage-android-apps/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/manage-android-apps/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Диспетчер приложений Android: удалить несколько сразу, сохранить APK">
+<meta property="og:description" content="Список приложений по размеру и по тому, что давно не открывали. Удаление нескольких подряд, сохранение APK перед удалением, разрешения и подпись. Бесплатно.">
+<meta property="og:url" content="https://otaman.diy-app.org/ru/howto/manage-android-apps/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/manage-android-apps-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Диспетчер приложений Android: удалить несколько сразу, сохранить APK">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Диспетчер приложений Android: удалить несколько сразу, сохранить APK">
+<meta name="twitter:description" content="Список приложений по размеру и по тому, что давно не открывали. Удаление нескольких подряд, сохранение APK перед удалением, разрешения и подпись. Бесплатно.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/manage-android-apps-ru.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двухпанельный файловый менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/ru/howto/manage-android-apps/","url":"https://otaman.diy-app.org/ru/howto/manage-android-apps/","name":"Диспетчер приложений Android: удалить несколько сразу, сохранить APK","description":"Список приложений по размеру и по тому, что давно не открывали. Удаление нескольких подряд, сохранение APK перед удалением, разрешения и подпись. Бесплатно.","inLanguage":"ru","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-ru.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://otaman.diy-app.org/ru/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://otaman.diy-app.org/ru/howto/"},{"@type":"ListItem","position":3,"name":"Удалить лишние приложения и сохранить APK","item":"https://otaman.diy-app.org/ru/howto/manage-android-apps/"}]},{"@type":"HowTo","name":"Диспетчер приложений Android: удалить несколько сразу, сохранить APK","description":"Список приложений по размеру и по тому, что давно не открывали. Удаление нескольких подряд, сохранение APK перед удалением, разрешения и подпись. Бесплатно.","inLanguage":"ru","image":"https://otaman.diy-app.org/shots/ru/phone-7-apps.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Откройте в главном меню «Приложения»."},{"@type":"HowToStep","position":2,"text":"Выберите порядок: по размеру или «Давно не открывали»."},{"@type":"HowToStep","position":3,"text":"Подержите палец на ненужном приложении и отметьте остальные."},{"@type":"HowToStep","position":4,"text":"Нажмите «Удалить» или «Сохранить и удалить». Android спросит про каждое отдельно, любое можно оставить."}]},{"@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Зачем нужен доступ к истории использования?","acceptedAnswer":{"@type":"Answer","text":"Только с ним Android сообщает, когда приложение открывали и сколько занимают его данные. Без доступа список по размеру и удаление работают как обычно."}},{"@type":"Question","name":"Можно ли удалить системные программы?","acceptedAnswer":{"@type":"Answer","text":"Нет, Android этого не разрешает. Их можно посмотреть в списке и открыть их страницу в настройках."}},{"@type":"Question","name":"Запустится ли сохранённое приложение потом?","acceptedAnswer":{"@type":"Answer","text":"Обычно да. Купленное в магазине или привязанное к нему может не запуститься, а набор APKS может не подойти телефону с другим процессором."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/howto/manage-android-apps/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/howto/manage-android-apps/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/howto/manage-android-apps/" lang="en" hreflang="en" title="English">EN</a></nav><details class="sections"><summary>Меню</summary><nav aria-label="Разделы"><a href="../../../ru/">Главная</a><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="../../../ru/howto/" aria-current="page">Инструкции</a><a href="../../../ru/total-commander/">Переход с Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Удалить лишние приложения и сохранить APK</h1><p class="lead">«Приложения» показывают всё, что установлено: сколько занимает и когда вы открывали это в последний раз. Ненужное удаляется пачкой, а файл программы можно оставить себе.</p><p class="actions"><a class="main" href="../../../ru/download/">Скачать бесплатно</a></p></div></section>
+<section><div class="wrap"><h2>Порядок действий</h2><ol class="steps"><li>Откройте в главном меню «Приложения».</li><li>Выберите порядок: по размеру или «Давно не открывали».</li><li>Подержите палец на ненужном приложении и отметьте остальные.</li><li>Нажмите «Удалить» или «Сохранить и удалить». Android спросит про каждое отдельно, любое можно оставить.</li></ol><ul class="phones few" tabindex="0" aria-label="Снимки Otaman на телефоне"><li><a href="../../../shots/ru/phone-7-apps.webp" title="Открыть снимок целиком"><img src="../../../shots/ru/phone-7-apps.webp" width="720" height="1480" alt="Список установленных приложений в Otaman на телефоне, самые большие сверху" loading="lazy" decoding="async"></a><p>Приложения по размеру</p></li><li><a href="../../../shots/ru/phone-8-picked.webp" title="Открыть снимок целиком"><img src="../../../shots/ru/phone-8-picked.webp" width="720" height="1480" alt="Несколько приложений отмечено в Otaman, внизу кнопки сохранения и удаления" loading="lazy" decoding="async"></a><p>Удаление нескольких сразу</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Важно знать</h2><ul class="notes"><li>«Сохранить и удалить» сначала записывает файл и сверяет его с установленной программой. Если что-то не сошлось, ничего не удаляется.</li><li>В файле лежит только сама программа. Переписка, входы и успехи в играх пропадут, если приложение не хранит их на своём сервере.</li><li>Приложение из нескольких частей сохраняется одним файлом APKS, и Otaman сам ставит его обратно.</li><li>В подробных сведениях видны разрешения, даты, откуда приложение, чья подпись и для каких версий Android оно сделано.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Вопросы и ответы</h2><h3>Зачем нужен доступ к истории использования?</h3><p>Только с ним Android сообщает, когда приложение открывали и сколько занимают его данные. Без доступа список по размеру и удаление работают как обычно.</p><h3>Можно ли удалить системные программы?</h3><p>Нет, Android этого не разрешает. Их можно посмотреть в списке и открыть их страницу в настройках.</p><h3>Запустится ли сохранённое приложение потом?</h3><p>Обычно да. Купленное в магазине или привязанное к нему может не запуститься, а набор APKS может не подойти телефону с другим процессором.</p></div><div><h2>Похожие инструкции</h2><ul class="guides"><li><a href="../../../ru/howto/free-up-phone-space/">Освободить место на телефоне</a></li><li><a href="../../../ru/howto/find-duplicate-files/">Найти дубликаты файлов</a></li><li><a href="../../../ru/howto/photos-to-computer/">Копировать фото с телефона на компьютер</a></li></ul><p><a class="more" href="../../../ru/howto/">Все инструкции</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/howto/"><b>8</b><span>Инструкции</span></a><a href="../../../ru/total-commander/"><b>9</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Linux, папки и серверы на них вымышленные.</p><p><a href="https://diy-app.org/?lang=ru" target="_blank" rel="noopener">Другие программы: diy-app.org</a></p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

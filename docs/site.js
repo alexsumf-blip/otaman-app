@@ -38,9 +38,10 @@
       const family = { Windows: ["windows"], Mac: ["macos"], Linux: ["ubuntu", "linux"], Android: ["android"] };
       for (const p of notes) {
         const has = (id) => all[id] && all[id].version.localeCompare(p.dataset.from, "en", { numeric: true }) >= 0;
-        const ready = Object.keys(family).filter((name) => family[name].some(has));
-        if (ready.length === Object.keys(family).length) p.remove();
-        else if (ready.length) p.querySelector("span").textContent = ready.join(", ");
+        const names = p.dataset.only ? [p.dataset.only] : Object.keys(family);
+        const ready = names.filter((name) => family[name].some(has));
+        if (ready.length === names.length) p.remove();
+        else if (ready.length) p.textContent = `${p.dataset.text} ${ready.join(", ")}`;
       }
       for (const b of buttons) {
         const f = all[b.dataset.get];

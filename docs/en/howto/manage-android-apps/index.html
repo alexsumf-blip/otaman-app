@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Android app manager: uninstall several at once, save APKs</title>
+<meta name="description" content="Apps sorted by size or by how long you have not opened them. Uninstall several in a row, save the APK first, see permissions and the signature. Free.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/manage-android-apps/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/manage-android-apps/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Android app manager: uninstall several at once, save APKs">
+<meta property="og:description" content="Apps sorted by size or by how long you have not opened them. Uninstall several in a row, save the APK first, see permissions and the signature. Free.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/manage-android-apps-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Android app manager: uninstall several at once, save APKs">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Android app manager: uninstall several at once, save APKs">
+<meta name="twitter:description" content="Apps sorted by size or by how long you have not opened them. Uninstall several in a row, save the APK first, see permissions and the signature. Free.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/manage-android-apps-en.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/howto/manage-android-apps/","url":"https://otaman.diy-app.org/en/howto/manage-android-apps/","name":"Android app manager: uninstall several at once, save APKs","description":"Apps sorted by size or by how long you have not opened them. Uninstall several in a row, save the APK first, see permissions and the signature. Free.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://otaman.diy-app.org/en/howto/"},{"@type":"ListItem","position":3,"name":"Remove unused apps and save APKs","item":"https://otaman.diy-app.org/en/howto/manage-android-apps/"}]},{"@type":"HowTo","name":"Android app manager: uninstall several at once, save APKs","description":"Apps sorted by size or by how long you have not opened them. Uninstall several in a row, save the APK first, see permissions and the signature. Free.","inLanguage":"en","image":"https://otaman.diy-app.org/shots/en/phone-7-apps.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Open “Apps” in the main menu."},{"@type":"HowToStep","position":2,"text":"Choose the order: by size or “Not opened lately”."},{"@type":"HowToStep","position":3,"text":"Touch and hold an app you do not need, then tick the others."},{"@type":"HowToStep","position":4,"text":"Tap “Delete” or “Save and uninstall”. Android asks about each one separately, and you can keep any of them."}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why does it need usage access?","acceptedAnswer":{"@type":"Answer","text":"Android tells when an app was opened and how much its data takes only with this access. Without it, sorting by size and uninstalling work as usual."}},{"@type":"Question","name":"Can I remove system apps?","acceptedAnswer":{"@type":"Answer","text":"No, Android does not allow it. You can see them in the list and open their page in the settings."}},{"@type":"Question","name":"Will a saved app work later?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Apps bought in a store or tied to it may not start, and an APKS set may not suit a phone with a different processor."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/howto/manage-android-apps/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/howto/manage-android-apps/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/howto/manage-android-apps/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav><details class="sections"><summary>Menu</summary><nav aria-label="Sections"><a href="../../../en/">Home</a><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="../../../en/howto/" aria-current="page">Guides</a><a href="../../../en/total-commander/">Moving from Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Remove unused apps and save APKs</h1><p class="lead">“Apps” shows everything installed, how much space it takes and when you last opened it. Remove what you do not need in one go, and keep the app file if you like.</p><p class="actions"><a class="main" href="../../../en/download/">Download for free</a></p></div></section>
+<section><div class="wrap"><h2>Steps</h2><ol class="steps"><li>Open “Apps” in the main menu.</li><li>Choose the order: by size or “Not opened lately”.</li><li>Touch and hold an app you do not need, then tick the others.</li><li>Tap “Delete” or “Save and uninstall”. Android asks about each one separately, and you can keep any of them.</li></ol><ul class="phones few" tabindex="0" aria-label="Screenshots of Otaman on a phone"><li><a href="../../../shots/en/phone-7-apps.webp" title="Open the full screenshot"><img src="../../../shots/en/phone-7-apps.webp" width="720" height="1480" alt="Installed apps in Otaman on a phone, the largest first" loading="lazy" decoding="async"></a><p>Apps by size</p></li><li><a href="../../../shots/en/phone-8-picked.webp" title="Open the full screenshot"><img src="../../../shots/en/phone-8-picked.webp" width="720" height="1480" alt="Several apps ticked in Otaman, with save and delete buttons below" loading="lazy" decoding="async"></a><p>Several at once</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Notes</h2><ul class="notes"><li>“Save and uninstall” writes the file first and checks it against the installed app. If anything does not match, nothing is uninstalled.</li><li>The file holds only the app itself. Messages, sign-ins and game progress are lost unless the app keeps them on its server.</li><li>An app made of several parts is saved as one APKS file, and Otaman can install it again.</li><li>The details show permissions, dates, where the app came from, who signed it and which Android versions it is made for.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Questions and answers</h2><h3>Why does it need usage access?</h3><p>Android tells when an app was opened and how much its data takes only with this access. Without it, sorting by size and uninstalling work as usual.</p><h3>Can I remove system apps?</h3><p>No, Android does not allow it. You can see them in the list and open their page in the settings.</p><h3>Will a saved app work later?</h3><p>Usually yes. Apps bought in a store or tied to it may not start, and an APKS set may not suit a phone with a different processor.</p></div><div><h2>Related guides</h2><ul class="guides"><li><a href="../../../en/howto/free-up-phone-space/">Free up space on a phone</a></li><li><a href="../../../en/howto/find-duplicate-files/">Find duplicate files</a></li><li><a href="../../../en/howto/photos-to-computer/">Copy photos from phone to computer</a></li></ul><p><a class="more" href="../../../en/howto/">All guides</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/howto/"><b>8</b><span>Guides</span></a><a href="../../../en/total-commander/"><b>9</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Linux; the folders and servers in them are made up.</p><p><a href="https://diy-app.org/?lang=en" target="_blank" rel="noopener">Other apps: diy-app.org</a></p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
