@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:36:25.766Z",
+ "updated": "2027-01-01T12:45:56.284Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -468,6 +468,18 @@
    "name": "Otaman-0.1.125-android-arm64.apk",
    "version": "0.1.125",
    "system": "android",
+   "count": 0
+  },
+  "983708077": {
+   "name": "Otaman-0.1.125-ubuntu-amd64.deb",
+   "version": "0.1.125",
+   "system": "ubuntu",
+   "count": 0
+  },
+  "983708766": {
+   "name": "Otaman-0.1.125-linux-x86_64.AppImage",
+   "version": "0.1.125",
+   "system": "ubuntu",
    "count": 0
   }
  },
