@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:46:16.177Z",
+ "updated": "2027-01-01T12:47:26.164Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -480,6 +480,12 @@
    "name": "Otaman-0.1.125-linux-x86_64.AppImage",
    "version": "0.1.125",
    "system": "ubuntu",
+   "count": 0
+  },
+  "983714082": {
+   "name": "Otaman-0.1.125-windows-x64.exe",
+   "version": "0.1.125",
+   "system": "windows",
    "count": 0
   }
  },

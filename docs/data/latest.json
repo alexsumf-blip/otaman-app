@@ -32,11 +32,11 @@
   "date": "2027-01-01"
  },
  "windows": {
-  "version": "0.1.124",
-  "name": "Otaman-0.1.124-windows-x64.exe",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-windows-x64.exe",
-  "size": 75845632,
-  "sha256": "4d3a32cec41eb39cd4d8acc47f966ac1ce2b43fa10a3284ffa559fce74c1eed5",
-  "date": "2026-12-31"
+  "version": "0.1.125",
+  "name": "Otaman-0.1.125-windows-x64.exe",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.125/Otaman-0.1.125-windows-x64.exe",
+  "size": 76746240,
+  "sha256": "5fad567f4ccbf4f53c6df53a54030eee903ebc191e1e7e0e4a9882c6b7fdef8e",
+  "date": "2027-01-01"
  }
 }
