@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:33:47.531Z",
+ "updated": "2027-01-01T12:36:25.766Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -462,6 +462,12 @@
    "name": "Otaman-0.1.125-macos-universal.dmg",
    "version": "0.1.125",
    "system": "macos",
+   "count": 0
+  },
+  "983669694": {
+   "name": "Otaman-0.1.125-android-arm64.apk",
+   "version": "0.1.125",
+   "system": "android",
    "count": 0
   }
  },

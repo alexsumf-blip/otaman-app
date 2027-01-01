@@ -1,4 +1,12 @@
 {
+ "android": {
+  "version": "0.1.125",
+  "name": "Otaman-0.1.125-android-arm64.apk",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.125/Otaman-0.1.125-android-arm64.apk",
+  "size": 32162351,
+  "sha256": "80835019ed2749d173d17a76f979bdb3fb755f5262af29e34f5deb8cde3f0cfb",
+  "date": "2027-01-01"
+ },
  "macos": {
   "version": "0.1.125",
   "name": "Otaman-0.1.125-macos-universal.dmg",
@@ -6,14 +14,6 @@
   "size": 61170745,
   "sha256": "bf38bfe227f4ff01ffcdc3ca6a0f3ae71d54b9b27bbf76c17fda78c878a8a37b",
   "date": "2027-01-01"
- },
- "android": {
-  "version": "0.1.124",
-  "name": "Otaman-0.1.124-android-arm64.apk",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.124/Otaman-0.1.124-android-arm64.apk",
-  "size": 31830575,
-  "sha256": "7da541d09d48a0f6b2c00575736cb8e741c2ad51884b0420e04aa3cb196155f6",
-  "date": "2026-12-31"
  },
  "linux": {
   "version": "0.1.124",
