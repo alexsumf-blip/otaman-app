@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Диспетчер застосунків Android: видалити кілька одразу, зберегти APK</title>
+<meta name="description" content="Список застосунків за розміром і за тим, що давно не відкривали. Видалення кількох поспіль, збереження APK перед видаленням, дозволи й підпис. Безкоштовно.">
+<link rel="canonical" href="https://otaman.diy-app.org/uk/howto/manage-android-apps/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/manage-android-apps/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/manage-android-apps/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/manage-android-apps/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../uk/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Диспетчер застосунків Android: видалити кілька одразу, зберегти APK">
+<meta property="og:description" content="Список застосунків за розміром і за тим, що давно не відкривали. Видалення кількох поспіль, збереження APK перед видаленням, дозволи й підпис. Безкоштовно.">
+<meta property="og:url" content="https://otaman.diy-app.org/uk/howto/manage-android-apps/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/manage-android-apps-uk.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Диспетчер застосунків Android: видалити кілька одразу, зберегти APK">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Диспетчер застосунків Android: видалити кілька одразу, зберегти APK">
+<meta name="twitter:description" content="Список застосунків за розміром і за тим, що давно не відкривали. Видалення кількох поспіль, збереження APK перед видаленням, дозволи й підпис. Безкоштовно.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/manage-android-apps-uk.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двопанельний файловий менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/uk/howto/manage-android-apps/","url":"https://otaman.diy-app.org/uk/howto/manage-android-apps/","name":"Диспетчер застосунків Android: видалити кілька одразу, зберегти APK","description":"Список застосунків за розміром і за тим, що давно не відкривали. Видалення кількох поспіль, збереження APK перед видаленням, дозволи й підпис. Безкоштовно.","inLanguage":"uk","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-uk.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://otaman.diy-app.org/uk/"},{"@type":"ListItem","position":2,"name":"Інструкції","item":"https://otaman.diy-app.org/uk/howto/"},{"@type":"ListItem","position":3,"name":"Видалити зайві застосунки й зберегти APK","item":"https://otaman.diy-app.org/uk/howto/manage-android-apps/"}]},{"@type":"HowTo","name":"Диспетчер застосунків Android: видалити кілька одразу, зберегти APK","description":"Список застосунків за розміром і за тим, що давно не відкривали. Видалення кількох поспіль, збереження APK перед видаленням, дозволи й підпис. Безкоштовно.","inLanguage":"uk","image":"https://otaman.diy-app.org/shots/uk/phone-7-apps.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Відкрийте в головному меню «Застосунки»."},{"@type":"HowToStep","position":2,"text":"Виберіть порядок: за розміром або «Давно не відкривали»."},{"@type":"HowToStep","position":3,"text":"Потримайте палець на непотрібному застосунку й позначте решту."},{"@type":"HowToStep","position":4,"text":"Натисніть «Видалити» або «Зберегти й видалити». Android запитає про кожен окремо, будь-який можна залишити."}]},{"@type":"FAQPage","inLanguage":"uk","mainEntity":[{"@type":"Question","name":"Навіщо потрібен доступ до історії використання?","acceptedAnswer":{"@type":"Answer","text":"Лише з ним Android повідомляє, коли застосунок відкривали й скільки займають його дані. Без доступу список за розміром і видалення працюють як завжди."}},{"@type":"Question","name":"Чи можна видалити системні програми?","acceptedAnswer":{"@type":"Answer","text":"Ні, Android цього не дозволяє. Їх можна переглянути у списку й відкрити їхню сторінку в налаштуваннях."}},{"@type":"Question","name":"Чи запуститься збережений застосунок потім?","acceptedAnswer":{"@type":"Answer","text":"Зазвичай так. Куплене в магазині або прив’язане до нього може не запуститися, а набір APKS може не підійти телефону з іншим процесором."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">До вмісту</a>
+<header><div class="wrap"><a class="logo" href="../../../uk/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Розділи"><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Мова"><a href="../../../ru/howto/manage-android-apps/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/howto/manage-android-apps/" lang="uk" hreflang="uk" title="Українська" aria-current="true">UK</a><a href="../../../en/howto/manage-android-apps/" lang="en" hreflang="en" title="English">EN</a></nav><details class="sections"><summary>Меню</summary><nav aria-label="Розділи"><a href="../../../uk/">Головна</a><a href="../../../uk/features/">Можливості</a><a href="../../../uk/exchange/">Обмін файлами</a><a href="../../../uk/download/">Встановлення</a><a href="../../../uk/plugins/">Плагіни</a><a href="../../../uk/releases/">Що нового</a><a href="../../../uk/stats/">Статистика</a><a href="../../../uk/howto/" aria-current="page">Інструкції</a><a href="../../../uk/total-commander/">Перехід із Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Видалити зайві застосунки й зберегти APK</h1><p class="lead">«Застосунки» показують усе, що встановлено: скільки займає й коли ви відкривали це востаннє. Непотрібне видаляється пачкою, а файл програми можна залишити собі.</p><p class="actions"><a class="main" href="../../../uk/download/">Завантажити безкоштовно</a></p></div></section>
+<section><div class="wrap"><h2>Порядок дій</h2><ol class="steps"><li>Відкрийте в головному меню «Застосунки».</li><li>Виберіть порядок: за розміром або «Давно не відкривали».</li><li>Потримайте палець на непотрібному застосунку й позначте решту.</li><li>Натисніть «Видалити» або «Зберегти й видалити». Android запитає про кожен окремо, будь-який можна залишити.</li></ol><ul class="phones few" tabindex="0" aria-label="Знімки Otaman на телефоні"><li><a href="../../../shots/uk/phone-7-apps.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-7-apps.webp" width="720" height="1480" alt="Список установлених застосунків в Otaman на телефоні, найбільші згори" loading="lazy" decoding="async"></a><p>Застосунки за розміром</p></li><li><a href="../../../shots/uk/phone-8-picked.webp" title="Відкрити знімок цілком"><img src="../../../shots/uk/phone-8-picked.webp" width="720" height="1480" alt="Кілька застосунків позначено в Otaman, унизу кнопки збереження й видалення" loading="lazy" decoding="async"></a><p>Видалення кількох одразу</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Важливо знати</h2><ul class="notes"><li>«Зберегти й видалити» спершу записує файл і звіряє його з установленою програмою. Якщо щось не зійшлося, нічого не видаляється.</li><li>У файлі лежить лише сама програма. Листування, входи й успіхи в іграх зникнуть, якщо застосунок не зберігає їх на своєму сервері.</li><li>Застосунок із кількох частин зберігається одним файлом APKS, і Otaman сам установлює його назад.</li><li>У докладних відомостях видно дозволи, дати, звідки застосунок, чий підпис і для яких версій Android його зроблено.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Запитання й відповіді</h2><h3>Навіщо потрібен доступ до історії використання?</h3><p>Лише з ним Android повідомляє, коли застосунок відкривали й скільки займають його дані. Без доступу список за розміром і видалення працюють як завжди.</p><h3>Чи можна видалити системні програми?</h3><p>Ні, Android цього не дозволяє. Їх можна переглянути у списку й відкрити їхню сторінку в налаштуваннях.</p><h3>Чи запуститься збережений застосунок потім?</h3><p>Зазвичай так. Куплене в магазині або прив’язане до нього може не запуститися, а набір APKS може не підійти телефону з іншим процесором.</p></div><div><h2>Схожі інструкції</h2><ul class="guides"><li><a href="../../../uk/howto/free-up-phone-space/">Звільнити місце на телефоні</a></li><li><a href="../../../uk/howto/find-duplicate-files/">Знайти дублікати файлів</a></li><li><a href="../../../uk/howto/photos-to-computer/">Копіювати фото з телефона на комп’ютер</a></li></ul><p><a class="more" href="../../../uk/howto/">Усі інструкції</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Розділи"><a href="../../../uk/"><b>1</b><span>Головна</span></a><a href="../../../uk/features/"><b>2</b><span>Можливості</span></a><a href="../../../uk/exchange/"><b>3</b><span>Обмін файлами</span></a><a href="../../../uk/download/"><b>4</b><span>Встановлення</span></a><a href="../../../uk/plugins/"><b>5</b><span>Плагіни</span></a><a href="../../../uk/releases/"><b>6</b><span>Що нового</span></a><a href="../../../uk/stats/"><b>7</b><span>Статистика</span></a><a href="../../../uk/howto/"><b>8</b><span>Інструкції</span></a><a href="../../../uk/total-commander/"><b>9</b><span>Перехід із Total Commander</span></a></nav><div class="wrap"><p>Знімки зроблено на Linux, папки й сервери на них вигадані.</p><p><a href="https://diy-app.org/?lang=uk" target="_blank" rel="noopener">Інші програми: diy-app.org</a></p><p><a href="../../../uk/feed.xml">Нові версії в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>

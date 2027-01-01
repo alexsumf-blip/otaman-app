@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>How to free up space on an Android phone without ads or “boosters”</title>
+<meta name="description" content="Large files, unneeded APKs, old downloads, duplicates, similar photos and apps on one screen. Deleted files go to the trash first. Free, no ads.">
+<link rel="canonical" href="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../en/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="How to free up space on an Android phone without ads or “boosters”">
+<meta property="og:description" content="Large files, unneeded APKs, old downloads, duplicates, similar photos and apps on one screen. Deleted files go to the trash first. Free, no ads.">
+<meta property="og:url" content="https://otaman.diy-app.org/en/howto/free-up-phone-space/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/free-up-phone-space-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to free up space on an Android phone without ads or “boosters”">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to free up space on an Android phone without ads or “boosters”">
+<meta name="twitter:description" content="Large files, unneeded APKs, old downloads, duplicates, similar photos and apps on one screen. Deleted files go to the trash first. Free, no ads.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/free-up-phone-space-en.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Two-panel file manager","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/en/howto/free-up-phone-space/","url":"https://otaman.diy-app.org/en/howto/free-up-phone-space/","name":"How to free up space on an Android phone without ads or “boosters”","description":"Large files, unneeded APKs, old downloads, duplicates, similar photos and apps on one screen. Deleted files go to the trash first. Free, no ads.","inLanguage":"en","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-en.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://otaman.diy-app.org/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://otaman.diy-app.org/en/howto/"},{"@type":"ListItem","position":3,"name":"Free up space on a phone","item":"https://otaman.diy-app.org/en/howto/free-up-phone-space/"}]},{"@type":"HowTo","name":"How to free up space on an Android phone without ads or “boosters”","description":"Large files, unneeded APKs, old downloads, duplicates, similar photos and apps on one screen. Deleted files go to the trash first. Free, no ads.","inLanguage":"en","image":"https://otaman.diy-app.org/shots/en/phone-9-space.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Open “Free up space” in the main menu."},{"@type":"HowToStep","position":2,"text":"Tap a line, such as “Large files”, and tick what you do not need. Touch and hold to open a file."},{"@type":"HowToStep","position":3,"text":"Tap “Delete selected”. The button shows how much it takes up."},{"@type":"HowToStep","position":4,"text":"Agree to empty the trash if you are sure. The space is freed only after that."}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Will it make the phone faster?","acceptedAnswer":{"@type":"Answer","text":"Otaman makes no such promise. It frees storage and leaves running apps alone."}},{"@type":"Question","name":"Will my photos be deleted?","acceptedAnswer":{"@type":"Answer","text":"Only if you tick them yourself. Thumbnails are small copies, and the photos themselves stay."}},{"@type":"Question","name":"Why is there no more space after deleting?","acceptedAnswer":{"@type":"Answer","text":"The files are in the trash. Empty it and the space will be freed."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="../../../en/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Sections"><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav><nav class="langs" aria-label="Language"><a href="../../../ru/howto/free-up-phone-space/" lang="ru" hreflang="ru" title="Русский">RU</a><a href="../../../uk/howto/free-up-phone-space/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/howto/free-up-phone-space/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></nav><details class="sections"><summary>Menu</summary><nav aria-label="Sections"><a href="../../../en/">Home</a><a href="../../../en/features/">Features</a><a href="../../../en/exchange/">File exchange</a><a href="../../../en/download/">Install</a><a href="../../../en/plugins/">Plugins</a><a href="../../../en/releases/">What’s new</a><a href="../../../en/stats/">Statistics</a><a href="../../../en/howto/" aria-current="page">Guides</a><a href="../../../en/total-commander/">Moving from Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Forum</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Free up space on a phone</h1><p class="lead">One screen shows what fills the storage and what can go. Otaman decides nothing for you: only thumbnails are ticked in advance, and they come back by themselves.</p><p class="actions"><a class="main" href="../../../en/download/">Download for free</a></p></div></section>
+<section><div class="wrap"><h2>Steps</h2><ol class="steps"><li>Open “Free up space” in the main menu.</li><li>Tap a line, such as “Large files”, and tick what you do not need. Touch and hold to open a file.</li><li>Tap “Delete selected”. The button shows how much it takes up.</li><li>Agree to empty the trash if you are sure. The space is freed only after that.</li></ol><ul class="phones few" tabindex="0" aria-label="Screenshots of Otaman on a phone"><li><a href="../../../shots/en/phone-9-space.webp" title="Open the full screenshot"><img src="../../../shots/en/phone-9-space.webp" width="720" height="1480" alt="The “Free up space” screen in Otaman: thumbnails, trash, large files, unneeded APKs, old downloads" loading="lazy" decoding="async"></a><p>What fills the storage</p></li><li><a href="../../../shots/en/phone-10-old.webp" title="Open the full screenshot"><img src="../../../shots/en/phone-10-old.webp" width="720" height="1480" alt="Large files in “Free up space”, some ticked, with the size on the button" loading="lazy" decoding="async"></a><p>You tick what can go</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Notes</h2><ul class="notes"><li>“Large files” lists everything from 100 MB, “Old downloads” what has been in Download for over six months.</li><li>“Unneeded APKs” are files of apps already installed in the same or a newer version.</li><li>Duplicates and similar photos are searched for across the storage when you tap the line. Of identical files the oldest one stays.</li><li>Files can be restored from the trash until it is emptied.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Questions and answers</h2><h3>Will it make the phone faster?</h3><p>Otaman makes no such promise. It frees storage and leaves running apps alone.</p><h3>Will my photos be deleted?</h3><p>Only if you tick them yourself. Thumbnails are small copies, and the photos themselves stay.</p><h3>Why is there no more space after deleting?</h3><p>The files are in the trash. Empty it and the space will be freed.</p></div><div><h2>Related guides</h2><ul class="guides"><li><a href="../../../en/howto/manage-android-apps/">Remove unused apps and save APKs</a></li><li><a href="../../../en/howto/find-similar-photos/">Find similar photos</a></li><li><a href="../../../en/howto/find-duplicate-files/">Find duplicate files</a></li><li><a href="../../../en/howto/disk-space/">See what takes up disk space</a></li></ul><p><a class="more" href="../../../en/howto/">All guides</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Sections"><a href="../../../en/"><b>1</b><span>Home</span></a><a href="../../../en/features/"><b>2</b><span>Features</span></a><a href="../../../en/exchange/"><b>3</b><span>File exchange</span></a><a href="../../../en/download/"><b>4</b><span>Install</span></a><a href="../../../en/plugins/"><b>5</b><span>Plugins</span></a><a href="../../../en/releases/"><b>6</b><span>What’s new</span></a><a href="../../../en/stats/"><b>7</b><span>Statistics</span></a><a href="../../../en/howto/"><b>8</b><span>Guides</span></a><a href="../../../en/total-commander/"><b>9</b><span>Moving from Total Commander</span></a></nav><div class="wrap"><p>The screenshots were taken on Linux; the folders and servers in them are made up.</p><p><a href="https://diy-app.org/?lang=en" target="_blank" rel="noopener">Other apps: diy-app.org</a></p><p><a href="../../../en/feed.xml">New versions by RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
