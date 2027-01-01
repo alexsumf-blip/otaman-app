@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:49:50.198Z",
+ "updated": "2027-01-01T13:44:10.792Z",
  "since": "2026-12-26",
  "files": {
   "946054872": {
@@ -468,7 +468,7 @@
    "name": "Otaman-0.1.125-android-arm64.apk",
    "version": "0.1.125",
    "system": "android",
-   "count": 1
+   "count": 2
   },
   "983708077": {
    "name": "Otaman-0.1.125-ubuntu-amd64.deb",
@@ -645,7 +645,7 @@
     "ubuntu": 2
    },
    "0.1.125": {
-    "android": 1,
+    "android": 2,
     "macos": 1
    }
   }
