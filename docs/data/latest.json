@@ -7,20 +7,20 @@
   "sha256": "dbc0f90c6f2e2fd51b637c17f5ee02349663f90a38ea60593f114cea70b878e6",
   "date": "2027-01-02"
  },
+ "linux": {
+  "version": "0.1.127",
+  "name": "Otaman-0.1.127-linux-x86_64.AppImage",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.127/Otaman-0.1.127-linux-x86_64.AppImage",
+  "size": 114457080,
+  "sha256": "4499fb44ae9ff651d2c9f38ab49615426bd9967292a7c5ce02b902fda77d7123",
+  "date": "2027-01-02"
+ },
  "macos": {
   "version": "0.1.127",
   "name": "Otaman-0.1.127-macos-universal.dmg",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.127/Otaman-0.1.127-macos-universal.dmg",
   "size": 61282991,
   "sha256": "18bb3e4a48b8530ec858431b583ff3519ded8262ae81fe69f37a9e17981ee9bf",
-  "date": "2027-01-02"
- },
- "windows": {
-  "version": "0.1.127",
-  "name": "Otaman-0.1.127-windows-x64.exe",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.127/Otaman-0.1.127-windows-x64.exe",
-  "size": 77209088,
-  "sha256": "a59376cf681c105d984292e335ea3e3f36169223cfe3352b64298d9497f5dcfb",
   "date": "2027-01-02"
  },
  "ubuntu": {
@@ -31,12 +31,12 @@
   "sha256": "c5b6945064810c7b09a27f515d81c492ca645d89e24e35a3f42f8263613bad53",
   "date": "2027-01-02"
  },
- "linux": {
-  "version": "0.1.125",
-  "name": "Otaman-0.1.125-linux-x86_64.AppImage",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.125/Otaman-0.1.125-linux-x86_64.AppImage",
-  "size": 114432504,
-  "sha256": "8742af06f8215370aa6307b770a203b48dbb1ba61c0d6898c28421d854ecfabc",
-  "date": "2027-01-01"
+ "windows": {
+  "version": "0.1.127",
+  "name": "Otaman-0.1.127-windows-x64.exe",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.127/Otaman-0.1.127-windows-x64.exe",
+  "size": 77209088,
+  "sha256": "a59376cf681c105d984292e335ea3e3f36169223cfe3352b64298d9497f5dcfb",
+  "date": "2027-01-02"
  }
 }
