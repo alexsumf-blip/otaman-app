@@ -23,20 +23,20 @@
   "sha256": "a59376cf681c105d984292e335ea3e3f36169223cfe3352b64298d9497f5dcfb",
   "date": "2027-01-02"
  },
+ "ubuntu": {
+  "version": "0.1.127",
+  "name": "Otaman-0.1.127-ubuntu-amd64.deb",
+  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.127/Otaman-0.1.127-ubuntu-amd64.deb",
+  "size": 32409798,
+  "sha256": "c5b6945064810c7b09a27f515d81c492ca645d89e24e35a3f42f8263613bad53",
+  "date": "2027-01-02"
+ },
  "linux": {
   "version": "0.1.125",
   "name": "Otaman-0.1.125-linux-x86_64.AppImage",
   "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.125/Otaman-0.1.125-linux-x86_64.AppImage",
   "size": 114432504,
   "sha256": "8742af06f8215370aa6307b770a203b48dbb1ba61c0d6898c28421d854ecfabc",
-  "date": "2027-01-01"
- },
- "ubuntu": {
-  "version": "0.1.125",
-  "name": "Otaman-0.1.125-ubuntu-amd64.deb",
-  "url": "https://github.com/alexsumf-blip/otaman-app/releases/download/v0.1.125/Otaman-0.1.125-ubuntu-amd64.deb",
-  "size": 32376292,
-  "sha256": "c011b8111f95d99dc754c9940bdf87349ec18afe8dc946e64717adc733e45558",
   "date": "2027-01-01"
  }
 }
