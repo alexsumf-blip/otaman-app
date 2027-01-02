@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  try {
+    const all = new URLSearchParams(location.search).get("all");
+    if (all === "0") localStorage.removeItem("all");
+    else if (all !== null) localStorage.setItem("all", "1");
+    if (localStorage.getItem("all")) return;
+  } catch {}
+  const mine = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === "ru" || x === "uk");
+  if (!mine) return;
+  const root = document.documentElement;
+  const other = mine === "uk" ? "ru" : "uk";
+  root.dataset.hide = other;
+  if (root.lang !== other) return;
+  root.style.display = "none";
+  location.replace(location.pathname.replace("/" + other + "/", "/" + mine + "/") + location.search + location.hash);
+})();
+</script>
+<title>Найти все фото человека на телефоне Android без облака</title>
+<meta name="description" content="Otaman собирает фото каждого человека, котов и собак в альбомы прямо на телефоне. Снимки никуда не отправляются, файлы остаются на местах. Бесплатно.">
+<link rel="canonical" href="https://otaman.diy-app.org/ru/howto/photo-albums/">
+<link rel="alternate" hreflang="ru" href="https://otaman.diy-app.org/ru/howto/photo-albums/">
+<link rel="alternate" hreflang="uk" href="https://otaman.diy-app.org/uk/howto/photo-albums/">
+<link rel="alternate" hreflang="en" href="https://otaman.diy-app.org/en/howto/photo-albums/">
+<link rel="alternate" hreflang="x-default" href="https://otaman.diy-app.org/en/howto/photo-albums/">
+<link rel="alternate" type="application/atom+xml" title="Otaman" href="../../../ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otaman">
+<meta property="og:title" content="Найти все фото человека на телефоне Android без облака">
+<meta property="og:description" content="Otaman собирает фото каждого человека, котов и собак в альбомы прямо на телефоне. Снимки никуда не отправляются, файлы остаются на местах. Бесплатно.">
+<meta property="og:url" content="https://otaman.diy-app.org/ru/howto/photo-albums/">
+<meta property="og:image" content="https://otaman.diy-app.org/og/photo-albums-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Найти все фото человека на телефоне Android без облака">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Найти все фото человека на телефоне Android без облака">
+<meta name="twitter:description" content="Otaman собирает фото каждого человека, котов и собак в альбомы прямо на телефоне. Снимки никуда не отправляются, файлы остаются на местах. Бесплатно.">
+<meta name="twitter:image" content="https://otaman.diy-app.org/og/photo-albums-ru.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0000a8">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="preload" href="../../../fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otaman.diy-app.org/#site","url":"https://otaman.diy-app.org/","name":"Otaman","description":"Двухпанельный файловый менеджер","inLanguage":["ru","uk","en"]},{"@type":"WebPage","@id":"https://otaman.diy-app.org/ru/howto/photo-albums/","url":"https://otaman.diy-app.org/ru/howto/photo-albums/","name":"Найти все фото человека на телефоне Android без облака","description":"Otaman собирает фото каждого человека, котов и собак в альбомы прямо на телефоне. Снимки никуда не отправляются, файлы остаются на местах. Бесплатно.","inLanguage":"ru","isPartOf":{"@id":"https://otaman.diy-app.org/#site"},"about":{"@id":"https://otaman.diy-app.org/#app"},"primaryImageOfPage":"https://otaman.diy-app.org/og-ru.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://otaman.diy-app.org/ru/"},{"@type":"ListItem","position":2,"name":"Инструкции","item":"https://otaman.diy-app.org/ru/howto/"},{"@type":"ListItem","position":3,"name":"Альбомы людей, котов и собак","item":"https://otaman.diy-app.org/ru/howto/photo-albums/"}]},{"@type":"HowTo","name":"Найти все фото человека на телефоне Android без облака","description":"Otaman собирает фото каждого человека, котов и собак в альбомы прямо на телефоне. Снимки никуда не отправляются, файлы остаются на местах. Бесплатно.","inLanguage":"ru","image":"https://otaman.diy-app.org/shots/ru/phone-11-albums.webp","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":0},"tool":[{"@type":"HowToTool","name":"Otaman"}],"step":[{"@type":"HowToStep","position":1,"text":"Откройте на телефоне «Фото и видео» и вкладку «Альбомы»."},{"@type":"HowToStep","position":2,"text":"В разделе «Люди» нажмите «Включить» и выберите модель распознавания. Она скачается один раз."},{"@type":"HowToStep","position":3,"text":"Подождите, пока Otaman просмотрит снимки. Человек появится, когда найдётся хотя бы на трёх."},{"@type":"HowToStep","position":4,"text":"Подержите палец на кружке с лицом, чтобы подписать человека, объединить два альбома или скрыть прохожего."},{"@type":"HowToStep","position":5,"text":"Чтобы собрать котов и собак, в разделе «Коты и собаки» нажмите «Скачать и включить»."}]},{"@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Отправляются ли мои фото в интернет?","acceptedAnswer":{"@type":"Answer","text":"Нет. Поиск лиц и животных идёт на самом телефоне. «Выключить и удалить всё» в настройках «Людей» стирает найденные данные."}},{"@type":"Question","name":"Чем отличаются две модели для лиц?","acceptedAnswer":{"@type":"Answer","text":"«Точнее» реже ошибается, но её лицензия разрешает только некоммерческое использование. Вторая модель свободная."}},{"@type":"Question","name":"Может ли Otaman сам подставить имена?","acceptedAnswer":{"@type":"Answer","text":"Он подсказывает имена из контактов и спрашивает, если лицо похоже на фото контакта. Включается отдельно, подписываете всегда вы. Контакты никуда не отправляются."}},{"@type":"Question","name":"Отличит ли он моего кота от чужого?","acceptedAnswer":{"@type":"Answer","text":"Нет, в альбом «Коты» попадают все коты. Лишний снимок можно убрать."}}]}]}</script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap"><a class="logo" href="../../../ru/"><svg viewBox="0 0 1024 1024" width="32" height="32" aria-hidden="true"><rect x="64" y="64" width="896" height="896" rx="180" fill="#1f2530"/><rect x="176" y="208" width="320" height="608" rx="44" fill="#eef1f6"/><rect x="528" y="208" width="320" height="608" rx="44" fill="#3a4456"/><rect x="200" y="360" width="272" height="92" rx="30" fill="#c42455"/></svg>Otaman</a><nav class="menu" aria-label="Разделы"><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav><nav class="langs" aria-label="Язык"><a href="../../../ru/howto/photo-albums/" lang="ru" hreflang="ru" title="Русский" aria-current="true">RU</a><a href="../../../uk/howto/photo-albums/" lang="uk" hreflang="uk" title="Українська">UK</a><a href="../../../en/howto/photo-albums/" lang="en" hreflang="en" title="English">EN</a></nav><details class="sections"><summary>Меню</summary><nav aria-label="Разделы"><a href="../../../ru/">Главная</a><a href="../../../ru/features/">Возможности</a><a href="../../../ru/exchange/">Обмен файлами</a><a href="../../../ru/download/">Установка</a><a href="../../../ru/plugins/">Плагины</a><a href="../../../ru/releases/">Что нового</a><a href="../../../ru/stats/">Статистика</a><a href="../../../ru/howto/" aria-current="page">Инструкции</a><a href="../../../ru/total-commander/">Переход с Total Commander</a><a href="https://github.com/alexsumf-blip/otaman-app/discussions" target="_blank" rel="noopener">Форум</a></nav></details></div></header>
+<main id="main"><section class="top"><div class="wrap"><h1>Альбомы людей, котов и собак</h1><p class="lead">Otaman находит лица на снимках и собирает фото каждого человека вместе. Отдельно есть «Коты» и «Собаки», и свои альбомы тоже можно завести. Всё считается на телефоне, без облака и учётной записи.</p><p class="actions"><a class="main" href="../../../ru/download/">Скачать бесплатно</a></p></div></section>
+<section><div class="wrap"><h2>Порядок действий</h2><ol class="steps"><li>Откройте на телефоне «Фото и видео» и вкладку «Альбомы».</li><li>В разделе «Люди» нажмите «Включить» и выберите модель распознавания. Она скачается один раз.</li><li>Подождите, пока Otaman просмотрит снимки. Человек появится, когда найдётся хотя бы на трёх.</li><li>Подержите палец на кружке с лицом, чтобы подписать человека, объединить два альбома или скрыть прохожего.</li><li>Чтобы собрать котов и собак, в разделе «Коты и собаки» нажмите «Скачать и включить».</li></ol><ul class="phones few" tabindex="0" aria-label="Снимки Otaman на телефоне"><li><a href="../../../shots/ru/phone-11-albums.webp" title="Открыть снимок целиком"><img src="../../../shots/ru/phone-11-albums.webp" width="720" height="1480" alt="Вкладка «Альбомы» в Otaman на телефоне: люди, коты и собаки, свои альбомы" loading="lazy" decoding="async"></a><p>Альбомы</p></li><li><a href="../../../shots/ru/phone-12-own.webp" title="Открыть снимок целиком"><img src="../../../shots/ru/phone-12-own.webp" width="720" height="1480" alt="Четыре своих альбома с обложками в Otaman на телефоне" loading="lazy" decoding="async"></a><p>Свои альбомы</p></li></ul></div></section>
+<section class="grey"><div class="wrap two"><div><h2>Важно знать</h2><ul class="notes"><li>Без вашего согласия ничего не включается и не скачивается. В сеть Otaman идёт только за моделью, снимки остаются на телефоне.</li><li>Сначала просматривается только «Камера». Другие папки отмечаются в «Настройках», «Из каких папок собирать».</li><li>Альбом не копирует и не переносит файлы. Один снимок может быть в нескольких альбомах.</li><li>Бывают ошибки: лишнее лицо или чужой снимок. Исправьте в меню «Лица на фото», и ваша правка останется.</li><li>В сведениях о снимке видно, кто на нём. Касание имени открывает альбом человека.</li></ul></div><div></div></div></section>
+<section><div class="wrap two"><div><h2>Вопросы и ответы</h2><h3>Отправляются ли мои фото в интернет?</h3><p>Нет. Поиск лиц и животных идёт на самом телефоне. «Выключить и удалить всё» в настройках «Людей» стирает найденные данные.</p><h3>Чем отличаются две модели для лиц?</h3><p>«Точнее» реже ошибается, но её лицензия разрешает только некоммерческое использование. Вторая модель свободная.</p><h3>Может ли Otaman сам подставить имена?</h3><p>Он подсказывает имена из контактов и спрашивает, если лицо похоже на фото контакта. Включается отдельно, подписываете всегда вы. Контакты никуда не отправляются.</p><h3>Отличит ли он моего кота от чужого?</h3><p>Нет, в альбом «Коты» попадают все коты. Лишний снимок можно убрать.</p></div><div><h2>Похожие инструкции</h2><ul class="guides"><li><a href="../../../ru/howto/find-similar-photos/">Найти похожие фото</a></li><li><a href="../../../ru/howto/search-text-in-photos/">Найти фото или скан по тексту на нём</a></li><li><a href="../../../ru/howto/photos-to-computer/">Копировать фото с телефона на компьютер</a></li><li><a href="../../../ru/howto/edit-exif/">Удалить геолокацию и изменить дату в фото</a></li></ul><p><a class="more" href="../../../ru/howto/">Все инструкции</a></p></div></div></section></main>
+<footer><nav class="bar" aria-label="Разделы"><a href="../../../ru/"><b>1</b><span>Главная</span></a><a href="../../../ru/features/"><b>2</b><span>Возможности</span></a><a href="../../../ru/exchange/"><b>3</b><span>Обмен файлами</span></a><a href="../../../ru/download/"><b>4</b><span>Установка</span></a><a href="../../../ru/plugins/"><b>5</b><span>Плагины</span></a><a href="../../../ru/releases/"><b>6</b><span>Что нового</span></a><a href="../../../ru/stats/"><b>7</b><span>Статистика</span></a><a href="../../../ru/howto/"><b>8</b><span>Инструкции</span></a><a href="../../../ru/total-commander/"><b>9</b><span>Переход с Total Commander</span></a></nav><div class="wrap"><p>Снимки сделаны на Linux, папки и серверы на них вымышленные.</p><p><a href="https://diy-app.org/?lang=ru" target="_blank" rel="noopener">Другие программы: diy-app.org</a></p><p><a href="../../../ru/feed.xml">Новые версии в RSS</a></p></div></footer>
+<script src="../../../site.js" defer></script>
+</body>
+</html>
